@@ -6166,18 +6166,20 @@ export class DocumentsResource {
    * Get Document PDF
    *
    * Retrieves a document preview PDF by its ID.
+   * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   getPdf(documentId: string, options?: g318.PdfRequestBuilderGetQueryParameters, request?: RequestOptions) {
-    return this.ctx.send(OPS[418], [documentId], (a, p) => apiClientProxifier<g318.PdfRequestBuilder>(a, p, undefined, g318.PdfRequestBuilderRequestsMetadata), (b, c) => b.get(c), options, request);
+    return this.ctx.send(OPS[418], [documentId], (a, p) => apiClientProxifier<g318.PdfRequestBuilder>(a, p, undefined, g318.PdfRequestBuilderRequestsMetadata), (b, c) => this.ctx.file(b.toGetRequestInformation(c), g318.PdfRequestBuilderRequestsMetadata.get?.errorMappings), options, request);
   }
 
   /**
    * Download Document
    *
    * Retrieves the original document file for download.
+   * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   getDownload(documentId: string, request?: RequestOptions) {
-    return this.ctx.send(OPS[419], [documentId], (a, p) => apiClientProxifier<g319.DownloadRequestBuilder>(a, p, undefined, g319.DownloadRequestBuilderRequestsMetadata), (b, c) => b.get(c), undefined, request);
+    return this.ctx.send(OPS[419], [documentId], (a, p) => apiClientProxifier<g319.DownloadRequestBuilder>(a, p, undefined, g319.DownloadRequestBuilderRequestsMetadata), (b, c) => this.ctx.file(b.toGetRequestInformation(c), g319.DownloadRequestBuilderRequestsMetadata.get?.errorMappings), undefined, request);
   }
 
   /**
@@ -7536,9 +7538,10 @@ export class WalletPassResource {
    * Save QR pass to Google Wallet (staff)
    *
    * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
+   * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   downloadAccessMethodGoogle(id: string, request?: RequestOptions) {
-    return this.ctx.send(OPS[544], [id], (a, p) => apiClientProxifier<g427.GoogleRequestBuilder>(a, p, undefined, g427.GoogleRequestBuilderRequestsMetadata), (b, c) => b.get(c), undefined, request);
+    return this.ctx.send(OPS[544], [id], (a, p) => apiClientProxifier<g427.GoogleRequestBuilder>(a, p, undefined, g427.GoogleRequestBuilderRequestsMetadata), (b, c) => this.ctx.file(b.toGetRequestInformation(c), g427.GoogleRequestBuilderRequestsMetadata.get?.errorMappings), undefined, request);
   }
 
   /**
@@ -7608,9 +7611,10 @@ export class WalletPassResource {
    * Save Google Wallet pass (public link)
    *
    * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
+   * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   downloadAccessMethodGooglePublic(id: string, options?: g435.GoogleRequestBuilderGetQueryParameters, request?: RequestOptions) {
-    return this.ctx.send(OPS[552], [id], (a, p) => apiClientProxifier<g435.GoogleRequestBuilder>(a, p, undefined, g435.GoogleRequestBuilderRequestsMetadata), (b, c) => b.get(c), options, request);
+    return this.ctx.send(OPS[552], [id], (a, p) => apiClientProxifier<g435.GoogleRequestBuilder>(a, p, undefined, g435.GoogleRequestBuilderRequestsMetadata), (b, c) => this.ctx.file(b.toGetRequestInformation(c), g435.GoogleRequestBuilderRequestsMetadata.get?.errorMappings), options, request);
   }
 
   /**
@@ -7653,9 +7657,10 @@ export class WalletPassResource {
    * Save a virtual NFC tag to Google Wallet (public link)
    *
    * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
+   * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   saveNfcTagGooglePublic(id: string, options?: g440.GoogleRequestBuilderGetQueryParameters, request?: RequestOptions) {
-    return this.ctx.send(OPS[557], [id], (a, p) => apiClientProxifier<g440.GoogleRequestBuilder>(a, p, undefined, g440.GoogleRequestBuilderRequestsMetadata), (b, c) => b.get(c), options, request);
+    return this.ctx.send(OPS[557], [id], (a, p) => apiClientProxifier<g440.GoogleRequestBuilder>(a, p, undefined, g440.GoogleRequestBuilderRequestsMetadata), (b, c) => this.ctx.file(b.toGetRequestInformation(c), g440.GoogleRequestBuilderRequestsMetadata.get?.errorMappings), options, request);
   }
 }
 

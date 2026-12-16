@@ -220,7 +220,15 @@ describe("Tillor SDK against a mock server", () => {
     expect(events).toEqual(["req org_h", "res 200 org_h"]);
   });
 
-  it("never sends credentials to the host a redirect points at", async () => {
+  it("throws TillorApiError when a file download is refused before the redirect", async () => {
+    handler = (_req, res) => json(res, 404, { defined: true, code: "NOT_FOUND", status: 404, message: "No such document", data: { domainCode: "DOCUMENT_NOT_FOUND", traceId: "t-9" } });
+    const tillor = new Tillor({ apiKey: "k", organization: "org_7", baseUrl, retry: fast });
+    const error = await tillor.documents.getPdf("doc_x").catch((e) => e);
+    expect(error).toBeInstanceOf(TillorApiError);
+    expect(error).toMatchObject({ statusCode: 404, domainCode: "DOCUMENT_NOT_FOUND", traceId: "t-9", organizationId: "org_7" });
+  });
+
+  it("follows a redirect to the file without sending credentials to its host", async () => {
     const storageSeen: IncomingMessage["headers"][] = [];
     const storage = createServer((req, res) => {
       storageSeen.push(req.headers);
@@ -235,7 +243,8 @@ describe("Tillor SDK against a mock server", () => {
     };
     try {
       const tillor = new Tillor({ apiKey: "secret_key", organization: "o", baseUrl });
-      await tillor.documents.getPdf("doc_1").catch(() => undefined);
+      const file = await tillor.documents.getPdf("doc_1");
+      expect(new TextDecoder().decode(file)).toBe("%PDF-1.7");
       expect(seen[0].headers["x-api-key"]).toBe("secret_key");
       expect(storageSeen).toHaveLength(1);
       expect(storageSeen[0]["x-api-key"]).toBeUndefined();

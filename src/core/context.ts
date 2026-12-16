@@ -1,4 +1,4 @@
-import type { RequestAdapter, RequestConfiguration } from "@microsoft/kiota-abstractions";
+import type { ErrorMappings, RequestAdapter, RequestConfiguration, RequestInformation } from "@microsoft/kiota-abstractions";
 import { TillorConfigurationError, toApiError } from "./errors.js";
 import { type MultipartInput, toMultipartBody } from "./multipart.js";
 import { type Credentials, RequestContextOption } from "./transport.js";
@@ -142,6 +142,11 @@ export class ClientContext {
 
   multipart(input: MultipartInput) {
     return toMultipartBody(input);
+  }
+
+  /** Sends a request the API answers with a redirect and returns the file at its Location (the transport follows it). */
+  async file(info: RequestInformation, errorMappings: ErrorMappings | undefined): Promise<ArrayBuffer> {
+    return (await this.adapter.sendPrimitive<ArrayBuffer>(info, "ArrayBuffer", errorMappings)) ?? new ArrayBuffer(0);
   }
 
   async send<B, R>(meta: OperationMeta, pathValues: string[], build: Build<B>, run: Run<B, R>, query: object | undefined, request: RequestOptions | undefined): Promise<NonNullable<R>> {

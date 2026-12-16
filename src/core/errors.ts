@@ -1,5 +1,3 @@
-import { isUntypedNode } from "@microsoft/kiota-abstractions";
-
 /** Base class of every error the SDK throws. */
 export class TillorError extends Error {
   override name = "TillorError";
@@ -86,54 +84,10 @@ export class TillorApiError extends TillorError {
   }
 }
 
-/** Kiota keeps schema-less JSON as UntypedNode trees; turn them back into plain values. */
-function plain(value: unknown): unknown {
-  if (value && typeof value === "object" && isUntypedNode(value as never)) return plain((value as { getValue(): unknown }).getValue());
-  if (Array.isArray(value)) return value.map(plain);
-  if (value && typeof value === "object" && Object.getPrototypeOf(value) === Object.prototype) {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)]));
-  }
-  return value;
-}
-
 function firstField(issues: unknown): string | undefined {
   if (!Array.isArray(issues)) return undefined;
   const path = (issues[0] as { path?: unknown } | undefined)?.path;
   return Array.isArray(path) && path.length ? path.map(String).join(".") : undefined;
-}
-
-interface KiotaError {
-  responseStatusCode?: number;
-  responseHeaders?: Record<string, string[]>;
-  code?: string | null;
-  messageEscaped?: string | null;
-  message?: string;
-  data?: (Record<string, unknown> & { additionalData?: Record<string, unknown> }) | null;
-}
-
-/** Turns what Kiota throws for an error status into a TillorApiError. */
-export function toApiError(error: unknown, organizationId: string | undefined): unknown {
-  const e = error as KiotaError;
-  if (!e || typeof e !== "object" || typeof e.responseStatusCode !== "number") return error;
-  const headers = e.responseHeaders ?? {};
-  const raw = e.data ?? {};
-  const { additionalData, ...known } = raw;
-  const data = plain({ ...(additionalData ?? {}), ...known }) as Record<string, unknown>;
-  const header = (name: string) => Object.entries(headers).find(([k]) => k.toLowerCase() === name)?.[1]?.[0];
-  return new TillorApiError({
-    statusCode: e.responseStatusCode,
-    code: e.code ?? undefined,
-    title: e.messageEscaped ?? (e.code ? undefined : undefined),
-    domainCode: (data.domainCode as string | undefined) ?? undefined,
-    issues: data.issues,
-    traceId: (data.traceId as string | undefined) ?? undefined,
-    spanId: (data.spanId as string | undefined) ?? undefined,
-    organizationId,
-    retryAfterSeconds: parseRetryAfter(header("retry-after")),
-    headers,
-    data,
-    cause: error,
-  });
 }
 
 export function parseRetryAfter(value: string | null | undefined): number | undefined {

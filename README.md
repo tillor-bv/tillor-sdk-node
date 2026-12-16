@@ -23,6 +23,42 @@ const page = await tillor.customers.page({ search: "Peeters", limit: 25 });
 
 `organization` takes the organization's id or its slug.
 
+`baseUrl` is the part of the URL before `/orgs/...`: the default `https://api.tillor.eu`, or
+`https://tillor.eu/api` (or your own proxy with a path). A trailing slash is ignored, and the bare
+`https://tillor.eu` gets the `/api` the site serves the API under.
+
+## Types and values
+
+Requests and responses are plain JSON, typed from the OpenAPI spec: a field the spec marks as
+required is not optional, `null` appears only where the spec allows it, and dates stay ISO
+strings, exactly as the API sends them. Free-form JSON (`metadata`, translations) is a plain
+object. Every spec type is exported by name:
+
+```ts
+import type { PaymentGroup } from "@tillor/sdk";
+
+const group: PaymentGroup = await tillor.paymentGroups.get("pg_123");
+group.createdAt; // "2026-12-16T10:00:00.000Z"
+group.metadata?.externalShiftId;
+```
+
+## Filters
+
+List filters take the shapes the spec declares: a value, a list of values, `{ in, notIn }`,
+`{ from, to }`, numeric `{ min, max, eq }` or `{ or: [...] }`, `null` for "is empty", and an
+object for JSON fields such as `metadata`. They are sent in the bracket notation the API reads:
+
+```ts
+await tillor.paymentGroups.page({ metadata: { externalShiftId: "shift-12" }, limit: 5, sortBy: "createdAt" });
+// GET /orgs/{org}/payment-groups?metadata[externalShiftId]=shift-12&limit=5&sortBy=createdAt
+
+await tillor.invoices.page({ paymentStatus: ["UNPAID", "PARTIALLY_PAID"], createdAt: { from: "2026-01-01T00:00:00Z" } });
+// ?paymentStatus=UNPAID&paymentStatus=PARTIALLY_PAID&createdAt[from]=2026-01-01T00%3A00%3A00Z
+```
+
+A value that a query string cannot carry (an empty list, a function, an unknown parameter) throws
+`TillorConfigurationError` before the request is sent; nothing is dropped silently.
+
 ## Organizations and credentials
 
 Every organization-scoped call needs an organization: set a default on the client, or make a
@@ -49,10 +85,10 @@ const platform = createTillorClient({
 ## Pagination
 
 ```ts
-const first = await tillor.customers.page({ status: "ACTIVE" });
+const first = await tillor.customers.page({ status: "VIP" });
 const second = await first.nextPage();          // null on the last page
 
-for await (const customer of tillor.customers.iterate({ status: "ACTIVE" })) {
+for await (const customer of tillor.customers.iterate({ status: "VIP" })) {
   console.log(customer.id);
 }
 const ten = await tillor.customers.iterate().take(10).toArray();
@@ -100,11 +136,13 @@ redirect points at (signed download URLs).
 
 ## How this SDK is made
 
-Everything under `src/generated/` and `src/resources.ts` is generated; do not edit it by hand.
+`src/types.ts`, `src/resources.ts` and `src/version.ts` are generated; do not edit them by hand.
 
-- `codegen/` holds the generator setup, identical in all four Tillor SDK repos: the pinned
-  [Kiota](https://github.com/microsoft/kiota) version (1.39.0, checked by SHA-256), the spec
-  check and the facade emitter for each language.
+- `codegen/` holds the generator setup, identical in all four Tillor SDK repos: the spec check
+  and the facade emitter for each language, plus the pinned
+  [Kiota](https://github.com/microsoft/kiota) version (1.39.0, checked by SHA-256) the C#, Java
+  and PHP SDKs are built on. This SDK takes its types straight from the spec and sends requests
+  through Kiota's fetch pipeline (`@microsoft/kiota-http-fetchlibrary`).
 - `openapi/openapi.json` is the spec the code was generated from.
 - `node codegen/generate.mjs --lang typescript` regenerates from https://tillor.eu/api/openapi.json
   (`--spec <file>` for a local copy). Node.js 20 or newer. The run stops with a list when the spec
@@ -117,7 +155,7 @@ Releases are automatic; nobody tags by hand. `.forgejo/workflows/sync.yml` runs 
 demand) and compares https://tillor.eu/api/openapi.json with `openapi/openapi.json`. When the spec
 changed it:
 
-1. regenerates the code with the pinned Kiota (`node codegen/sync.mjs apply --lang typescript`);
+1. regenerates the code (`node codegen/sync.mjs apply --lang typescript`);
 2. bumps the version: while the SDK is 0.x, minor when [oasdiff](https://github.com/oasdiff/oasdiff)
    finds a breaking change and patch otherwise (`node codegen/version.mjs --lang typescript` prints it);
 3. adds an entry to `CHANGELOG.md`;

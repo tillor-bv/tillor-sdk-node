@@ -1,6 +1,4 @@
-import { AnonymousAuthenticationProvider } from "@microsoft/kiota-abstractions";
-import { DefaultRequestAdapter } from "@microsoft/kiota-bundle";
-import { HttpClient, ParametersNameDecodingHandler, RedirectHandler } from "@microsoft/kiota-http-fetchlibrary";
+import { HttpClient, RedirectHandler } from "@microsoft/kiota-http-fetchlibrary";
 import { ClientContext } from "./core/context.js";
 import { TillorConfigurationError } from "./core/errors.js";
 import { type Credentials, type Hooks, type RetryOptions, TillorMiddleware } from "./core/transport.js";
@@ -12,7 +10,10 @@ export const DEFAULT_BASE_URL = "https://api.tillor.eu";
 export interface TillorOptions extends Credentials {
   /** Default organization for organization calls: its id or its slug. */
   organization?: string;
-  /** Default https://api.tillor.eu. */
+  /**
+   * Where the API lives: the part of the URL before `/orgs/...`. Default `https://api.tillor.eu`;
+   * `https://tillor.eu/api` works too (a trailing slash is ignored, and `https://tillor.eu` gets `/api`).
+   */
   baseUrl?: string;
   /** Timeout per attempt. Default 30 s. */
   timeoutMs?: number;
@@ -34,13 +35,14 @@ export type ScopeOptions = Credentials;
  * immutable copy bound to another organization that reuses the same connections and settings.
  */
 export class Tillor extends TillorResources {
-  private readonly adapter: DefaultRequestAdapter;
+  private readonly http: HttpClient;
+  private readonly baseUrl: string;
 
   constructor(options: TillorOptions = {}) {
     if (!options.apiKey && !options.accessToken && !options.credentials) {
       throw new TillorConfigurationError("Pass apiKey, accessToken or credentials to the Tillor client.");
     }
-    const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
+    const baseUrl = normalizeBaseUrl(options.baseUrl ?? DEFAULT_BASE_URL);
     const middleware = new TillorMiddleware({
       apiOrigin: new URL(baseUrl).origin,
       timeoutMs: options.timeoutMs ?? 30_000,
@@ -54,11 +56,10 @@ export class Tillor extends TillorResources {
       hooks: options.hooks ?? {},
     });
     const fetchImpl = options.fetch ?? ((input: string, init: RequestInit) => fetch(input, init));
-    const httpClient = new HttpClient(fetchImpl, new ParametersNameDecodingHandler(), new RedirectHandler(), middleware);
-    const adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider(), undefined, undefined, httpClient);
-    adapter.baseUrl = baseUrl;
-    super(new ClientContext(adapter, options.organization, pickCredentials(options)));
-    this.adapter = adapter;
+    const http = new HttpClient(fetchImpl, new RedirectHandler(), middleware);
+    super(new ClientContext(http, baseUrl, options.organization, pickCredentials(options)));
+    this.http = http;
+    this.baseUrl = baseUrl;
   }
 
   /** The organization this client calls by default, if any. */
@@ -74,10 +75,25 @@ export class Tillor extends TillorResources {
     if (!organization) throw new TillorConfigurationError("organization(id) needs an id or slug.");
     const scoped = Object.create(Tillor.prototype) as Tillor;
     const creds = credentials && (credentials.apiKey || credentials.accessToken || credentials.credentials) ? pickCredentials(credentials) : this.ctx.credentials;
-    Object.defineProperty(scoped, "ctx", { value: new ClientContext(this.adapter, organization, creds) });
-    Object.defineProperty(scoped, "adapter", { value: this.adapter });
+    Object.defineProperty(scoped, "ctx", { value: new ClientContext(this.http, this.baseUrl, organization, creds) });
+    Object.defineProperty(scoped, "http", { value: this.http });
+    Object.defineProperty(scoped, "baseUrl", { value: this.baseUrl });
     return Object.freeze(scoped) as Tillor;
   }
+}
+
+/** The API prefix without a trailing slash; the bare site host gets the `/api` it serves the API under. */
+export function normalizeBaseUrl(value: string): string {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new TillorConfigurationError(`baseUrl "${value}" is not an absolute URL`);
+  }
+  if (url.search || url.hash) throw new TillorConfigurationError(`baseUrl "${value}" must not have a query or fragment`);
+  let path = url.pathname.replace(/\/+$/, "");
+  if (!path && (url.hostname === "tillor.eu" || url.hostname === "www.tillor.eu")) path = "/api";
+  return `${url.origin}${path}`;
 }
 
 function pickCredentials(c: Credentials): Credentials {

@@ -1,10 +1,10 @@
 export { Tillor, createTillorClient, DEFAULT_BASE_URL } from "./client.js";
 export type { TillorOptions, ScopeOptions } from "./client.js";
 export { Page, PageIterator } from "./core/context.js";
-export type { PaginationMeta, RequestOptions } from "./core/context.js";
+export type { RequestOptions } from "./core/context.js";
 export { TillorError, TillorApiError, TillorConnectionError, TillorConfigurationError } from "./core/errors.js";
-export type { FileInput, MultipartInput } from "./core/multipart.js";
+export type { BinaryInput, FileInput } from "./core/body.js";
 export type { AccessToken, CredentialProvider, Credentials, Hooks, RequestEvent, ResponseEvent, RetryEvent, ErrorEvent, RetryOptions } from "./core/transport.js";
 export * from "./resources.js";
-export * as models from "./generated/models/index.js";
+export type * from "./types.js";
 export { SDK_VERSION } from "./version.js";

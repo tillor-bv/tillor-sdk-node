@@ -1,6 +1,6 @@
 {
   "name": "@tillor/sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Official Tillor API SDK for Node.js and TypeScript",
   "license": "MIT",
   "type": "module",
@@ -27,12 +27,13 @@
   },
   "scripts": {
     "generate": "node codegen/generate.mjs --lang typescript",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "@microsoft/kiota-bundle": "1.0.0-preview.117"
+    "@microsoft/kiota-abstractions": "1.0.0-preview.117",
+    "@microsoft/kiota-http-fetchlibrary": "1.0.0-preview.117"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

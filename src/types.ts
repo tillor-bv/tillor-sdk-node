@@ -88,7 +88,7 @@ export type AccessLogEntryWithRelations = {
   /** Only in the response when the request has `include=accessPoint`. */
   accessPoint?: {
     actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-    closeConfig: never | null;
+    closeConfig: null;
     createdAt: string;
     description: string | null;
     dialPinCodes: { [key: string]: {
@@ -103,7 +103,7 @@ export type AccessLogEntryWithRelations = {
     isActive: boolean;
     lastLprHeartbeatAt: string | null;
     name: string;
-    openConfig: never | null;
+    openConfig: null;
     physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
     physicalStateChangedAt: string | null;
     type: "ENTRANCE" | "EXIT";
@@ -472,7 +472,7 @@ export type AccessMethodWithRelations = {
 
 export type AccessPoint = {
   actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-  closeConfig: never | null;
+  closeConfig: null;
   createdAt: string;
   description: string | null;
   dialPinCodes: { [key: string]: {
@@ -487,7 +487,7 @@ export type AccessPoint = {
   isActive: boolean;
   lastLprHeartbeatAt: string | null;
   name: string;
-  openConfig: never | null;
+  openConfig: null;
   physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
   physicalStateChangedAt: string | null;
   type: "ENTRANCE" | "EXIT";
@@ -507,7 +507,7 @@ export type AccessPointWithRelations = {
   actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
   /** Only in the response when the request has `include=auditLogs`. */
   auditLogs?: AuditLog[];
-  closeConfig: never | null;
+  closeConfig: null;
   createdAt: string;
   description: string | null;
   dialPinCodes: { [key: string]: {
@@ -524,7 +524,7 @@ export type AccessPointWithRelations = {
   isActive: boolean;
   lastLprHeartbeatAt: string | null;
   name: string;
-  openConfig: never | null;
+  openConfig: null;
   physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
   physicalStateChangedAt: string | null;
   /** Only in the response when the request has `include=stateEvents`. */
@@ -1488,7 +1488,7 @@ export type CommentWithRelations = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -1529,7 +1529,7 @@ export type CommentWithRelations = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -1565,7 +1565,7 @@ export type CommentWithRelations = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -1575,7 +1575,7 @@ export type CommentWithRelations = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -1611,11 +1611,11 @@ export type CommentWithRelations = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -3864,7 +3864,7 @@ export type EventLogWithRelations = {
   /** Only in the response when the request has `include=accessPoint`. */
   accessPoint?: {
     actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-    closeConfig: never | null;
+    closeConfig: null;
     createdAt: string;
     description: string | null;
     dialPinCodes: { [key: string]: {
@@ -3879,7 +3879,7 @@ export type EventLogWithRelations = {
     isActive: boolean;
     lastLprHeartbeatAt: string | null;
     name: string;
-    openConfig: never | null;
+    openConfig: null;
     physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
     physicalStateChangedAt: string | null;
     type: "ENTRANCE" | "EXIT";
@@ -4827,7 +4827,7 @@ export type EventLogWithRelations = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -4868,7 +4868,7 @@ export type EventLogWithRelations = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -4904,7 +4904,7 @@ export type EventLogWithRelations = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -4914,7 +4914,7 @@ export type EventLogWithRelations = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -4950,11 +4950,11 @@ export type EventLogWithRelations = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -6162,7 +6162,7 @@ export type MeterCabinetWithRelations = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -6203,7 +6203,7 @@ export type MeterCabinetWithRelations = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -6239,7 +6239,7 @@ export type MeterCabinetWithRelations = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -6249,7 +6249,7 @@ export type MeterCabinetWithRelations = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -6285,11 +6285,11 @@ export type MeterCabinetWithRelations = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -8481,7 +8481,7 @@ export type ReservationWithRelations = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -8522,7 +8522,7 @@ export type ReservationWithRelations = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -8558,7 +8558,7 @@ export type ReservationWithRelations = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -8568,7 +8568,7 @@ export type ReservationWithRelations = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -8604,11 +8604,11 @@ export type ReservationWithRelations = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -9753,7 +9753,7 @@ export type Terrain = {
   geoJson: {
     type: "Point";
     coordinates: number[];
-  } | {
+  } | null | {
     type: "MultiPoint";
     coordinates: number[][];
   } | {
@@ -9794,7 +9794,7 @@ export type Terrain = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -9830,7 +9830,7 @@ export type Terrain = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -9840,7 +9840,7 @@ export type Terrain = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -9876,11 +9876,11 @@ export type Terrain = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
-  } | null;
+  };
   id: string;
   metadata: unknown;
   name: string;
@@ -10020,7 +10020,7 @@ export type ThermostatWithRelations = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -10061,7 +10061,7 @@ export type ThermostatWithRelations = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -10097,7 +10097,7 @@ export type ThermostatWithRelations = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -10107,7 +10107,7 @@ export type ThermostatWithRelations = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -10143,11 +10143,11 @@ export type ThermostatWithRelations = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -10533,7 +10533,7 @@ export type OrganizationProfileUpdateBody = {
   legalName?: string | null;
   locale?: "nl" | "fr" | "en" | "de" | "es" | "it" | "pl" | "pt" | "ro";
   vatNumber?: string | null;
-  iban?: "" | null | string;
+  iban?: "" | string | null;
   bic?: string | null;
   address?: string | null;
   zipCode?: string | null;
@@ -10541,9 +10541,9 @@ export type OrganizationProfileUpdateBody = {
   country?: string;
   currency?: "EUR" | "GBP" | "CHF" | "PLN" | "RON" | "CZK" | "DKK" | "SEK" | "NOK" | "USD";
   legalForm?: string | null;
-  email?: string | "" | null;
+  email?: string | null | "";
   phone?: string | null;
-  supportEmail?: string | "" | null;
+  supportEmail?: string | null | "";
   accountantEmails?: string[];
   website?: string | null;
 };
@@ -11037,7 +11037,7 @@ export type TerrainsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("terrainType" | "reservations" | "meters" | "meterCabinets" | "thermostats" | "occupations" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "occupation" | "customer")[];
-  terrainTypeId?: string | string[] | null;
+  terrainTypeId?: string | null | string[];
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   bookable?: boolean;
   surfaceArea?: number | {
@@ -11228,7 +11228,7 @@ export type TerrainsListResponse = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -11269,7 +11269,7 @@ export type TerrainsListResponse = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -11305,7 +11305,7 @@ export type TerrainsListResponse = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -11315,7 +11315,7 @@ export type TerrainsListResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -11351,11 +11351,11 @@ export type TerrainsListResponse = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     /** Only in the response when the request has `include=meterCabinets`. */
@@ -11474,7 +11474,7 @@ export type TerrainsListItem = {
   geoJson: {
     type: "Point";
     coordinates: number[];
-  } | {
+  } | null | {
     type: "MultiPoint";
     coordinates: number[][];
   } | {
@@ -11515,7 +11515,7 @@ export type TerrainsListItem = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -11551,7 +11551,7 @@ export type TerrainsListItem = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -11561,7 +11561,7 @@ export type TerrainsListItem = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -11597,11 +11597,11 @@ export type TerrainsListItem = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
-  } | null;
+  };
   id: string;
   metadata: unknown;
   /** Only in the response when the request has `include=meterCabinets`. */
@@ -11722,7 +11722,7 @@ export type TerrainsCreateBody = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -11758,7 +11758,7 @@ export type TerrainsCreateBody = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -11768,7 +11768,7 @@ export type TerrainsCreateBody = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -11804,7 +11804,7 @@ export type TerrainsCreateBody = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
@@ -11876,7 +11876,7 @@ export type TerrainsGetResponse = {
   geoJson: {
     type: "Point";
     coordinates: number[];
-  } | {
+  } | null | {
     type: "MultiPoint";
     coordinates: number[][];
   } | {
@@ -11917,7 +11917,7 @@ export type TerrainsGetResponse = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -11953,7 +11953,7 @@ export type TerrainsGetResponse = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -11963,7 +11963,7 @@ export type TerrainsGetResponse = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -11999,11 +11999,11 @@ export type TerrainsGetResponse = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
-  } | null;
+  };
   id: string;
   metadata: unknown;
   /** Only in the response when the request has `include=meterCabinets`. */
@@ -12124,7 +12124,7 @@ export type TerrainsReplaceBody = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -12160,7 +12160,7 @@ export type TerrainsReplaceBody = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -12170,7 +12170,7 @@ export type TerrainsReplaceBody = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -12206,7 +12206,7 @@ export type TerrainsReplaceBody = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
@@ -12263,7 +12263,7 @@ export type TerrainsUpdateBody = {
     geometry: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -12299,7 +12299,7 @@ export type TerrainsUpdateBody = {
         type: "MultiPolygon";
         coordinates: unknown[][][];
       }[];
-    } | null;
+    };
     properties?: { [key: string]: unknown } | null;
     id?: string | number;
   } | {
@@ -12309,7 +12309,7 @@ export type TerrainsUpdateBody = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -12345,7 +12345,7 @@ export type TerrainsUpdateBody = {
           type: "MultiPolygon";
           coordinates: unknown[];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     }[];
@@ -12761,11 +12761,11 @@ export type TasksListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[];
-  commentId?: string | string[] | null;
-  parentId?: string | string[] | null;
-  chosenActionId?: string | string[] | null;
-  actionChosenById?: string | string[] | null;
-  createdById?: string | string[] | null;
+  commentId?: string | null | string[];
+  parentId?: string | null | string[];
+  chosenActionId?: string | null | string[];
+  actionChosenById?: string | null | string[];
+  createdById?: string | null | string[];
   status?: "PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED" | ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[] | {
     in?: ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[];
     notIn?: ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[];
@@ -13541,7 +13541,7 @@ export type TaskViewsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("sharedWith" | "sharedWithGroups" | "owner" | "tasks" | "userStates" | "shares" | "follows" | "eventLogs" | "auditLogs")[];
-  ownerId?: string | string[] | null;
+  ownerId?: string | null | string[];
   kind?: "MANUAL" | "SMART" | ("MANUAL" | "SMART")[] | {
     in?: ("MANUAL" | "SMART")[];
     notIn?: ("MANUAL" | "SMART")[];
@@ -14015,11 +14015,11 @@ export type CustomerTasksListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[];
-  commentId?: string | string[] | null;
-  parentId?: string | string[] | null;
-  chosenActionId?: string | string[] | null;
-  actionChosenById?: string | string[] | null;
-  createdById?: string | string[] | null;
+  commentId?: string | null | string[];
+  parentId?: string | null | string[];
+  chosenActionId?: string | null | string[];
+  actionChosenById?: string | null | string[];
+  createdById?: string | null | string[];
   status?: "PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED" | ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[] | {
     in?: ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[];
     notIn?: ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[];
@@ -17290,7 +17290,7 @@ export type NfcTagsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("authorizedGroups" | "customer" | "transactions" | "physicalCheckReceipts" | "walletPasses" | "eventLogs" | "auditLogs")[];
-  customerId?: string | string[] | null;
+  customerId?: string | null | string[];
   type?: "CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET" | ("CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET")[] | {
     in?: ("CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET")[];
     notIn?: ("CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET")[];
@@ -17853,8 +17853,8 @@ export type NfcTagTransactionsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("nfcTag" | "controller")[];
-  controllerId?: string | string[] | null;
-  tapId?: string | string[] | null;
+  controllerId?: string | null | string[];
+  tapId?: string | null | string[];
   actorType?: "CONTROLLER" | "USER" | "APP" | "SYSTEM" | ("CONTROLLER" | "USER" | "APP" | "SYSTEM")[] | {
     in?: ("CONTROLLER" | "USER" | "APP" | "SYSTEM")[];
     notIn?: ("CONTROLLER" | "USER" | "APP" | "SYSTEM")[];
@@ -18385,9 +18385,9 @@ export type CallsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[];
-  customerId?: string | string[] | null;
-  contactId?: string | string[] | null;
-  currentTranscriptionId?: string | string[] | null;
+  customerId?: string | null | string[];
+  contactId?: string | null | string[];
+  currentTranscriptionId?: string | null | string[];
   state?: "CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED" | ("CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED")[] | {
     in?: ("CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED")[];
     notIn?: ("CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED")[];
@@ -18568,9 +18568,9 @@ export type InboxThreadsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
-  externalThreadId?: string | string[] | null;
-  customerId?: string | string[] | null;
-  contactId?: string | string[] | null;
+  externalThreadId?: string | null | string[];
+  customerId?: string | null | string[];
+  contactId?: string | null | string[];
   channel?: "WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE" | ("WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE")[] | {
     in?: ("WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE")[];
     notIn?: ("WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE")[];
@@ -19078,9 +19078,9 @@ export type InboxThreadsMessagesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("thread" | "sentByUser" | "replyToMessage" | "replies" | "attachments" | "aiSources")[];
-  externalMessageId?: string | string[] | null;
-  replyToMessageId?: string | string[] | null;
-  sentByUserId?: string | string[] | null;
+  externalMessageId?: string | null | string[];
+  replyToMessageId?: string | null | string[];
+  sentByUserId?: string | null | string[];
   direction?: "INBOUND" | "OUTBOUND" | ("INBOUND" | "OUTBOUND")[] | {
     in?: ("INBOUND" | "OUTBOUND")[];
     notIn?: ("INBOUND" | "OUTBOUND")[];
@@ -19726,7 +19726,7 @@ export type SearchSearchResponse = {
       geoJson: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -19767,7 +19767,7 @@ export type SearchSearchResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -19803,7 +19803,7 @@ export type SearchSearchResponse = {
             type: "MultiPolygon";
             coordinates: unknown[][][];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       } | {
@@ -19813,7 +19813,7 @@ export type SearchSearchResponse = {
           geometry: {
             type: "Point";
             coordinates: number[];
-          } | {
+          } | null | {
             type: "MultiPoint";
             coordinates: number[][];
           } | {
@@ -19849,11 +19849,11 @@ export type SearchSearchResponse = {
               type: "MultiPolygon";
               coordinates: unknown[];
             }[];
-          } | null;
+          };
           properties?: { [key: string]: unknown } | null;
           id?: string | number;
         }[];
-      } | null;
+      };
       id: string;
       metadata: unknown;
       name: string;
@@ -20771,7 +20771,7 @@ export type CustomersGetResponse = {
 export type CustomersUpdateBody = {
   firstName?: string;
   lastName?: string | null;
-  email?: string | "" | null;
+  email?: string | null | "";
   phone?: string | null;
   address?: string | null;
   city?: string | null;
@@ -21208,7 +21208,7 @@ export type ContactsCreateBody = {
   customerId: string;
   firstName: string;
   lastName?: string | null;
-  email?: string | "" | null;
+  email?: string | null | "";
   phone?: string | null;
   relation?: "SPOUSE" | "CHILD" | "GRANDCHILD" | "PARENT" | "SIBLING" | "FRIEND" | "COLLEAGUE" | "COMPANY_MANAGER" | "OTHER";
   relationOther?: string | null;
@@ -21253,7 +21253,7 @@ export type ContactsGetResponse = {
 export type ContactsUpdateBody = {
   firstName?: string;
   lastName?: string | null;
-  email?: string | "" | null;
+  email?: string | null | "";
   phone?: string | null;
   relation?: "SPOUSE" | "CHILD" | "GRANDCHILD" | "PARENT" | "SIBLING" | "FRIEND" | "COLLEAGUE" | "COMPANY_MANAGER" | "OTHER" | null;
   relationOther?: string | null;
@@ -21278,11 +21278,11 @@ export type InvoicesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "items" | "payments" | "paymentGroups" | "reversedFromInvoice" | "reversalInvoices" | "bookedBy" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "tasks" | "meterConsumptionBatches" | "printQueueJobs" | "reservations" | "reservationGroups" | "paymentInfo")[];
-  originalDisplayId?: string | string[] | null;
-  reversedFromInvoiceId?: string | string[] | null;
-  bookedById?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  peppolDocumentId?: string | string[] | null;
+  originalDisplayId?: string | null | string[];
+  reversedFromInvoiceId?: string | null | string[];
+  bookedById?: string | null | string[];
+  mandateId?: string | null | string[];
+  peppolDocumentId?: string | null | string[];
   status?: "DRAFT" | "BOOKED" | ("DRAFT" | "BOOKED")[] | {
     in?: ("DRAFT" | "BOOKED")[];
     notIn?: ("DRAFT" | "BOOKED")[];
@@ -22376,9 +22376,9 @@ export type InvoiceItemsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "product" | "actions" | "parentLine" | "childLines" | "reservation")[];
-  productId?: string | string[] | null;
-  parentItemId?: string | string[] | null;
-  reservationId?: string | string[] | null;
+  productId?: string | null | string[];
+  parentItemId?: string | null | string[];
+  reservationId?: string | null | string[];
   style?: "DEFAULT" | "INFO" | ("DEFAULT" | "INFO")[] | {
     in?: ("DEFAULT" | "INFO")[];
     notIn?: ("DEFAULT" | "INFO")[];
@@ -22641,9 +22641,9 @@ export type MetersListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("readings" | "terrain" | "lastReading" | "alarms" | "anomalies" | "consumptionBatches" | "icyMetadata" | "tillorHydrodigitMetadata" | "tillorEm300Metadata" | "meterCabinet" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "occupation" | "customer" | "activeAlarms")[];
-  terrainId?: string | string[] | null;
-  lastReadingId?: string | string[] | null;
-  meterCabinetId?: string | string[] | null;
+  terrainId?: string | null | string[];
+  lastReadingId?: string | null | string[];
+  meterCabinetId?: string | null | string[];
   type?: "ELECTRICITY" | "WATER" | "GAS" | ("ELECTRICITY" | "WATER" | "GAS")[] | {
     in?: ("ELECTRICITY" | "WATER" | "GAS")[];
     notIn?: ("ELECTRICITY" | "WATER" | "GAS")[];
@@ -22908,7 +22908,7 @@ export type MetersListResponse = {
       geoJson: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -22949,7 +22949,7 @@ export type MetersListResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -22985,7 +22985,7 @@ export type MetersListResponse = {
             type: "MultiPolygon";
             coordinates: unknown[][][];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       } | {
@@ -22995,7 +22995,7 @@ export type MetersListResponse = {
           geometry: {
             type: "Point";
             coordinates: number[];
-          } | {
+          } | null | {
             type: "MultiPoint";
             coordinates: number[][];
           } | {
@@ -23031,11 +23031,11 @@ export type MetersListResponse = {
               type: "MultiPolygon";
               coordinates: unknown[];
             }[];
-          } | null;
+          };
           properties?: { [key: string]: unknown } | null;
           id?: string | number;
         }[];
-      } | null;
+      };
       id: string;
       metadata: unknown;
       name: string;
@@ -23196,7 +23196,7 @@ export type MetersListItem = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -23237,7 +23237,7 @@ export type MetersListItem = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -23273,7 +23273,7 @@ export type MetersListItem = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -23283,7 +23283,7 @@ export type MetersListItem = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -23319,11 +23319,11 @@ export type MetersListItem = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -23516,7 +23516,7 @@ export type MetersGetResponse = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -23557,7 +23557,7 @@ export type MetersGetResponse = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -23593,7 +23593,7 @@ export type MetersGetResponse = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -23603,7 +23603,7 @@ export type MetersGetResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -23639,11 +23639,11 @@ export type MetersGetResponse = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -23954,9 +23954,9 @@ export type IntegrationAlarmsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("meter" | "icyController")[];
-  externalId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  icyControllerId?: string | string[] | null;
+  externalId?: string | null | string[];
+  meterId?: string | null | string[];
+  icyControllerId?: string | null | string[];
   startedAt?: {
     from?: string;
     to?: string;
@@ -24018,8 +24018,8 @@ export type OccupationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "reservation" | "terrain" | "extendProduct" | "eventLogs" | "auditLogs")[];
-  reservationId?: string | string[] | null;
-  extendProductId?: string | string[] | null;
+  reservationId?: string | null | string[];
+  extendProductId?: string | null | string[];
   occupationType?: "OWN_ACCOMMODATION" | "RENTAL_CARAVAN" | ("OWN_ACCOMMODATION" | "RENTAL_CARAVAN")[] | {
     in?: ("OWN_ACCOMMODATION" | "RENTAL_CARAVAN")[];
     notIn?: ("OWN_ACCOMMODATION" | "RENTAL_CARAVAN")[];
@@ -24243,7 +24243,7 @@ export type OccupationsListResponse = {
       geoJson: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -24284,7 +24284,7 @@ export type OccupationsListResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -24320,7 +24320,7 @@ export type OccupationsListResponse = {
             type: "MultiPolygon";
             coordinates: unknown[][][];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       } | {
@@ -24330,7 +24330,7 @@ export type OccupationsListResponse = {
           geometry: {
             type: "Point";
             coordinates: number[];
-          } | {
+          } | null | {
             type: "MultiPoint";
             coordinates: number[][];
           } | {
@@ -24366,11 +24366,11 @@ export type OccupationsListResponse = {
               type: "MultiPolygon";
               coordinates: unknown[];
             }[];
-          } | null;
+          };
           properties?: { [key: string]: unknown } | null;
           id?: string | number;
         }[];
-      } | null;
+      };
       id: string;
       metadata: unknown;
       meters?: Meter[];
@@ -24520,7 +24520,7 @@ export type OccupationsListItem = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -24561,7 +24561,7 @@ export type OccupationsListItem = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -24597,7 +24597,7 @@ export type OccupationsListItem = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -24607,7 +24607,7 @@ export type OccupationsListItem = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -24643,11 +24643,11 @@ export type OccupationsListItem = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     meters?: Meter[];
@@ -24825,7 +24825,7 @@ export type OccupationsGetResponse = {
     geoJson: {
       type: "Point";
       coordinates: number[];
-    } | {
+    } | null | {
       type: "MultiPoint";
       coordinates: number[][];
     } | {
@@ -24866,7 +24866,7 @@ export type OccupationsGetResponse = {
       geometry: {
         type: "Point";
         coordinates: number[];
-      } | {
+      } | null | {
         type: "MultiPoint";
         coordinates: number[][];
       } | {
@@ -24902,7 +24902,7 @@ export type OccupationsGetResponse = {
           type: "MultiPolygon";
           coordinates: unknown[][][];
         }[];
-      } | null;
+      };
       properties?: { [key: string]: unknown } | null;
       id?: string | number;
     } | {
@@ -24912,7 +24912,7 @@ export type OccupationsGetResponse = {
         geometry: {
           type: "Point";
           coordinates: number[];
-        } | {
+        } | null | {
           type: "MultiPoint";
           coordinates: number[][];
         } | {
@@ -24948,11 +24948,11 @@ export type OccupationsGetResponse = {
             type: "MultiPolygon";
             coordinates: unknown[];
           }[];
-        } | null;
+        };
         properties?: { [key: string]: unknown } | null;
         id?: string | number;
       }[];
-    } | null;
+    };
     id: string;
     metadata: unknown;
     name: string;
@@ -25038,9 +25038,9 @@ export type ControllersListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("nfcTagTransactions" | "controllerGroup" | "tariffPlan" | "paymentPoint" | "settings" | "eventLogs" | "auditLogs")[];
-  controllerGroupId?: string | string[] | null;
-  tariffPlanId?: string | string[] | null;
-  paymentPointId?: string | string[] | null;
+  controllerGroupId?: string | null | string[];
+  tariffPlanId?: string | null | string[];
+  paymentPointId?: string | null | string[];
   type?: "ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE" | ("ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE")[] | {
     in?: ("ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE")[];
     notIn?: ("ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE")[];
@@ -25986,8 +25986,8 @@ export type ThermostatsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("terrain" | "thermostatCommands" | "eventLogs" | "auditLogs")[];
-  terrainId?: string | string[] | null;
-  loraApplicationId?: string | string[] | null;
+  terrainId?: string | null | string[];
+  loraApplicationId?: string | null | string[];
   mode?: "HEAT" | "EM_HEAT" | "COOL" | "AUTO" | ("HEAT" | "EM_HEAT" | "COOL" | "AUTO")[] | {
     in?: ("HEAT" | "EM_HEAT" | "COOL" | "AUTO")[];
     notIn?: ("HEAT" | "EM_HEAT" | "COOL" | "AUTO")[];
@@ -26498,7 +26498,7 @@ export type ThermostatCommandsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: "thermostat"[];
-  createdById?: string | string[] | null;
+  createdById?: string | null | string[];
   kind?: "SETTING" | "ACTION" | ("SETTING" | "ACTION")[] | {
     in?: ("SETTING" | "ACTION")[];
     notIn?: ("SETTING" | "ACTION")[];
@@ -26702,7 +26702,7 @@ export type MeterCabinetsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("terrain" | "meters" | "eventLogs" | "auditLogs")[];
-  terrainId?: string | string[] | null;
+  terrainId?: string | null | string[];
   createdAt?: {
     from?: string;
     to?: string;
@@ -26822,9 +26822,9 @@ export type ReservationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "preferredTerrain" | "occupations" | "guestSegments" | "extras" | "accessMethods" | "invoiceItems" | "promoCodeRedemption" | "reservationGroup" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "invoice")[];
-  preferredTerrainId?: string | string[] | null;
-  reservationGroupId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
+  preferredTerrainId?: string | null | string[];
+  reservationGroupId?: string | null | string[];
+  invoiceId?: string | null | string[];
   status?: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED" | ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[] | {
     in?: ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[];
     notIn?: ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[];
@@ -27201,9 +27201,9 @@ export type CustomerReservationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "preferredTerrain" | "occupations" | "guestSegments" | "extras" | "accessMethods" | "invoiceItems" | "promoCodeRedemption" | "reservationGroup" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "invoice")[];
-  preferredTerrainId?: string | string[] | null;
-  reservationGroupId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
+  preferredTerrainId?: string | null | string[];
+  reservationGroupId?: string | null | string[];
+  invoiceId?: string | null | string[];
   status?: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED" | ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[] | {
     in?: ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[];
     notIn?: ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[];
@@ -28262,9 +28262,9 @@ export type DocumentsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "mandateAgreement" | "signatureRequestSources" | "signatureRequestSigned" | "eventLogs" | "auditLogs" | "printQueueJobs")[];
-  customerId?: string | string[] | null;
-  externalId?: string | string[] | null;
-  versionId?: string | string[] | null;
+  customerId?: string | null | string[];
+  externalId?: string | null | string[];
+  versionId?: string | null | string[];
   status?: "ACTIVE" | "ARCHIVED" | ("ACTIVE" | "ARCHIVED")[] | {
     in?: ("ACTIVE" | "ARCHIVED")[];
     notIn?: ("ACTIVE" | "ARCHIVED")[];
@@ -28473,8 +28473,8 @@ export type CustomerDocumentsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "mandateAgreement" | "signatureRequestSources" | "signatureRequestSigned" | "eventLogs" | "auditLogs" | "printQueueJobs")[];
-  externalId?: string | string[] | null;
-  versionId?: string | string[] | null;
+  externalId?: string | null | string[];
+  versionId?: string | null | string[];
   status?: "ACTIVE" | "ARCHIVED" | ("ACTIVE" | "ARCHIVED")[] | {
     in?: ("ACTIVE" | "ARCHIVED")[];
     notIn?: ("ACTIVE" | "ARCHIVED")[];
@@ -28625,8 +28625,8 @@ export type SignatureRequestsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "sourceDocument" | "signedDocument" | "signers" | "fields" | "eventLogs" | "auditLogs")[];
-  signedDocumentId?: string | string[] | null;
-  createdById?: string | string[] | null;
+  signedDocumentId?: string | null | string[];
+  createdById?: string | null | string[];
   status?: "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED" | ("DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED")[] | {
     in?: ("DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED")[];
     notIn?: ("DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED")[];
@@ -28924,12 +28924,12 @@ export type PaymentsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("createdBy" | "invoice" | "customer" | "statusChanges" | "setupMandate" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "paymentReport" | "paymentGroup" | "bankAccountTransaction")[];
-  createdById?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  customerId?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  paymentGroupId?: string | string[] | null;
+  createdById?: string | null | string[];
+  invoiceId?: string | null | string[];
+  customerId?: string | null | string[];
+  mandateId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  paymentGroupId?: string | null | string[];
   status?: "PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK" | ("PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK")[] | {
     in?: ("PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK")[];
     notIn?: ("PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK")[];
@@ -29325,7 +29325,7 @@ export type CustomerMandatesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "setupPayment" | "payments" | "customerInvoicingSettings" | "invoices" | "agreement" | "eventLogs" | "auditLogs")[];
-  setupPaymentId?: string | string[] | null;
+  setupPaymentId?: string | null | string[];
   status?: "PENDING" | "ACTIVE" | "INACTIVE" | "CANCELED" | ("PENDING" | "ACTIVE" | "INACTIVE" | "CANCELED")[] | {
     in?: ("PENDING" | "ACTIVE" | "INACTIVE" | "CANCELED")[];
     notIn?: ("PENDING" | "ACTIVE" | "INACTIVE" | "CANCELED")[];
@@ -29745,11 +29745,11 @@ export type MandateAgreementsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "signedDocument" | "mandate")[];
-  signedDocumentId?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  setupPaymentId?: string | string[] | null;
-  createdById?: string | string[] | null;
-  signedOnDeviceById?: string | string[] | null;
+  signedDocumentId?: string | null | string[];
+  mandateId?: string | null | string[];
+  setupPaymentId?: string | null | string[];
+  createdById?: string | null | string[];
+  signedOnDeviceById?: string | null | string[];
   status?: "SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED" | ("SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED")[] | {
     in?: ("SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED")[];
     notIn?: ("SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED")[];
@@ -30017,12 +30017,12 @@ export type BankTransactionsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("paymentReport" | "payment" | "tasks")[];
-  externalId?: string | string[] | null;
-  creditorId?: string | string[] | null;
-  endToEndId?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  paymentId?: string | string[] | null;
+  externalId?: string | null | string[];
+  creditorId?: string | null | string[];
+  endToEndId?: string | null | string[];
+  mandateId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  paymentId?: string | null | string[];
   amount?: number | {
     or: {
       min?: number;
@@ -30228,9 +30228,9 @@ export type IdentityDocumentScansListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[];
-  customerId?: string | string[] | null;
-  contactId?: string | string[] | null;
-  matchingCustomerId?: string | string[] | null;
+  customerId?: string | null | string[];
+  contactId?: string | null | string[];
+  matchingCustomerId?: string | null | string[];
   provider?: "OSMOND" | "OSMOND"[] | {
     in?: "OSMOND"[];
     notIn?: "OSMOND"[];
@@ -30407,10 +30407,10 @@ export type AccessLogsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "accessMethod" | "lastForAccessMethod" | "accessPoint" | "matchedLprEntry" | "matchedByEntries")[];
-  customerId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  accessPointId?: string | string[] | null;
-  matchedLprEntryId?: string | string[] | null;
+  customerId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  accessPointId?: string | null | string[];
+  matchedLprEntryId?: string | null | string[];
   accessMethodType?: "NFC" | "QR_CODE" | "LPR" | "PIN_CODE" | ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[] | {
     in?: ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[];
     notIn?: ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[];
@@ -30875,8 +30875,8 @@ export type AccessMethodsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "reservation" | "lastAccessLogEntry" | "accessLogEntries" | "operations" | "walletPasses" | "printQueueJobs" | "vehiclePresences" | "eventLogs" | "auditLogs" | "cardLabel")[];
-  reservationId?: string | string[] | null;
-  lastAccessLogEntryId?: string | string[] | null;
+  reservationId?: string | null | string[];
+  lastAccessLogEntryId?: string | null | string[];
   type?: "NFC" | "QR_CODE" | "LPR" | "PIN_CODE" | ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[] | {
     in?: ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[];
     notIn?: ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[];
@@ -31199,7 +31199,7 @@ export type AccessPointStateEventsListResponse = {
     /** Only in the response when the request has `include=accessPoint`. */
     accessPoint?: {
       actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-      closeConfig: never | null;
+      closeConfig: null;
       createdAt: string;
       description: string | null;
       dialPinCodes: { [key: string]: {
@@ -31214,7 +31214,7 @@ export type AccessPointStateEventsListResponse = {
       isActive: boolean;
       lastLprHeartbeatAt: string | null;
       name: string;
-      openConfig: never | null;
+      openConfig: null;
       physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
       physicalStateChangedAt: string | null;
       type: "ENTRANCE" | "EXIT";
@@ -31234,7 +31234,7 @@ export type AccessPointStateEventsListItem = {
   /** Only in the response when the request has `include=accessPoint`. */
   accessPoint?: {
     actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-    closeConfig: never | null;
+    closeConfig: null;
     createdAt: string;
     description: string | null;
     dialPinCodes: { [key: string]: {
@@ -31249,7 +31249,7 @@ export type AccessPointStateEventsListItem = {
     isActive: boolean;
     lastLprHeartbeatAt: string | null;
     name: string;
-    openConfig: never | null;
+    openConfig: null;
     physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
     physicalStateChangedAt: string | null;
     type: "ENTRANCE" | "EXIT";
@@ -31304,10 +31304,10 @@ export type AccessOperationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("accessController" | "accessMethod" | "targetCustomer" | "triggeredBy")[];
-  accessControllerId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  targetCustomerId?: string | string[] | null;
-  triggeredById?: string | string[] | null;
+  accessControllerId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  targetCustomerId?: string | null | string[];
+  triggeredById?: string | null | string[];
   action?: "CREATE" | "UPDATE" | "DELETE" | "SYNC" | "SYSTEM" | ("CREATE" | "UPDATE" | "DELETE" | "SYNC" | "SYSTEM")[] | {
     in?: ("CREATE" | "UPDATE" | "DELETE" | "SYNC" | "SYSTEM")[];
     notIn?: ("CREATE" | "UPDATE" | "DELETE" | "SYNC" | "SYSTEM")[];
@@ -31402,9 +31402,9 @@ export type VehiclePresencesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("lastAccessPoint" | "accessMethod" | "customer")[];
-  lastAccessPointId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  customerId?: string | string[] | null;
+  lastAccessPointId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  customerId?: string | null | string[];
   status?: "INSIDE" | "GHOST" | "LEFT" | ("INSIDE" | "GHOST" | "LEFT")[] | {
     in?: ("INSIDE" | "GHOST" | "LEFT")[];
     notIn?: ("INSIDE" | "GHOST" | "LEFT")[];
@@ -31519,7 +31519,7 @@ export type VehiclePresencesListResponse = {
     /** Only in the response when the request has `include=lastAccessPoint`. */
     lastAccessPoint?: {
       actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-      closeConfig: never | null;
+      closeConfig: null;
       createdAt: string;
       description: string | null;
       dialPinCodes: { [key: string]: {
@@ -31534,7 +31534,7 @@ export type VehiclePresencesListResponse = {
       isActive: boolean;
       lastLprHeartbeatAt: string | null;
       name: string;
-      openConfig: never | null;
+      openConfig: null;
       physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
       physicalStateChangedAt: string | null;
       type: "ENTRANCE" | "EXIT";
@@ -31613,7 +31613,7 @@ export type VehiclePresencesListItem = {
   /** Only in the response when the request has `include=lastAccessPoint`. */
   lastAccessPoint?: {
     actuatorType: "CONNECTOR" | "SHELLY" | "UNIFI";
-    closeConfig: never | null;
+    closeConfig: null;
     createdAt: string;
     description: string | null;
     dialPinCodes: { [key: string]: {
@@ -31628,7 +31628,7 @@ export type VehiclePresencesListItem = {
     isActive: boolean;
     lastLprHeartbeatAt: string | null;
     name: string;
-    openConfig: never | null;
+    openConfig: null;
     physicalState: "CLOSED" | "MOVING" | "OPEN" | "UNKNOWN";
     physicalStateChangedAt: string | null;
     type: "ENTRANCE" | "EXIT";
@@ -31677,72 +31677,72 @@ export type AuditListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[];
-  invoiceId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  triggeredById?: string | string[] | null;
-  userId?: string | string[] | null;
-  customerId?: string | string[] | null;
-  occupationId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  meterReadingId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  productId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  commentId?: string | string[] | null;
-  organizationSettingsId?: string | string[] | null;
-  organizationMembershipId?: string | string[] | null;
-  nativeDeviceId?: string | string[] | null;
-  oauthClientId?: string | string[] | null;
-  oauthConsentId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  contactId?: string | string[] | null;
-  customerInvoicingSettingsId?: string | string[] | null;
-  nfcTagId?: string | string[] | null;
-  identityDocumentScanId?: string | string[] | null;
-  documentId?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  signatureRequestId?: string | string[] | null;
-  paymentGroupId?: string | string[] | null;
-  controllerId?: string | string[] | null;
-  accessPointId?: string | string[] | null;
-  accessControllerId?: string | string[] | null;
-  organizationId?: string | string[] | null;
-  organizationInvitationId?: string | string[] | null;
-  apiKeyId?: string | string[] | null;
-  integrationInstallationId?: string | string[] | null;
-  webhookId?: string | string[] | null;
-  automationId?: string | string[] | null;
-  staffGroupId?: string | string[] | null;
-  terrainTypeId?: string | string[] | null;
-  meterCabinetId?: string | string[] | null;
-  thermostatId?: string | string[] | null;
-  controllerGroupId?: string | string[] | null;
-  controllerTariffPlanId?: string | string[] | null;
-  controllerPaymentPointId?: string | string[] | null;
-  customFieldDefinitionId?: string | string[] | null;
-  customEnumId?: string | string[] | null;
-  customerCommunicationSettingsId?: string | string[] | null;
-  taskLabelId?: string | string[] | null;
-  inboxTagId?: string | string[] | null;
-  taskViewId?: string | string[] | null;
-  customerLedgerOpeningBalanceId?: string | string[] | null;
-  bookingRateId?: string | string[] | null;
-  bookingExtraId?: string | string[] | null;
-  bookingPromoCodeId?: string | string[] | null;
-  bookingClosureId?: string | string[] | null;
-  tillieKnowledgeSourceId?: string | string[] | null;
-  tillieInstructionId?: string | string[] | null;
-  tillieMcpServerId?: string | string[] | null;
-  nfcTagDisplayNameId?: string | string[] | null;
-  auditLogId?: string | string[] | null;
-  actorApiKeyId?: string | string[] | null;
-  actorOauthClientId?: string | string[] | null;
-  actorImpersonatedById?: string | string[] | null;
-  actorAutomationId?: string | string[] | null;
-  actorAutomationRunId?: string | string[] | null;
-  originId?: string | string[] | null;
+  invoiceId?: string | null | string[];
+  paymentId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  triggeredById?: string | null | string[];
+  userId?: string | null | string[];
+  customerId?: string | null | string[];
+  occupationId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  meterReadingId?: string | null | string[];
+  reservationId?: string | null | string[];
+  productId?: string | null | string[];
+  taskId?: string | null | string[];
+  commentId?: string | null | string[];
+  organizationSettingsId?: string | null | string[];
+  organizationMembershipId?: string | null | string[];
+  nativeDeviceId?: string | null | string[];
+  oauthClientId?: string | null | string[];
+  oauthConsentId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  contactId?: string | null | string[];
+  customerInvoicingSettingsId?: string | null | string[];
+  nfcTagId?: string | null | string[];
+  identityDocumentScanId?: string | null | string[];
+  documentId?: string | null | string[];
+  mandateId?: string | null | string[];
+  signatureRequestId?: string | null | string[];
+  paymentGroupId?: string | null | string[];
+  controllerId?: string | null | string[];
+  accessPointId?: string | null | string[];
+  accessControllerId?: string | null | string[];
+  organizationId?: string | null | string[];
+  organizationInvitationId?: string | null | string[];
+  apiKeyId?: string | null | string[];
+  integrationInstallationId?: string | null | string[];
+  webhookId?: string | null | string[];
+  automationId?: string | null | string[];
+  staffGroupId?: string | null | string[];
+  terrainTypeId?: string | null | string[];
+  meterCabinetId?: string | null | string[];
+  thermostatId?: string | null | string[];
+  controllerGroupId?: string | null | string[];
+  controllerTariffPlanId?: string | null | string[];
+  controllerPaymentPointId?: string | null | string[];
+  customFieldDefinitionId?: string | null | string[];
+  customEnumId?: string | null | string[];
+  customerCommunicationSettingsId?: string | null | string[];
+  taskLabelId?: string | null | string[];
+  inboxTagId?: string | null | string[];
+  taskViewId?: string | null | string[];
+  customerLedgerOpeningBalanceId?: string | null | string[];
+  bookingRateId?: string | null | string[];
+  bookingExtraId?: string | null | string[];
+  bookingPromoCodeId?: string | null | string[];
+  bookingClosureId?: string | null | string[];
+  tillieKnowledgeSourceId?: string | null | string[];
+  tillieInstructionId?: string | null | string[];
+  tillieMcpServerId?: string | null | string[];
+  nfcTagDisplayNameId?: string | null | string[];
+  auditLogId?: string | null | string[];
+  actorApiKeyId?: string | null | string[];
+  actorOauthClientId?: string | null | string[];
+  actorImpersonatedById?: string | null | string[];
+  actorAutomationId?: string | null | string[];
+  actorAutomationRunId?: string | null | string[];
+  originId?: string | null | string[];
   type?: "INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED" | ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[] | {
     in?: ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[];
     notIn?: ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[];
@@ -32049,71 +32049,71 @@ export type CustomerEventsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[];
-  invoiceId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  triggeredById?: string | string[] | null;
-  userId?: string | string[] | null;
-  occupationId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  meterReadingId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  productId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  commentId?: string | string[] | null;
-  organizationSettingsId?: string | string[] | null;
-  organizationMembershipId?: string | string[] | null;
-  nativeDeviceId?: string | string[] | null;
-  oauthClientId?: string | string[] | null;
-  oauthConsentId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  contactId?: string | string[] | null;
-  customerInvoicingSettingsId?: string | string[] | null;
-  nfcTagId?: string | string[] | null;
-  identityDocumentScanId?: string | string[] | null;
-  documentId?: string | string[] | null;
-  mandateId?: string | string[] | null;
-  signatureRequestId?: string | string[] | null;
-  paymentGroupId?: string | string[] | null;
-  controllerId?: string | string[] | null;
-  accessPointId?: string | string[] | null;
-  accessControllerId?: string | string[] | null;
-  organizationId?: string | string[] | null;
-  organizationInvitationId?: string | string[] | null;
-  apiKeyId?: string | string[] | null;
-  integrationInstallationId?: string | string[] | null;
-  webhookId?: string | string[] | null;
-  automationId?: string | string[] | null;
-  staffGroupId?: string | string[] | null;
-  terrainTypeId?: string | string[] | null;
-  meterCabinetId?: string | string[] | null;
-  thermostatId?: string | string[] | null;
-  controllerGroupId?: string | string[] | null;
-  controllerTariffPlanId?: string | string[] | null;
-  controllerPaymentPointId?: string | string[] | null;
-  customFieldDefinitionId?: string | string[] | null;
-  customEnumId?: string | string[] | null;
-  customerCommunicationSettingsId?: string | string[] | null;
-  taskLabelId?: string | string[] | null;
-  inboxTagId?: string | string[] | null;
-  taskViewId?: string | string[] | null;
-  customerLedgerOpeningBalanceId?: string | string[] | null;
-  bookingRateId?: string | string[] | null;
-  bookingExtraId?: string | string[] | null;
-  bookingPromoCodeId?: string | string[] | null;
-  bookingClosureId?: string | string[] | null;
-  tillieKnowledgeSourceId?: string | string[] | null;
-  tillieInstructionId?: string | string[] | null;
-  tillieMcpServerId?: string | string[] | null;
-  nfcTagDisplayNameId?: string | string[] | null;
-  auditLogId?: string | string[] | null;
-  actorApiKeyId?: string | string[] | null;
-  actorOauthClientId?: string | string[] | null;
-  actorImpersonatedById?: string | string[] | null;
-  actorAutomationId?: string | string[] | null;
-  actorAutomationRunId?: string | string[] | null;
-  originId?: string | string[] | null;
+  invoiceId?: string | null | string[];
+  paymentId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  triggeredById?: string | null | string[];
+  userId?: string | null | string[];
+  occupationId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  meterReadingId?: string | null | string[];
+  reservationId?: string | null | string[];
+  productId?: string | null | string[];
+  taskId?: string | null | string[];
+  commentId?: string | null | string[];
+  organizationSettingsId?: string | null | string[];
+  organizationMembershipId?: string | null | string[];
+  nativeDeviceId?: string | null | string[];
+  oauthClientId?: string | null | string[];
+  oauthConsentId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  contactId?: string | null | string[];
+  customerInvoicingSettingsId?: string | null | string[];
+  nfcTagId?: string | null | string[];
+  identityDocumentScanId?: string | null | string[];
+  documentId?: string | null | string[];
+  mandateId?: string | null | string[];
+  signatureRequestId?: string | null | string[];
+  paymentGroupId?: string | null | string[];
+  controllerId?: string | null | string[];
+  accessPointId?: string | null | string[];
+  accessControllerId?: string | null | string[];
+  organizationId?: string | null | string[];
+  organizationInvitationId?: string | null | string[];
+  apiKeyId?: string | null | string[];
+  integrationInstallationId?: string | null | string[];
+  webhookId?: string | null | string[];
+  automationId?: string | null | string[];
+  staffGroupId?: string | null | string[];
+  terrainTypeId?: string | null | string[];
+  meterCabinetId?: string | null | string[];
+  thermostatId?: string | null | string[];
+  controllerGroupId?: string | null | string[];
+  controllerTariffPlanId?: string | null | string[];
+  controllerPaymentPointId?: string | null | string[];
+  customFieldDefinitionId?: string | null | string[];
+  customEnumId?: string | null | string[];
+  customerCommunicationSettingsId?: string | null | string[];
+  taskLabelId?: string | null | string[];
+  inboxTagId?: string | null | string[];
+  taskViewId?: string | null | string[];
+  customerLedgerOpeningBalanceId?: string | null | string[];
+  bookingRateId?: string | null | string[];
+  bookingExtraId?: string | null | string[];
+  bookingPromoCodeId?: string | null | string[];
+  bookingClosureId?: string | null | string[];
+  tillieKnowledgeSourceId?: string | null | string[];
+  tillieInstructionId?: string | null | string[];
+  tillieMcpServerId?: string | null | string[];
+  nfcTagDisplayNameId?: string | null | string[];
+  auditLogId?: string | null | string[];
+  actorApiKeyId?: string | null | string[];
+  actorOauthClientId?: string | null | string[];
+  actorImpersonatedById?: string | null | string[];
+  actorAutomationId?: string | null | string[];
+  actorAutomationRunId?: string | null | string[];
+  originId?: string | null | string[];
   type?: "INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED" | ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[] | {
     in?: ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[];
     notIn?: ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[];
@@ -32370,13 +32370,13 @@ export type AttachmentsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("comment" | "task" | "inboxMessage" | "eventLog" | "meterReading" | "tillieKnowledgeSource" | "createdBy")[];
-  commentId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  inboxMessageId?: string | string[] | null;
-  eventLogId?: string | string[] | null;
-  meterReadingId?: string | string[] | null;
-  tillieKnowledgeSourceId?: string | string[] | null;
-  createdById?: string | string[] | null;
+  commentId?: string | null | string[];
+  taskId?: string | null | string[];
+  inboxMessageId?: string | null | string[];
+  eventLogId?: string | null | string[];
+  meterReadingId?: string | null | string[];
+  tillieKnowledgeSourceId?: string | null | string[];
+  createdById?: string | null | string[];
   storageType?: "S3" | "DIRECT" | "LINK" | ("S3" | "DIRECT" | "LINK")[] | {
     in?: ("S3" | "DIRECT" | "LINK")[];
     notIn?: ("S3" | "DIRECT" | "LINK")[];
@@ -32544,18 +32544,18 @@ export type CommentsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("resolvedBy" | "customer" | "invoice" | "reservation" | "payment" | "terrain" | "meter" | "paymentReport" | "task" | "createdBy" | "parent" | "replies" | "mentionedUsers" | "attachments" | "tasks" | "emailReplyTokens" | "eventLogs" | "auditLogs")[];
-  inboundEmailId?: string | string[] | null;
-  resolvedById?: string | string[] | null;
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  createdById?: string | string[] | null;
-  parentId?: string | string[] | null;
+  inboundEmailId?: string | null | string[];
+  resolvedById?: string | null | string[];
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  reservationId?: string | null | string[];
+  paymentId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  taskId?: string | null | string[];
+  createdById?: string | null | string[];
+  parentId?: string | null | string[];
   style?: "NORMAL" | "INFO" | "WARNING" | "ALERT" | ("NORMAL" | "INFO" | "WARNING" | "ALERT")[] | {
     in?: ("NORMAL" | "INFO" | "WARNING" | "ALERT")[];
     notIn?: ("NORMAL" | "INFO" | "WARNING" | "ALERT")[];
@@ -32733,18 +32733,18 @@ export type CommentsListAsTreeQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("resolvedBy" | "customer" | "invoice" | "reservation" | "payment" | "terrain" | "meter" | "paymentReport" | "task" | "createdBy" | "parent" | "replies" | "mentionedUsers" | "attachments" | "tasks" | "emailReplyTokens" | "eventLogs" | "auditLogs")[];
-  inboundEmailId?: string | string[] | null;
-  resolvedById?: string | string[] | null;
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  createdById?: string | string[] | null;
-  parentId?: string | string[] | null;
+  inboundEmailId?: string | null | string[];
+  resolvedById?: string | null | string[];
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  reservationId?: string | null | string[];
+  paymentId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  taskId?: string | null | string[];
+  createdById?: string | null | string[];
+  parentId?: string | null | string[];
   style?: "NORMAL" | "INFO" | "WARNING" | "ALERT" | ("NORMAL" | "INFO" | "WARNING" | "ALERT")[] | {
     in?: ("NORMAL" | "INFO" | "WARNING" | "ALERT")[];
     notIn?: ("NORMAL" | "INFO" | "WARNING" | "ALERT")[];
@@ -32984,26 +32984,26 @@ export type CommentsListAsTreeResponse = {
 }[];
 
 export type CommentsGetPdfQuery = {
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  taskId?: string | string[] | null;
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  reservationId?: string | null | string[];
+  paymentId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  taskId?: string | null | string[];
   rootCommentId?: string;
 };
 
 export type CommentsPreviewPdfQuery = {
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  reservationId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  terrainId?: string | string[] | null;
-  meterId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  taskId?: string | string[] | null;
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  reservationId?: string | null | string[];
+  paymentId?: string | null | string[];
+  terrainId?: string | null | string[];
+  meterId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  taskId?: string | null | string[];
   rootCommentId?: string;
 };
 
@@ -33025,7 +33025,7 @@ export type PaymentReportsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("payments" | "bankAccountTransactions" | "eventLogs" | "comments" | "printQueueJobs")[];
-  mollieSettlementId?: string | string[] | null;
+  mollieSettlementId?: string | null | string[];
   status?: "CONCEPT" | "FINAL" | ("CONCEPT" | "FINAL")[] | {
     in?: ("CONCEPT" | "FINAL")[];
     notIn?: ("CONCEPT" | "FINAL")[];
@@ -33198,7 +33198,7 @@ export type PaymentGroupsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "payments" | "eventLogs" | "auditLogs")[];
-  invoiceId?: string | string[] | null;
+  invoiceId?: string | null | string[];
   status?: "OPEN" | "ASSIGNED" | ("OPEN" | "ASSIGNED")[] | {
     in?: ("OPEN" | "ASSIGNED")[];
     notIn?: ("OPEN" | "ASSIGNED")[];
@@ -33460,7 +33460,7 @@ export type AutomationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("runs" | "taskActions" | "webhookDeliveries" | "eventLogs" | "auditLogs")[];
-  createdById?: string | string[] | null;
+  createdById?: string | null | string[];
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   enabled?: boolean;
   createdAt?: {
@@ -33850,7 +33850,7 @@ export type AutomationsLoadTestContextBody = {
   records: { [key: string]: string };
 };
 
-export type AutomationsLoadTestContextResponse = { [key: string]: { [key: string]: unknown } | unknown[] | boolean | number | string | null };
+export type AutomationsLoadTestContextResponse = { [key: string]: { [key: string]: unknown } | unknown[] | null | boolean | number | string };
 
 export type AutomationHooksReceiveAutomationWebhookBody = unknown;
 
@@ -33867,13 +33867,13 @@ export type AutomationRunsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: "automation"[];
-  subjectId?: string | string[] | null;
-  nextNodeId?: string | string[] | null;
-  parentRunId?: string | string[] | null;
-  waitSubjectId?: string | string[] | null;
-  traceId?: string | string[] | null;
-  triggerRunId?: string | string[] | null;
-  wakeUpRunId?: string | string[] | null;
+  subjectId?: string | null | string[];
+  nextNodeId?: string | null | string[];
+  parentRunId?: string | null | string[];
+  waitSubjectId?: string | null | string[];
+  traceId?: string | null | string[];
+  triggerRunId?: string | null | string[];
+  wakeUpRunId?: string | null | string[];
   status?: "RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED" | ("RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED")[] | {
     in?: ("RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED")[];
     notIn?: ("RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED")[];
@@ -33959,7 +33959,7 @@ export type AutomationRunsListResponse = {
       forked?: boolean;
       missingVariables?: string[];
       nodeId: string;
-      payload?: { [key: string]: { [key: string]: unknown } | unknown[] | boolean | number | string | null } | null;
+      payload?: { [key: string]: { [key: string]: unknown } | unknown[] | null | boolean | number | string } | null;
       rules: {
         actual: string;
         expected: string;
@@ -34033,7 +34033,7 @@ export type AutomationRunsListItem = {
     forked?: boolean;
     missingVariables?: string[];
     nodeId: string;
-    payload?: { [key: string]: { [key: string]: unknown } | unknown[] | boolean | number | string | null } | null;
+    payload?: { [key: string]: { [key: string]: unknown } | unknown[] | null | boolean | number | string } | null;
     rules: {
       actual: string;
       expected: string;
@@ -34188,12 +34188,12 @@ export type PrintQueueListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[];
-  invoiceId?: string | string[] | null;
-  paymentReportId?: string | string[] | null;
-  accessMethodId?: string | string[] | null;
-  identityDocumentScanId?: string | string[] | null;
-  taskId?: string | string[] | null;
-  documentId?: string | string[] | null;
+  invoiceId?: string | null | string[];
+  paymentReportId?: string | null | string[];
+  accessMethodId?: string | null | string[];
+  identityDocumentScanId?: string | null | string[];
+  taskId?: string | null | string[];
+  documentId?: string | null | string[];
   type?: "INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4" | ("INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4")[] | {
     in?: ("INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4")[];
     notIn?: ("INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4")[];
@@ -34341,8 +34341,8 @@ export type OrganizationSettingsUpdateBody = {
   pdfPrintingEnabled?: boolean;
   autoPrintInvoiceOnPaid?: boolean;
   autoPrintIdentityDocumentScanOnLink?: boolean;
-  printerIp?: string | "" | null;
-  thermalPrinterIp?: string | "" | null;
+  printerIp?: string | null | string | "";
+  thermalPrinterIp?: string | null | string | "";
   thermalPrinterPaperWidthMm?: 58 | 80;
   showOthersPaymentMethod?: boolean;
   customerPortalEnabled?: boolean;
@@ -34359,7 +34359,7 @@ export type OrganizationSettingsUpdateBody = {
   posTopUpMaxAmount?: number;
   nfcTopUpProductId?: string | null;
   validTaxPercentages?: number[];
-  emailFrom?: string | "" | null;
+  emailFrom?: string | null | "";
   occupationRentPeriods?: {
     startMonth: number;
     monthCount: number;
@@ -34639,12 +34639,12 @@ export type NotificationsListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[];
-  createdByApiKeyId?: string | string[] | null;
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  triggeredByUserId?: string | string[] | null;
-  recipientUserId?: string | string[] | null;
+  createdByApiKeyId?: string | null | string[];
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  paymentId?: string | null | string[];
+  triggeredByUserId?: string | null | string[];
+  recipientUserId?: string | null | string[];
   notificationType?: "NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION" | ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[] | {
     in?: ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[];
     notIn?: ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[];
@@ -34856,11 +34856,11 @@ export type NotificationInboxListQuery = {
   limit?: number;
   sortBy?: "id" | "notificationType" | "notificationName" | "metadata" | "source" | "externalSource" | "externalReference" | "createdByApiKeyId" | "createdByApiKeyName" | "customerId" | "invoiceId" | "paymentId" | "triggeredByUserId" | "recipientUserId" | "recipientReadAt" | "createdAt" | "updatedAt";
   sortDir?: "asc" | "desc";
-  createdByApiKeyId?: string | string[] | null;
-  customerId?: string | string[] | null;
-  invoiceId?: string | string[] | null;
-  paymentId?: string | string[] | null;
-  triggeredByUserId?: string | string[] | null;
+  createdByApiKeyId?: string | null | string[];
+  customerId?: string | null | string[];
+  invoiceId?: string | null | string[];
+  paymentId?: string | null | string[];
+  triggeredByUserId?: string | null | string[];
   notificationType?: "NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION" | ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[] | {
     in?: ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[];
     notIn?: ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[];
@@ -35075,7 +35075,7 @@ export type EmailNotificationDeliveriesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: "notificationDelivery"[];
-  externalId?: string | string[] | null;
+  externalId?: string | null | string[];
   status?: "PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED" | ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[] | {
     in?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];
     notIn?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];
@@ -35135,7 +35135,7 @@ export type SmsNotificationDeliveriesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: "notificationDelivery"[];
-  externalId?: string | string[] | null;
+  externalId?: string | null | string[];
   status?: "PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED" | ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[] | {
     in?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];
     notIn?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];
@@ -35183,7 +35183,7 @@ export type WhatsappNotificationDeliveriesListQuery = {
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: "notificationDelivery"[];
-  externalMessageId?: string | string[] | null;
+  externalMessageId?: string | null | string[];
   status?: "PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED" | ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[] | {
     in?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];
     notIn?: ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[];

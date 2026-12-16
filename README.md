@@ -108,18 +108,29 @@ Everything under `src/generated/` and `src/resources.ts` is generated; do not ed
 - `node codegen/generate.mjs --lang typescript` regenerates from https://tillor.eu/api/openapi.json
   (`--spec <file>` for a local copy). Node.js 20 or newer. The run stops with a list when the spec
   has a shape the generator cannot handle; that is fixed in the spec, never patched here.
-- The nightly workflow `.forgejo/workflows/regen.yml` does the same, and when the SDK changed it
-  bumps the minor version, builds, runs the smoke tests and opens a pull request from
-  `regen/openapi`.
+- `.forgejo/workflows/sync.yml` keeps the SDK in step with the API on its own (see Releasing).
 
 ## Releasing
 
-Releases are manual: push a tag `vX.Y.Z` on Forgejo that matches the version in the repo
-(`node codegen/version.mjs --lang typescript` prints it). `.forgejo/workflows/release.yml` then
-builds, tests and stages the package on npm with `npm stage publish`. The owner approves the staged release on npmjs.com with 2FA.
+Releases are automatic; nobody tags by hand. `.forgejo/workflows/sync.yml` runs every hour (and on
+demand) and compares https://tillor.eu/api/openapi.json with `openapi/openapi.json`. When the spec
+changed it:
+
+1. regenerates the code with the pinned Kiota (`node codegen/sync.mjs apply --lang typescript`);
+2. bumps the version: while the SDK is 0.x, minor when [oasdiff](https://github.com/oasdiff/oasdiff)
+   finds a breaking change and patch otherwise (`node codegen/version.mjs --lang typescript` prints it);
+3. adds an entry to `CHANGELOG.md`;
+4. builds and runs the tests, then commits `sync with API spec <hash>`, tags `vX.Y.Z` and pushes both;
+5. stages the package on npm with `npm stage publish` (npm 11.15 or newer); the owner approves the staged release on npmjs.com with 2FA.
+
+A failing build or test leaves no commit and no tag. One sync runs at a time. A finished release gets
+a Forgejo release on its tag; a tag without one (a publish that failed halfway) is published again
+on the next run. A version in the repo that has no tag yet (the first release) is tagged and
+published the same way. A change to the SDK's own code without a spec change does not release by
+itself.
 
 | Secret | What |
 |---|---|
-| `NPM_STAGE_TOKEN` | npm granular access token that can only stage releases of `@tillor/sdk` |
+| `NPM_STAGE_TOKEN` | npm granular access token that can only stage releases of `@tillor/sdk`. Checked against npm before anything is tagged |
 
-The workflow fails with the name of the missing secret when one is not set.
+A secret that is missing or rejected fails the job in its first steps, before anything is committed, tagged or published.

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+codegen/.cache/
+coverage/
+*.tgz
+.env
+.npmrc

@@ -1,0 +1,52 @@
+{
+  "name": "@tillor/sdk",
+  "version": "0.1.0",
+  "description": "Official Tillor API SDK for Node.js and TypeScript",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tillor-bv/tillor-sdk-node.git"
+  },
+  "scripts": {
+    "generate": "node codegen/generate.mjs --lang typescript",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@microsoft/kiota-bundle": "1.0.0-preview.117"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "homepage": "https://github.com/tillor-bv/tillor-sdk-node#readme",
+  "keywords": [
+    "tillor",
+    "api",
+    "sdk",
+    "camping"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

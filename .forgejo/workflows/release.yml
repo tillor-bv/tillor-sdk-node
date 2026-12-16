@@ -1,0 +1,42 @@
+name: 🚀 Release to npm (staged)
+
+# A v* tag on Forgejo releases; nothing else does. The tag must match the version in the repo
+# (codegen/version.mjs). Secrets: see README § Releasing.
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: "🚀 Release to npm (staged)"
+    runs-on: [tillor-runner-set]
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js (staged publishing needs Node >= 22.14)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Tag matches the package version
+        run: node codegen/version.mjs --lang typescript --check "$GITHUB_REF_NAME"
+      - name: Install, build and test
+        run: npm ci && npm run build && npm test
+      - name: npm CLI with staged publishing (>= 11.15)
+        run: npm install -g npm@^11.15.0 && npm --version
+      - name: Stage the release on npmjs.com
+        env:
+          NPM_STAGE_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
+        run: |
+          if [ -z "${NPM_STAGE_TOKEN}" ]; then
+            echo "::error::Repo secret NPM_STAGE_TOKEN is not set (a stage-only granular access token for @tillor/sdk)."
+            exit 1
+          fi
+          trap 'rm -f "$HOME/.npmrc"' EXIT
+          printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$HOME/.npmrc"
+          npm stage publish
+          echo "::notice::Staged @tillor/sdk ${GITHUB_REF_NAME#v}. Approve it on npmjs.com (2FA) to publish."

@@ -18,17 +18,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Node.js (staged publishing needs Node >= 22.14)
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
+      - name: Node.js from the job image
+        run: node --version && npm --version
       - name: Tag matches the package version
         run: node codegen/version.mjs --lang typescript --check "$GITHUB_REF_NAME"
       - name: Install, build and test
         run: npm ci && npm run build && npm test
-      - name: npm CLI with staged publishing (>= 11.15)
-        run: npm install -g npm@^11.15.0 && npm --version
-      - name: Stage the release on npmjs.com
+      - name: Stage the release on npmjs.com (npm >= 11.15, Node >= 22.14)
         env:
           NPM_STAGE_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
         run: |
@@ -36,7 +32,9 @@ jobs:
             echo "::error::Repo secret NPM_STAGE_TOKEN is not set (a stage-only granular access token for @tillor/sdk)."
             exit 1
           fi
-          trap 'rm -f "$HOME/.npmrc"' EXIT
-          printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$HOME/.npmrc"
-          npm stage publish
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc"
+          trap 'rm -f "$NPM_CONFIG_USERCONFIG"' EXIT
+          printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPM_CONFIG_USERCONFIG"
+          npx -y npm@^11.15.0 --version
+          npx -y npm@^11.15.0 stage publish
           echo "::notice::Staged @tillor/sdk ${GITHUB_REF_NAME#v}. Approve it on npmjs.com (2FA) to publish."

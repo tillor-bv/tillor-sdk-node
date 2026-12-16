@@ -18,15 +18,12 @@ jobs:
     runs-on: [tillor-runner-set]
     timeout-minutes: 40
     steps:
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v7
         with:
           ref: main
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-          cache: npm
+      - name: Node.js from the job image
+        run: node --version && npm --version
       - name: Regenerate
         run: node codegen/generate.mjs --lang typescript
       - name: Anything changed?

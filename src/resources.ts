@@ -148,7 +148,6 @@ const OPS: readonly OperationMeta[] = [
   { key: "nfcTags.setBalance", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/balance", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "nfcTags.updateAuthorizedGroups", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/authorized-groups", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: true },
   { key: "nfcTags.setBlocked", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/blocked", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "nfcTags.createTopUpInvoice", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.setSelfServiceBlocked", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/self-service/blocked", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: true },
   { key: "nfcTags.posTopUps.create", method: "POST", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.posTopUps.get", method: "GET", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}", orgScoped: true, pathParams: ["topupId"], query: [], body: null, response: "json", idempotent: true },
@@ -157,6 +156,8 @@ const OPS: readonly OperationMeta[] = [
   { key: "nfcTags.walletPass.listLinks", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/links", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "nfcTags.walletPass.getActivity", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/activity", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "customerNfcTags.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/nfc-tags", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","type","balance","physicalBalance","createdAt","updatedAt","blockedAt","activatedFrom","activatedUntil","physicalCheckedAt","ndefUrlSeenAt","uid","ndefUrl","displayName","hasAuthorizedGroups","hasNoAuthorizedGroups","hasTransactions","hasNoTransactions","hasPhysicalCheckReceipts","hasNoPhysicalCheckReceipts","hasWalletPasses","hasNoWalletPasses","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","authorizedGroupId","transactionId","physicalCheckReceiptId","walletPassId","eventLogId","auditLogId","hasCustomer","hasNoCustomer","search","status","physicalChecked","physicalUnchecked"], body: null, response: "json", idempotent: true },
+  { key: "nfcTagTopUp.startCheckout", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTagTopUp.getCheckoutState", method: "GET", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up/{paymentId}", orgScoped: true, pathParams: ["nfcTagId","paymentId"], query: ["verificationCode"], body: null, response: "json", idempotent: true },
   { key: "nfcTagTransactions.list", method: "GET", path: "/orgs/{organizationId}/nfc-tag-transactions", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","controllerId","tapId","actorType","origin","medium","status","cancelReason","amount","projectedBalance","cardBalanceBefore","cardBalanceAfter","controllerSequence","occurredAt","syncedAt","confirmedAt","expiresAt","createdAt","updatedAt","transactionId","nfcTagId","actorId","reasonTranslationKey","description","reasonTranslationData","hasController","hasNoController"], body: null, response: "json", idempotent: true },
   { key: "nfcTagTransactions.get", method: "GET", path: "/orgs/{organizationId}/nfc-tag-transactions/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "nativeDevices.list", method: "GET", path: "/orgs/{organizationId}/native-devices", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
@@ -777,6 +778,10 @@ export class TillorResources {
 
   get customerNfcTags(): CustomerNfcTagsResource {
     return this.ctx.resource("customerNfcTags", () => new CustomerNfcTagsResource(this.ctx));
+  }
+
+  get nfcTagTopUp(): NfcTagTopUpResource {
+    return this.ctx.resource("nfcTagTopUp", () => new NfcTagTopUpResource(this.ctx));
   }
 
   get nfcTagTransactions(): NfcTagTransactionsResource {
@@ -2768,21 +2773,12 @@ export class NfcTagsResource {
   }
 
   /**
-   * Create Top-up Invoice
-   *
-   * Creates an invoice for topping up an NFC tag.
-   */
-  createTopUpInvoice(nfcTagId: string, body: T.NfcTagsCreateTopUpInvoiceBody, request?: RequestOptions): Promise<T.NfcTagsCreateTopUpInvoiceResponse> {
-    return this.ctx.send(OPS[143], [nfcTagId], undefined, body, request);
-  }
-
-  /**
    * Set NFC Tag Block Status
    *
    * Sets whether an NFC tag is blocked or unblocked.
    */
   setSelfServiceBlocked(nfcTagId: string, body: T.NfcTagsSetSelfServiceBlockedBody, request?: RequestOptions): Promise<T.NfcTag> {
-    return this.ctx.send(OPS[144], [nfcTagId], undefined, body, request);
+    return this.ctx.send(OPS[143], [nfcTagId], undefined, body, request);
   }
 }
 
@@ -2796,7 +2792,7 @@ export class NfcTagsPosTopUpsResource {
    * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
    */
   create(body: T.NfcTagsPosTopUpsCreateBody, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[145], [], undefined, body, request);
+    return this.ctx.send(OPS[144], [], undefined, body, request);
   }
 
   /**
@@ -2805,7 +2801,7 @@ export class NfcTagsPosTopUpsResource {
    * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
    */
   get(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[146], [topupId], undefined, undefined, request);
+    return this.ctx.send(OPS[145], [topupId], undefined, undefined, request);
   }
 
   /**
@@ -2814,7 +2810,7 @@ export class NfcTagsPosTopUpsResource {
    * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
    */
   cancel(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[147], [topupId], undefined, undefined, request);
+    return this.ctx.send(OPS[146], [topupId], undefined, undefined, request);
   }
 }
 
@@ -2828,7 +2824,7 @@ export class NfcTagsWalletPassResource {
    * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
    */
   getStatus(request?: RequestOptions): Promise<T.NfcTagsWalletPassGetStatusResponse> {
-    return this.ctx.send(OPS[148], [], undefined, undefined, request);
+    return this.ctx.send(OPS[147], [], undefined, undefined, request);
   }
 
   /**
@@ -2837,7 +2833,7 @@ export class NfcTagsWalletPassResource {
    * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
    */
   listLinks(id: string, request?: RequestOptions): Promise<T.NfcTagsWalletPassListLinksResponse> {
-    return this.ctx.send(OPS[149], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[148], [id], undefined, undefined, request);
   }
 
   /**
@@ -2846,7 +2842,7 @@ export class NfcTagsWalletPassResource {
    * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
    */
   getActivity(id: string, request?: RequestOptions): Promise<T.NfcTagsWalletPassGetActivityResponse> {
-    return this.ctx.send(OPS[150], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[149], [id], undefined, undefined, request);
   }
 }
 
@@ -2861,7 +2857,7 @@ export class CustomerNfcTagsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerNfcTagsListQuery, request?: RequestOptions): Promise<Page<T.NfcTagWithRelations>> {
-    return this.ctx.page(OPS[151], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[150], [customerId], query, undefined, request);
   }
 
   /**
@@ -2871,7 +2867,30 @@ export class CustomerNfcTagsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerNfcTagsListQuery, request?: RequestOptions): PageIterator<T.NfcTagWithRelations> {
-    return this.ctx.iterate(OPS[151], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[150], [customerId], query, undefined, request);
+  }
+}
+
+export class NfcTagTopUpResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Start NFC Tag Top-up Checkout
+   *
+   * Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
+   */
+  startCheckout(nfcTagId: string, body: T.NfcTagTopUpStartCheckoutBody, request?: RequestOptions): Promise<T.NfcTagTopUpStartCheckoutResponse> {
+    return this.ctx.send(OPS[151], [nfcTagId], undefined, body, request);
+  }
+
+  /**
+   * Get NFC Tag Top-up Checkout State
+   *
+   * Where a top-up payment stands: open, pending at the provider, settled (paid, invoiced and credited) or failed.
+   */
+  getCheckoutState(nfcTagId: string, paymentId: string, query: T.NfcTagTopUpGetCheckoutStateQuery, request?: RequestOptions): Promise<T.NfcTagTopUpGetCheckoutStateResponse> {
+    return this.ctx.send(OPS[152], [nfcTagId, paymentId], query, undefined, request);
   }
 }
 
@@ -2886,7 +2905,7 @@ export class NfcTagTransactionsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.NfcTagTransactionsListQuery, request?: RequestOptions): Promise<Page<T.NfcTagTransactionWithControllerAndNfcTag>> {
-    return this.ctx.page(OPS[152], [], query, undefined, request);
+    return this.ctx.page(OPS[153], [], query, undefined, request);
   }
 
   /**
@@ -2896,7 +2915,7 @@ export class NfcTagTransactionsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.NfcTagTransactionsListQuery, request?: RequestOptions): PageIterator<T.NfcTagTransactionWithControllerAndNfcTag> {
-    return this.ctx.iterate(OPS[152], [], query, undefined, request);
+    return this.ctx.iterate(OPS[153], [], query, undefined, request);
   }
 
   /**
@@ -2905,7 +2924,7 @@ export class NfcTagTransactionsResource {
    * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
    */
   get(id: string, query?: T.NfcTagTransactionsGetQuery, request?: RequestOptions): Promise<T.NfcTagTransactionWithControllerAndNfcTag> {
-    return this.ctx.send(OPS[153], [id], query, undefined, request);
+    return this.ctx.send(OPS[154], [id], query, undefined, request);
   }
 }
 
@@ -2923,7 +2942,7 @@ export class NativeDevicesResource {
    * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
    */
   list(request?: RequestOptions): Promise<T.NativeDevicesListResponse> {
-    return this.ctx.send(OPS[154], [], undefined, undefined, request);
+    return this.ctx.send(OPS[155], [], undefined, undefined, request);
   }
 
   /**
@@ -2932,7 +2951,7 @@ export class NativeDevicesResource {
    * One device with its last heartbeat and pushed settings.
    */
   get(id: string, request?: RequestOptions): Promise<T.NativeDevicesGetResponse> {
-    return this.ctx.send(OPS[155], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[156], [id], undefined, undefined, request);
   }
 
   /**
@@ -2941,7 +2960,7 @@ export class NativeDevicesResource {
    * Removes the device from the list. A device that is still in use registers again on its next heartbeat, without pushed settings.
    */
   delete(id: string, request?: RequestOptions): Promise<T.NativeDevicesDeleteResponse> {
-    return this.ctx.send(OPS[156], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[157], [id], undefined, undefined, request);
   }
 
   /**
@@ -2950,7 +2969,7 @@ export class NativeDevicesResource {
    * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
    */
   update(id: string, body?: T.NativeDevicesUpdateBody, request?: RequestOptions): Promise<T.NativeDevice> {
-    return this.ctx.send(OPS[157], [id], undefined, body, request);
+    return this.ctx.send(OPS[158], [id], undefined, body, request);
   }
 
   /**
@@ -2959,7 +2978,7 @@ export class NativeDevicesResource {
    * The screenshot the device uploaded in answer to the last `screenshot` command, or null when it never sent one.
    */
   getScreenshot(id: string, request?: RequestOptions): Promise<T.NativeDevicesGetScreenshotResponse> {
-    return this.ctx.send(OPS[158], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[159], [id], undefined, undefined, request);
   }
 
   /**
@@ -2968,7 +2987,7 @@ export class NativeDevicesResource {
    * Copies this device's settings to every other tablet (or kiosk) of the organization and pushes them.
    */
   applyConfigToSameKind(id: string, request?: RequestOptions): Promise<T.NativeDevicesApplyConfigToSameKindResponse> {
-    return this.ctx.send(OPS[159], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[160], [id], undefined, undefined, request);
   }
 
   /**
@@ -2977,7 +2996,7 @@ export class NativeDevicesResource {
    * `identify` shows the device's name on its screen; `reload` restarts the app; `playSound` plays the https audio file in `url`. Only reaches devices that are online.
    */
   sendCommand(id: string, body: T.NativeDevicesSendCommandBody, request?: RequestOptions): Promise<T.NativeDevicesSendCommandResponse> {
-    return this.ctx.send(OPS[160], [id], undefined, body, request);
+    return this.ctx.send(OPS[161], [id], undefined, body, request);
   }
 }
 
@@ -2991,7 +3010,7 @@ export class NativeDevicesSlidesResource {
    * Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
    */
   upload(body: T.NativeDevicesSlidesUploadBody, request?: RequestOptions): Promise<T.NativeDevicesSlidesUploadResponse> {
-    return this.ctx.send(OPS[161], [], undefined, body, request);
+    return this.ctx.send(OPS[162], [], undefined, body, request);
   }
 }
 
@@ -3009,7 +3028,7 @@ export class NativeDeviceSoundsResource {
    * Sounds that replace the built-in tablet sounds for every device, unless a device sets its own.
    */
   get(request?: RequestOptions): Promise<T.NativeDeviceSoundsGetResponse> {
-    return this.ctx.send(OPS[162], [], undefined, undefined, request);
+    return this.ctx.send(OPS[163], [], undefined, undefined, request);
   }
 
   /**
@@ -3018,7 +3037,7 @@ export class NativeDeviceSoundsResource {
    * Sets the sounds every device plays instead of the built-in ones, and pushes them. A key left out keeps the Tillor sound. A device can still override a key.
    */
   update(body: T.NativeDeviceSoundsUpdateBody, request?: RequestOptions): Promise<T.NativeDeviceSoundsUpdateResponse> {
-    return this.ctx.send(OPS[163], [], undefined, body, request);
+    return this.ctx.send(OPS[164], [], undefined, body, request);
   }
 
   /**
@@ -3027,7 +3046,7 @@ export class NativeDeviceSoundsResource {
    * Stores an MP3, WAV, M4A or AAC (at most 8 MB) and returns the public path to use as an organization or device sound.
    */
   upload(body: T.NativeDeviceSoundsUploadBody, request?: RequestOptions): Promise<T.NativeDeviceSoundsUploadResponse> {
-    return this.ctx.send(OPS[164], [], undefined, body, request);
+    return this.ctx.send(OPS[165], [], undefined, body, request);
   }
 }
 
@@ -3041,7 +3060,7 @@ export class NativeDeviceSoundsFilesResource {
    * The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
    */
   get(file: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[165], [file], undefined, undefined, request);
+    return this.ctx.send(OPS[166], [file], undefined, undefined, request);
   }
 }
 
@@ -3055,7 +3074,7 @@ export class RealtimeResource {
    * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
    */
   subscribe(query?: T.RealtimeSubscribeQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[166], [], query, undefined, request);
+    return this.ctx.send(OPS[167], [], query, undefined, request);
   }
 }
 
@@ -3070,7 +3089,7 @@ export class CallsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.CallsListQuery, request?: RequestOptions): Promise<Page<T.VoipCallWithRelations>> {
-    return this.ctx.page(OPS[167], [], query, undefined, request);
+    return this.ctx.page(OPS[168], [], query, undefined, request);
   }
 
   /**
@@ -3080,7 +3099,7 @@ export class CallsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.CallsListQuery, request?: RequestOptions): PageIterator<T.VoipCallWithRelations> {
-    return this.ctx.iterate(OPS[167], [], query, undefined, request);
+    return this.ctx.iterate(OPS[168], [], query, undefined, request);
   }
 
   /**
@@ -3089,7 +3108,7 @@ export class CallsResource {
    * Initiates a new VOIP call between two phone numbers.
    */
   create(body: T.CallsCreateBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[168], [], undefined, body, request);
+    return this.ctx.send(OPS[169], [], undefined, body, request);
   }
 
   /**
@@ -3098,7 +3117,7 @@ export class CallsResource {
    * Gets a VOIP call by ID with optional includes
    */
   get(id: string, query?: T.CallsGetQuery, request?: RequestOptions): Promise<T.VoipCallWithRelations> {
-    return this.ctx.send(OPS[169], [id], query, undefined, request);
+    return this.ctx.send(OPS[170], [id], query, undefined, request);
   }
 
   /**
@@ -3107,7 +3126,7 @@ export class CallsResource {
    * Force a new transcription using the currently configured provider and model
    */
   retranscribe(callId: string, request?: RequestOptions): Promise<T.CallsRetranscribeResponse> {
-    return this.ctx.send(OPS[170], [callId], undefined, undefined, request);
+    return this.ctx.send(OPS[171], [callId], undefined, undefined, request);
   }
 
   /**
@@ -3116,7 +3135,7 @@ export class CallsResource {
    * Force a new summary using the currently configured provider and model
    */
   resummarize(callId: string, request?: RequestOptions): Promise<T.CallsResummarizeResponse> {
-    return this.ctx.send(OPS[171], [callId], undefined, undefined, request);
+    return this.ctx.send(OPS[172], [callId], undefined, undefined, request);
   }
 
   /**
@@ -3125,7 +3144,7 @@ export class CallsResource {
    * Downloads the recording for a specific call
    */
   getRecording(callId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[172], [callId], undefined, undefined, request);
+    return this.ctx.send(OPS[173], [callId], undefined, undefined, request);
   }
 
   /**
@@ -3134,7 +3153,7 @@ export class CallsResource {
    * Sends organization details to the caller via SMS with a shortURL
    */
   sendOrganizationDetails(callId: string, body?: T.CallsSendOrganizationDetailsBody, request?: RequestOptions): Promise<T.CallsSendOrganizationDetailsResponse> {
-    return this.ctx.send(OPS[173], [callId], undefined, body, request);
+    return this.ctx.send(OPS[174], [callId], undefined, body, request);
   }
 }
 
@@ -3148,7 +3167,7 @@ export class IntegrationsResource {
    * Lists all available VoIP accounts from the Voys provider.
    */
   listAccounts(request?: RequestOptions): Promise<T.IntegrationsListAccountsResponse> {
-    return this.ctx.send(OPS[174], [], undefined, undefined, request);
+    return this.ctx.send(OPS[175], [], undefined, undefined, request);
   }
 
   /**
@@ -3157,7 +3176,7 @@ export class IntegrationsResource {
    * Returns the organization's phonebook in XML format for VoIP phones
    */
   getPhonebook(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[175], [], undefined, undefined, request);
+    return this.ctx.send(OPS[176], [], undefined, undefined, request);
   }
 }
 
@@ -3183,7 +3202,7 @@ export class InboxResource {
    * Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
    */
   getWebsiteEmbed(request?: RequestOptions): Promise<T.InboxGetWebsiteEmbedResponse> {
-    return this.ctx.send(OPS[176], [], undefined, undefined, request);
+    return this.ctx.send(OPS[177], [], undefined, undefined, request);
   }
 
   /**
@@ -3192,7 +3211,7 @@ export class InboxResource {
    * Returns which messaging channel integrations are installed for this organization.
    */
   getChannelAvailability(request?: RequestOptions): Promise<T.InboxGetChannelAvailabilityResponse> {
-    return this.ctx.send(OPS[177], [], undefined, undefined, request);
+    return this.ctx.send(OPS[178], [], undefined, undefined, request);
   }
 
   /**
@@ -3201,7 +3220,7 @@ export class InboxResource {
    * Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
    */
   getUnreadCount(request?: RequestOptions): Promise<T.InboxGetUnreadCountResponse> {
-    return this.ctx.send(OPS[178], [], undefined, undefined, request);
+    return this.ctx.send(OPS[179], [], undefined, undefined, request);
   }
 
   /**
@@ -3210,7 +3229,7 @@ export class InboxResource {
    * Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
    */
   syncMessengerConversations(request?: RequestOptions): Promise<T.InboxSyncMessengerConversationsResponse> {
-    return this.ctx.send(OPS[179], [], undefined, undefined, request);
+    return this.ctx.send(OPS[180], [], undefined, undefined, request);
   }
 
   /**
@@ -3219,7 +3238,7 @@ export class InboxResource {
    * Returns whether language detection can run for this organization.
    */
   getTranslationSettings(request?: RequestOptions): Promise<T.InboxGetTranslationSettingsResponse> {
-    return this.ctx.send(OPS[180], [], undefined, undefined, request);
+    return this.ctx.send(OPS[181], [], undefined, undefined, request);
   }
 }
 
@@ -3238,7 +3257,7 @@ export class InboxThreadsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InboxThreadsListQuery, request?: RequestOptions): Promise<Page<T.InboxThreadsListItem>> {
-    return this.ctx.page(OPS[181], [], query, undefined, request);
+    return this.ctx.page(OPS[182], [], query, undefined, request);
   }
 
   /**
@@ -3248,7 +3267,7 @@ export class InboxThreadsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InboxThreadsListQuery, request?: RequestOptions): PageIterator<T.InboxThreadsListItem> {
-    return this.ctx.iterate(OPS[181], [], query, undefined, request);
+    return this.ctx.iterate(OPS[182], [], query, undefined, request);
   }
 
   /**
@@ -3257,7 +3276,7 @@ export class InboxThreadsResource {
    * Returns a single inbox thread (metadata without messages).
    */
   get(id: string, query?: T.InboxThreadsGetQuery, request?: RequestOptions): Promise<T.InboxThreadsGetResponse> {
-    return this.ctx.send(OPS[182], [id], query, undefined, request);
+    return this.ctx.send(OPS[183], [id], query, undefined, request);
   }
 
   /**
@@ -3266,7 +3285,7 @@ export class InboxThreadsResource {
    * Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
    */
   update(id: string, body?: T.InboxThreadsUpdateBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[183], [id], undefined, body, request);
+    return this.ctx.send(OPS[184], [id], undefined, body, request);
   }
 
   /**
@@ -3275,7 +3294,7 @@ export class InboxThreadsResource {
    * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
    */
   getParticipantProfile(id: string, query?: T.InboxThreadsGetParticipantProfileQuery, request?: RequestOptions): Promise<T.InboxThreadsGetParticipantProfileResponse> {
-    return this.ctx.send(OPS[184], [id], query, undefined, request);
+    return this.ctx.send(OPS[185], [id], query, undefined, request);
   }
 
   /**
@@ -3284,7 +3303,7 @@ export class InboxThreadsResource {
    * Returns the stored participant profile image for an inbox thread when one has been saved.
    */
   getParticipantAvatar(id: string, query?: T.InboxThreadsGetParticipantAvatarQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[185], [id], query, undefined, request);
+    return this.ctx.send(OPS[186], [id], query, undefined, request);
   }
 
   /**
@@ -3293,7 +3312,7 @@ export class InboxThreadsResource {
    * Marks every open inbox thread with unread inbound messages as read for the organization.
    */
   markAllRead(body: T.InboxThreadsMarkAllReadBody, request?: RequestOptions): Promise<T.InboxThreadsMarkAllReadResponse> {
-    return this.ctx.send(OPS[186], [], undefined, body, request);
+    return this.ctx.send(OPS[187], [], undefined, body, request);
   }
 
   /**
@@ -3302,7 +3321,7 @@ export class InboxThreadsResource {
    * Updates staff typing state for a thread and sends typing indicators on channels that support them.
    */
   signalTyping(body: T.InboxThreadsSignalTypingBody, request?: RequestOptions): Promise<T.InboxThreadsSignalTypingResponse> {
-    return this.ctx.send(OPS[187], [], undefined, body, request);
+    return this.ctx.send(OPS[188], [], undefined, body, request);
   }
 
   /**
@@ -3311,7 +3330,7 @@ export class InboxThreadsResource {
    * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
    */
   getTyping(id: string, query?: T.InboxThreadsGetTypingQuery, request?: RequestOptions): Promise<T.InboxThreadsGetTypingResponse> {
-    return this.ctx.send(OPS[188], [id], query, undefined, request);
+    return this.ctx.send(OPS[189], [id], query, undefined, request);
   }
 
   /**
@@ -3320,7 +3339,7 @@ export class InboxThreadsResource {
    * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
    */
   sync(id: string, request?: RequestOptions): Promise<T.InboxThreadsSyncResponse> {
-    return this.ctx.send(OPS[189], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[190], [id], undefined, undefined, request);
   }
 
   /**
@@ -3329,7 +3348,7 @@ export class InboxThreadsResource {
    * Generates a plain-text export of an inbox thread, including messages and timeline events.
    */
   export(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[190], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[191], [id], undefined, undefined, request);
   }
 
   /**
@@ -3338,7 +3357,7 @@ export class InboxThreadsResource {
    * Marks an inbox thread as archived.
    */
   archive(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[191], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[192], [id], undefined, undefined, request);
   }
 
   /**
@@ -3347,7 +3366,7 @@ export class InboxThreadsResource {
    * Restores an archived inbox thread to the open conversations list.
    */
   unarchive(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[192], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[193], [id], undefined, undefined, request);
   }
 
   /**
@@ -3356,7 +3375,7 @@ export class InboxThreadsResource {
    * Marks multiple open inbox threads as archived (maximum 1000).
    */
   archiveMany(body: T.InboxThreadsArchiveManyBody, request?: RequestOptions): Promise<T.InboxThreadsArchiveManyResponse> {
-    return this.ctx.send(OPS[193], [], undefined, body, request);
+    return this.ctx.send(OPS[194], [], undefined, body, request);
   }
 
   /**
@@ -3365,7 +3384,7 @@ export class InboxThreadsResource {
    * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
    */
   unarchiveMany(body: T.InboxThreadsUnarchiveManyBody, request?: RequestOptions): Promise<T.InboxThreadsUnarchiveManyResponse> {
-    return this.ctx.send(OPS[194], [], undefined, body, request);
+    return this.ctx.send(OPS[195], [], undefined, body, request);
   }
 
   /**
@@ -3374,7 +3393,7 @@ export class InboxThreadsResource {
    * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
    */
   generateAiDraftReply(id: string, request?: RequestOptions): Promise<T.InboxThreadsGenerateAiDraftReplyResponse> {
-    return this.ctx.send(OPS[195], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[196], [id], undefined, undefined, request);
   }
 
   /**
@@ -3383,7 +3402,7 @@ export class InboxThreadsResource {
    * Translates a draft reply into the contact's language so staff can review it before sending.
    */
   previewOutboundTranslation(threadId: string, body: T.InboxThreadsPreviewOutboundTranslationBody, request?: RequestOptions): Promise<T.InboxThreadsPreviewOutboundTranslationResponse> {
-    return this.ctx.send(OPS[196], [threadId], undefined, body, request);
+    return this.ctx.send(OPS[197], [threadId], undefined, body, request);
   }
 
   /**
@@ -3392,7 +3411,7 @@ export class InboxThreadsResource {
    * Translates missing inbound and AI messages in a thread into the organization language.
    */
   ensureTranslations(id: string, request?: RequestOptions): Promise<T.InboxThreadsEnsureTranslationsResponse> {
-    return this.ctx.send(OPS[197], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[198], [id], undefined, undefined, request);
   }
 
   /**
@@ -3401,7 +3420,7 @@ export class InboxThreadsResource {
    * Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
    */
   detectLanguage(id: string, request?: RequestOptions): Promise<T.InboxThreadsDetectLanguageResponse> {
-    return this.ctx.send(OPS[198], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[199], [id], undefined, undefined, request);
   }
 
   /**
@@ -3410,7 +3429,7 @@ export class InboxThreadsResource {
    * Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
    */
   markInboundDelivered(id: string, request?: RequestOptions): Promise<T.InboxThreadsMarkInboundDeliveredResponse> {
-    return this.ctx.send(OPS[199], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[200], [id], undefined, undefined, request);
   }
 
   /**
@@ -3419,7 +3438,7 @@ export class InboxThreadsResource {
    * Pins an inbox thread to the top of the open conversations list.
    */
   pin(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[200], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[201], [id], undefined, undefined, request);
   }
 
   /**
@@ -3428,7 +3447,7 @@ export class InboxThreadsResource {
    * Removes the pin from an inbox thread.
    */
   unpin(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[201], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[202], [id], undefined, undefined, request);
   }
 }
 
@@ -3443,7 +3462,7 @@ export class InboxThreadsMessagesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(threadId: string, query?: T.InboxThreadsMessagesListQuery, request?: RequestOptions): Promise<Page<T.InboxThreadsMessagesListItem>> {
-    return this.ctx.page(OPS[202], [threadId], query, undefined, request);
+    return this.ctx.page(OPS[203], [threadId], query, undefined, request);
   }
 
   /**
@@ -3453,7 +3472,7 @@ export class InboxThreadsMessagesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(threadId: string, query?: T.InboxThreadsMessagesListQuery, request?: RequestOptions): PageIterator<T.InboxThreadsMessagesListItem> {
-    return this.ctx.iterate(OPS[202], [threadId], query, undefined, request);
+    return this.ctx.iterate(OPS[203], [threadId], query, undefined, request);
   }
 }
 
@@ -3468,7 +3487,7 @@ export class InboxTagsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InboxTagsListQuery, request?: RequestOptions): Promise<Page<T.InboxTagsListItem>> {
-    return this.ctx.page(OPS[203], [], query, undefined, request);
+    return this.ctx.page(OPS[204], [], query, undefined, request);
   }
 
   /**
@@ -3478,7 +3497,7 @@ export class InboxTagsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InboxTagsListQuery, request?: RequestOptions): PageIterator<T.InboxTagsListItem> {
-    return this.ctx.iterate(OPS[203], [], query, undefined, request);
+    return this.ctx.iterate(OPS[204], [], query, undefined, request);
   }
 
   /**
@@ -3487,7 +3506,7 @@ export class InboxTagsResource {
    * Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
    */
   create(body: T.InboxTagsCreateBody, request?: RequestOptions): Promise<T.InboxTagsCreateResponse> {
-    return this.ctx.send(OPS[204], [], undefined, body, request);
+    return this.ctx.send(OPS[205], [], undefined, body, request);
   }
 
   /**
@@ -3496,7 +3515,7 @@ export class InboxTagsResource {
    * Returns a single organization-wide inbox tag by id.
    */
   get(id: string, query?: T.InboxTagsGetQuery, request?: RequestOptions): Promise<T.InboxTagsGetResponse> {
-    return this.ctx.send(OPS[205], [id], query, undefined, request);
+    return this.ctx.send(OPS[206], [id], query, undefined, request);
   }
 
   /**
@@ -3505,7 +3524,7 @@ export class InboxTagsResource {
    * Deletes an organization-wide inbox tag and removes it from all conversation threads.
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[206], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[207], [id], undefined, undefined, request);
   }
 
   /**
@@ -3514,7 +3533,7 @@ export class InboxTagsResource {
    * Updates an organization-wide inbox tag name, color, or AI applicability.
    */
   update(id: string, body?: T.InboxTagsUpdateBody, request?: RequestOptions): Promise<T.InboxTagsUpdateResponse> {
-    return this.ctx.send(OPS[207], [id], undefined, body, request);
+    return this.ctx.send(OPS[208], [id], undefined, body, request);
   }
 }
 
@@ -3528,7 +3547,7 @@ export class InboxMessagesResource {
    * Sends an outbound message in an existing inbox thread.
    */
   send(body: T.InboxMessagesSendBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[208], [], undefined, body, request);
+    return this.ctx.send(OPS[209], [], undefined, body, request);
   }
 
   /**
@@ -3537,7 +3556,7 @@ export class InboxMessagesResource {
    * Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
    */
   delete(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[209], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[210], [id], undefined, undefined, request);
   }
 
   /**
@@ -3546,7 +3565,7 @@ export class InboxMessagesResource {
    * Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.
    */
   update(id: string, body?: T.InboxMessagesUpdateBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[210], [id], undefined, body, request);
+    return this.ctx.send(OPS[211], [id], undefined, body, request);
   }
 }
 
@@ -3560,7 +3579,7 @@ export class SearchResource {
    * Searches across multiple resources.
    */
   search(query: T.SearchSearchQuery, request?: RequestOptions): Promise<T.SearchSearchResponse> {
-    return this.ctx.send(OPS[211], [], query, undefined, request);
+    return this.ctx.send(OPS[212], [], query, undefined, request);
   }
 }
 
@@ -3587,7 +3606,7 @@ export class CustomersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.CustomersListQuery, request?: RequestOptions): Promise<Page<T.CustomersListItem>> {
-    return this.ctx.page(OPS[212], [], query, undefined, request);
+    return this.ctx.page(OPS[213], [], query, undefined, request);
   }
 
   /**
@@ -3597,7 +3616,7 @@ export class CustomersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.CustomersListQuery, request?: RequestOptions): PageIterator<T.CustomersListItem> {
-    return this.ctx.iterate(OPS[212], [], query, undefined, request);
+    return this.ctx.iterate(OPS[213], [], query, undefined, request);
   }
 
   /**
@@ -3606,7 +3625,7 @@ export class CustomersResource {
    * Creates a new customer with the provided data. Optional `displayId` keeps a customer number from another system: it must be unused and not above the highest number in use (409 when taken, 400 when too high); without it the next number is assigned. Optional `identityDocumentScanId` links an unassigned (pending) identity document scan to the new customer in the same atomic transaction.
    */
   create(body: T.CustomersCreateBody, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[213], [], undefined, body, request);
+    return this.ctx.send(OPS[214], [], undefined, body, request);
   }
 
   /**
@@ -3615,7 +3634,7 @@ export class CustomersResource {
    * Retrieves a customer by their ID. Supports virtual fields: terrains, meters, consumption (same as list endpoint).
    */
   get(id: string, query?: T.CustomersGetQuery, request?: RequestOptions): Promise<T.CustomersGetResponse> {
-    return this.ctx.send(OPS[214], [id], query, undefined, request);
+    return this.ctx.send(OPS[215], [id], query, undefined, request);
   }
 
   /**
@@ -3624,7 +3643,7 @@ export class CustomersResource {
    * Deletes a customer by their ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[215], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[216], [id], undefined, undefined, request);
   }
 
   /**
@@ -3633,7 +3652,7 @@ export class CustomersResource {
    * Updates an existing customer with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
    */
   update(id: string, body?: T.CustomersUpdateBody, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[216], [id], undefined, body, request);
+    return this.ctx.send(OPS[217], [id], undefined, body, request);
   }
 
   /**
@@ -3642,7 +3661,7 @@ export class CustomersResource {
    * Checks if a customer already exists by first name + last name or phone number. Used to prevent duplicate creation.
    */
   checkExists(body: T.CustomersCheckExistsBody, request?: RequestOptions): Promise<T.CustomersCheckExistsResponse> {
-    return this.ctx.send(OPS[217], [], undefined, body, request);
+    return this.ctx.send(OPS[218], [], undefined, body, request);
   }
 
   /**
@@ -3651,7 +3670,7 @@ export class CustomersResource {
    * Retrieves the invoicing settings for a customer.
    */
   getInvoicingSettings(id: string, request?: RequestOptions): Promise<T.CustomersGetInvoicingSettingsResponse> {
-    return this.ctx.send(OPS[218], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[219], [id], undefined, undefined, request);
   }
 
   /**
@@ -3660,7 +3679,7 @@ export class CustomersResource {
    * Updates the invoicing settings for a customer.
    */
   updateInvoicingSettings(id: string, body: T.CustomersUpdateInvoicingSettingsBody, request?: RequestOptions): Promise<T.CustomersUpdateInvoicingSettingsResponse> {
-    return this.ctx.send(OPS[219], [id], undefined, body, request);
+    return this.ctx.send(OPS[220], [id], undefined, body, request);
   }
 
   /**
@@ -3669,7 +3688,7 @@ export class CustomersResource {
    * Retrieves the communication settings for a customer.
    */
   getCommunicationSettings(id: string, request?: RequestOptions): Promise<T.CustomersGetCommunicationSettingsResponse> {
-    return this.ctx.send(OPS[220], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[221], [id], undefined, undefined, request);
   }
 
   /**
@@ -3678,7 +3697,7 @@ export class CustomersResource {
    * Updates the communication settings for a customer, e.g. auto-voicemail or static call routing.
    */
   updateCommunicationSettings(id: string, body: T.CustomersUpdateCommunicationSettingsBody, request?: RequestOptions): Promise<T.CustomersUpdateCommunicationSettingsResponse> {
-    return this.ctx.send(OPS[221], [id], undefined, body, request);
+    return this.ctx.send(OPS[222], [id], undefined, body, request);
   }
 
   /**
@@ -3687,7 +3706,7 @@ export class CustomersResource {
    * Retrieves all communications for a specific customer.
    */
   getCommunication(customerId: string, request?: RequestOptions): Promise<T.CustomersGetCommunicationResponse> {
-    return this.ctx.send(OPS[222], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[223], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3696,7 +3715,7 @@ export class CustomersResource {
    * Returns the customer, their communication settings and the call plan features. Used by the active-call card UI.
    */
   getCallCard(customerId: string, request?: RequestOptions): Promise<T.CustomersGetCallCardResponse> {
-    return this.ctx.send(OPS[223], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[224], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3705,7 +3724,7 @@ export class CustomersResource {
    * Returns what the customer page and the call card show at a glance: checked-in and upcoming reservations, and meters that are 'on' (switchState=true) with an unresolved alarm.
    */
   getKeyInfo(customerId: string, request?: RequestOptions): Promise<T.CustomersGetKeyInfoResponse> {
-    return this.ctx.send(OPS[224], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[225], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3714,7 +3733,7 @@ export class CustomersResource {
    * Returns the latest customer-level identity document scan metadata for rendering a face portrait.
    */
   getFacePortrait(customerId: string, request?: RequestOptions): Promise<T.CustomersGetFacePortraitResponse> {
-    return this.ctx.send(OPS[225], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[226], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3723,7 +3742,7 @@ export class CustomersResource {
    * Generates an XLSX export of customers with insurance documents.
    */
   export(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[226], [], undefined, undefined, request);
+    return this.ctx.send(OPS[227], [], undefined, undefined, request);
   }
 
   /**
@@ -3732,7 +3751,7 @@ export class CustomersResource {
    * Generates an in-memory PDF with organization header, booked invoices (totals, invoice date, due date), and connected PAID payments.
    */
   getInvoiceOverviewPdf(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[227], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[228], [id], undefined, undefined, request);
   }
 
   /**
@@ -3741,7 +3760,7 @@ export class CustomersResource {
    * Generates an XLSX with booked invoices (totals, invoice date, due date) and connected PAID payments.
    */
   getInvoiceOverviewXlsx(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[228], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[229], [id], undefined, undefined, request);
   }
 
   /**
@@ -3750,7 +3769,7 @@ export class CustomersResource {
    * Generates the customer invoice overview PDF and sends it to iPad devices.
    */
   sendInvoiceOverviewPdfToIpad(id: string, request?: RequestOptions): Promise<T.CustomersSendInvoiceOverviewPdfToIpadResponse> {
-    return this.ctx.send(OPS[229], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[230], [id], undefined, undefined, request);
   }
 
   /**
@@ -3759,7 +3778,7 @@ export class CustomersResource {
    * Sends the customer address to the organization's installed accounting integration.
    */
   exportToAccounting(id: string, request?: RequestOptions): Promise<T.CustomersExportToAccountingResponse> {
-    return this.ctx.send(OPS[230], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[231], [id], undefined, undefined, request);
   }
 
   /**
@@ -3768,7 +3787,7 @@ export class CustomersResource {
    * Lists the customer's booked balance on every ledger that a product guards. Drafts do not count.
    */
   listGuardedLedgerBalances(customerId: string, request?: RequestOptions): Promise<T.CustomersListGuardedLedgerBalancesResponse> {
-    return this.ctx.send(OPS[231], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[232], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3777,7 +3796,7 @@ export class CustomersResource {
    * Lists every ledger the customer has booked invoice lines on, with the booked balance, the products booked on it and whether a product guards it. Drafts do not count.
    */
   listLedgerAccounts(customerId: string, request?: RequestOptions): Promise<T.CustomersListLedgerAccountsResponse> {
-    return this.ctx.send(OPS[232], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[233], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3786,7 +3805,7 @@ export class CustomersResource {
    * Lists the newest booked invoices with lines on the ledger, each with its amount and the customer's running balance, plus how many there are in all. The running balance includes older invoices.
    */
   listLedgerAccountEntries(customerId: string, ledger: string, request?: RequestOptions): Promise<T.CustomersListLedgerAccountEntriesResponse> {
-    return this.ctx.send(OPS[233], [customerId, ledger], undefined, undefined, request);
+    return this.ctx.send(OPS[234], [customerId, ledger], undefined, undefined, request);
   }
 
   /**
@@ -3795,7 +3814,7 @@ export class CustomersResource {
    * Gets the total outstanding balance for a customer's invoices.
    */
   getOutstandingBalance(customerId: string, request?: RequestOptions): Promise<T.CustomersGetOutstandingBalanceResponse> {
-    return this.ctx.send(OPS[234], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[235], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3804,7 +3823,7 @@ export class CustomersResource {
    * Gets the distinct products that have been used in a customer's invoices.
    */
   getProducts(customerId: string, request?: RequestOptions): Promise<T.CustomersGetProductsResponse> {
-    return this.ctx.send(OPS[235], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[236], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3813,7 +3832,7 @@ export class CustomersResource {
    * Lists the customer's booked extend-occupation lines on a terrain that a credit line can credit, with unit price, VAT and the quantity and amount still creditable.
    */
   listExtendOccupationCreditSources(customerId: string, query: T.CustomersListExtendOccupationCreditSourcesQuery, request?: RequestOptions): Promise<T.CustomersListExtendOccupationCreditSourcesResponse> {
-    return this.ctx.send(OPS[236], [customerId], query, undefined, request);
+    return this.ctx.send(OPS[237], [customerId], query, undefined, request);
   }
 
   /**
@@ -3823,7 +3842,7 @@ export class CustomersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   listOutstandingConsumption(query?: T.CustomersListOutstandingConsumptionQuery, request?: RequestOptions): Promise<Page<T.CustomersListOutstandingConsumptionItem>> {
-    return this.ctx.page(OPS[237], [], query, undefined, request);
+    return this.ctx.page(OPS[238], [], query, undefined, request);
   }
 
   /**
@@ -3833,7 +3852,7 @@ export class CustomersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterateOutstandingConsumption(query?: T.CustomersListOutstandingConsumptionQuery, request?: RequestOptions): PageIterator<T.CustomersListOutstandingConsumptionItem> {
-    return this.ctx.iterate(OPS[237], [], query, undefined, request);
+    return this.ctx.iterate(OPS[238], [], query, undefined, request);
   }
 
   /**
@@ -3842,7 +3861,7 @@ export class CustomersResource {
    * Gets consumption summary for all meters for a customer.
    */
   getConsumptionSummary(customerId: string, request?: RequestOptions): Promise<T.CustomerConsumptionSummary> {
-    return this.ctx.send(OPS[238], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[239], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3851,7 +3870,7 @@ export class CustomersResource {
    * Invoices all outstanding consumption for a customer. Optionally adds items to an existing draft invoice. Optionally filters by specific meter IDs.
    */
   invoiceAllConsumption(customerId: string, body?: T.CustomersInvoiceAllConsumptionBody, request?: RequestOptions): Promise<T.CustomersInvoiceAllConsumptionResponse> {
-    return this.ctx.send(OPS[239], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[240], [customerId], undefined, body, request);
   }
 
   /**
@@ -3860,7 +3879,7 @@ export class CustomersResource {
    * Invoices all outstanding consumption for a customer, books the invoice, and sends notifications.
    */
   invoiceBookSendAndPrint(customerId: string, body?: T.CustomersInvoiceBookSendAndPrintBody, request?: RequestOptions): Promise<T.CustomersInvoiceBookSendAndPrintResponse> {
-    return this.ctx.send(OPS[240], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[241], [customerId], undefined, body, request);
   }
 }
 
@@ -3874,7 +3893,7 @@ export class CustomersContactsResource {
    * Lists all contacts for a customer.
    */
   list(customerId: string, request?: RequestOptions): Promise<T.CustomersContactsListResponse> {
-    return this.ctx.send(OPS[241], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[242], [customerId], undefined, undefined, request);
   }
 }
 
@@ -3888,7 +3907,7 @@ export class CustomersLedgerOpeningBalancesResource {
    * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
    */
   list(customerId: string, request?: RequestOptions): Promise<T.CustomersLedgerOpeningBalancesListResponse> {
-    return this.ctx.send(OPS[242], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[243], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3897,7 +3916,7 @@ export class CustomersLedgerOpeningBalancesResource {
    * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   create(customerId: string, body: T.CustomersLedgerOpeningBalancesCreateBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[243], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[244], [customerId], undefined, body, request);
   }
 }
 
@@ -3911,7 +3930,7 @@ export class CustomersMetersResource {
    * Gets the open consumption batch for a customer-meter pair.
    */
   getOpenBatch(customerId: string, meterId: string, request?: RequestOptions): Promise<T.CustomersMetersGetOpenBatchResponse> {
-    return this.ctx.send(OPS[244], [customerId, meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[245], [customerId, meterId], undefined, undefined, request);
   }
 }
 
@@ -3925,7 +3944,7 @@ export class ContactsResource {
    * Lists contacts of every customer, newest first; `search` matches name or email.
    */
   list(query?: T.ContactsListQuery, request?: RequestOptions): Promise<T.ContactsListResponse> {
-    return this.ctx.send(OPS[245], [], query, undefined, request);
+    return this.ctx.send(OPS[246], [], query, undefined, request);
   }
 
   /**
@@ -3934,7 +3953,7 @@ export class ContactsResource {
    * Creates a new contact for a customer. Optional `identityDocumentScanId` links a scan to the new contact in the same atomic transaction when the scan is not already tied to another contact and, if already linked to a customer, that customer matches `customerId`.
    */
   create(body: T.ContactsCreateBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[246], [], undefined, body, request);
+    return this.ctx.send(OPS[247], [], undefined, body, request);
   }
 
   /**
@@ -3943,7 +3962,7 @@ export class ContactsResource {
    * Retrieves a contact by their ID.
    */
   get(id: string, request?: RequestOptions): Promise<T.ContactsGetResponse> {
-    return this.ctx.send(OPS[247], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[248], [id], undefined, undefined, request);
   }
 
   /**
@@ -3952,7 +3971,7 @@ export class ContactsResource {
    * Deletes a contact by their ID. Linked identity document scans are permanently deleted (not reassigned to the customer).
    */
   delete(id: string, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[248], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[249], [id], undefined, undefined, request);
   }
 
   /**
@@ -3961,7 +3980,7 @@ export class ContactsResource {
    * Updates an existing contact with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
    */
   update(id: string, body?: T.ContactsUpdateBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[249], [id], undefined, body, request);
+    return this.ctx.send(OPS[250], [id], undefined, body, request);
   }
 }
 
@@ -3976,7 +3995,7 @@ export class InvoicesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InvoicesListQuery, request?: RequestOptions): Promise<Page<T.InvoicesListItem>> {
-    return this.ctx.page(OPS[250], [], query, undefined, request);
+    return this.ctx.page(OPS[251], [], query, undefined, request);
   }
 
   /**
@@ -3986,7 +4005,7 @@ export class InvoicesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InvoicesListQuery, request?: RequestOptions): PageIterator<T.InvoicesListItem> {
-    return this.ctx.iterate(OPS[250], [], query, undefined, request);
+    return this.ctx.iterate(OPS[251], [], query, undefined, request);
   }
 
   /**
@@ -3995,7 +4014,7 @@ export class InvoicesResource {
    * Creates a new invoice with the provided data.
    */
   create(body: T.InvoicesCreateBody, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[251], [], undefined, body, request);
+    return this.ctx.send(OPS[252], [], undefined, body, request);
   }
 
   /**
@@ -4004,7 +4023,7 @@ export class InvoicesResource {
    * Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
    */
   getDashboardStats(request?: RequestOptions): Promise<T.InvoicesGetDashboardStatsResponse> {
-    return this.ctx.send(OPS[252], [], undefined, undefined, request);
+    return this.ctx.send(OPS[253], [], undefined, undefined, request);
   }
 
   /**
@@ -4013,7 +4032,7 @@ export class InvoicesResource {
    * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
    */
   get(id: string, query?: T.InvoicesGetQuery, request?: RequestOptions): Promise<T.InvoicesGetResponse> {
-    return this.ctx.send(OPS[253], [id], query, undefined, request);
+    return this.ctx.send(OPS[254], [id], query, undefined, request);
   }
 
   /**
@@ -4022,7 +4041,7 @@ export class InvoicesResource {
    * Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.
    */
   update(id: string, body: T.InvoicesUpdateBody, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[254], [id], undefined, body, request);
+    return this.ctx.send(OPS[255], [id], undefined, body, request);
   }
 
   /**
@@ -4031,7 +4050,7 @@ export class InvoicesResource {
    * Deletes an invoice by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[255], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[256], [id], undefined, undefined, request);
   }
 
   /**
@@ -4040,7 +4059,7 @@ export class InvoicesResource {
    * Generates and returns a PDF for the specified invoice.
    */
   getPdf(id: string, request?: RequestOptions): Promise<T.InvoicesGetPdfResponse> {
-    return this.ctx.send(OPS[256], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[257], [id], undefined, undefined, request);
   }
 
   /**
@@ -4049,7 +4068,7 @@ export class InvoicesResource {
    * Generates a personal URL for accessing the invoice.
    */
   createPersonalUrl(id: string, body?: T.InvoicesCreatePersonalUrlBody, request?: RequestOptions): Promise<T.InvoicesCreatePersonalUrlResponse> {
-    return this.ctx.send(OPS[257], [id], undefined, body, request);
+    return this.ctx.send(OPS[258], [id], undefined, body, request);
   }
 
   /**
@@ -4058,7 +4077,7 @@ export class InvoicesResource {
    * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
    */
   updateMandate(id: string, body: T.InvoicesUpdateMandateBody, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[258], [id], undefined, body, request);
+    return this.ctx.send(OPS[259], [id], undefined, body, request);
   }
 
   /**
@@ -4067,7 +4086,7 @@ export class InvoicesResource {
    * Keeps this invoice out of automated overdue reminder flows, or lets it take part again. An optional end date brings it back into those flows after that day. Other invoices of the customer are not affected.
    */
   updateAutomatedReminders(id: string, body: T.InvoicesUpdateAutomatedRemindersBody, request?: RequestOptions): Promise<T.InvoicesUpdateAutomatedRemindersResponse> {
-    return this.ctx.send(OPS[259], [id], undefined, body, request);
+    return this.ctx.send(OPS[260], [id], undefined, body, request);
   }
 
   /**
@@ -4076,7 +4095,7 @@ export class InvoicesResource {
    * Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
    */
   previewBundleLines(body: T.InvoicesPreviewBundleLinesBody, request?: RequestOptions): Promise<T.InvoicesPreviewBundleLinesResponse> {
-    return this.ctx.send(OPS[260], [], undefined, body, request);
+    return this.ctx.send(OPS[261], [], undefined, body, request);
   }
 
   /**
@@ -4085,7 +4104,7 @@ export class InvoicesResource {
    * Books an invoice, transitioning it from draft to final state. With force: true, users with invoicing:correct may book offer-only extend-occupation lines. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
    */
   book(id: string, body?: T.InvoicesBookBody, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[261], [id], undefined, body, request);
+    return this.ctx.send(OPS[262], [id], undefined, body, request);
   }
 
   /**
@@ -4094,7 +4113,7 @@ export class InvoicesResource {
    * Gets navigation information for an invoice.
    */
   getNavigation(id: string, request?: RequestOptions): Promise<T.InvoicesGetNavigationResponse> {
-    return this.ctx.send(OPS[262], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[263], [id], undefined, undefined, request);
   }
 
   /**
@@ -4103,7 +4122,7 @@ export class InvoicesResource {
    * Prints an invoice PDF.
    */
   printPdf(id: string, body: T.InvoicesPrintPdfBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[263], [id], undefined, body, request);
+    return this.ctx.send(OPS[264], [id], undefined, body, request);
   }
 
   /**
@@ -4112,7 +4131,7 @@ export class InvoicesResource {
    * Gets payment information for an invoice.
    */
   getPaymentInformation(id: string, request?: RequestOptions): Promise<T.InvoicesGetPaymentInformationResponse> {
-    return this.ctx.send(OPS[264], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[265], [id], undefined, undefined, request);
   }
 
   /**
@@ -4121,7 +4140,7 @@ export class InvoicesResource {
    * Manually sends a new invoice notification for the specified invoice.
    */
   sendNotification(id: string, body?: T.InvoicesSendNotificationBody, request?: RequestOptions): Promise<T.InvoicesSendNotificationResponse> {
-    return this.ctx.send(OPS[265], [id], undefined, body, request);
+    return this.ctx.send(OPS[266], [id], undefined, body, request);
   }
 
   /**
@@ -4130,7 +4149,7 @@ export class InvoicesResource {
    * Manually sends a reminder notification for the specified invoice.
    */
   sendReminder(id: string, body?: T.InvoicesSendReminderBody, request?: RequestOptions): Promise<T.InvoicesSendReminderResponse> {
-    return this.ctx.send(OPS[266], [id], undefined, body, request);
+    return this.ctx.send(OPS[267], [id], undefined, body, request);
   }
 
   /**
@@ -4139,7 +4158,7 @@ export class InvoicesResource {
    * Creates a new draft invoice with the same items as the source invoice.
    */
   copy(id: string, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[267], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[268], [id], undefined, undefined, request);
   }
 
   /**
@@ -4148,7 +4167,7 @@ export class InvoicesResource {
    * Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
    */
   reverse(id: string, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[268], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[269], [id], undefined, undefined, request);
   }
 
   /**
@@ -4157,7 +4176,7 @@ export class InvoicesResource {
    * Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
    */
   recalculate(id: string, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[269], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[270], [id], undefined, undefined, request);
   }
 
   /**
@@ -4166,7 +4185,7 @@ export class InvoicesResource {
    * Reverts a booked invoice to DRAFT state, preserving the original displayId for rebooking. By default, only if no notifications have been sent, not on Peppol, and within one week. With force: true, super admins may bypass those rules. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
    */
   revertToDraft(id: string, body?: T.InvoicesRevertToDraftBody, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[270], [id], undefined, body, request);
+    return this.ctx.send(OPS[271], [id], undefined, body, request);
   }
 
   /**
@@ -4175,7 +4194,7 @@ export class InvoicesResource {
    * Restores the invoice lines and product actions captured on an earlier revert-to-draft event. If the invoice is currently booked it is reverted to draft first (with force: true, super admins may bypass the revert window).
    */
   restoreVersion(id: string, body: T.InvoicesRestoreVersionBody, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[271], [id], undefined, body, request);
+    return this.ctx.send(OPS[272], [id], undefined, body, request);
   }
 
   /**
@@ -4184,7 +4203,7 @@ export class InvoicesResource {
    * Relocates an invoice to a different customer: updates the invoice, linked payments, meter consumption batches linked to the invoice, and invoice comments that referred to the previous customer. For booked invoices, queues a job to export the invoice to the installed accounting integration. Blocked when a Peppol document id is set.
    */
   moveToCustomer(id: string, body: T.InvoicesMoveToCustomerBody, request?: RequestOptions): Promise<T.InvoicesMoveToCustomerResponse> {
-    return this.ctx.send(OPS[272], [id], undefined, body, request);
+    return this.ctx.send(OPS[273], [id], undefined, body, request);
   }
 
   /**
@@ -4193,7 +4212,7 @@ export class InvoicesResource {
    * Exports a booked invoice to the organization's installed accounting integration.
    */
   exportToAccounting(id: string, request?: RequestOptions): Promise<T.InvoicesExportToAccountingResponse> {
-    return this.ctx.send(OPS[273], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[274], [id], undefined, undefined, request);
   }
 
   /**
@@ -4202,7 +4221,7 @@ export class InvoicesResource {
    * Sends the invoice PDF to iPad devices via realtime event.
    */
   sendPdfToIpad(id: string, request?: RequestOptions): Promise<T.InvoicesSendPdfToIpadResponse> {
-    return this.ctx.send(OPS[274], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[275], [id], undefined, undefined, request);
   }
 
   /**
@@ -4211,7 +4230,7 @@ export class InvoicesResource {
    * Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
    */
   sendOverPeppol(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[275], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[276], [id], undefined, undefined, request);
   }
 
   /**
@@ -4220,16 +4239,16 @@ export class InvoicesResource {
    * Lists all terminal payments for an invoice.
    */
   listPayments(invoiceId: string, request?: RequestOptions): Promise<T.InvoicesListPaymentsResponse> {
-    return this.ctx.send(OPS[276], [invoiceId], undefined, undefined, request);
+    return this.ctx.send(OPS[277], [invoiceId], undefined, undefined, request);
   }
 
   /**
    * Create Payment Link
    *
-   * Creates a payment link for an invoice.
+   * Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
    */
-  createPaymentLink(invoiceId: string, body: T.InvoicesCreatePaymentLinkBody, request?: RequestOptions): Promise<T.InvoicesCreatePaymentLinkResponse> {
-    return this.ctx.send(OPS[277], [invoiceId], undefined, body, request);
+  createPaymentLink(invoiceId: string, body?: T.InvoicesCreatePaymentLinkBody, request?: RequestOptions): Promise<T.InvoicesCreatePaymentLinkResponse> {
+    return this.ctx.send(OPS[278], [invoiceId], undefined, body, request);
   }
 }
 
@@ -4244,7 +4263,7 @@ export class InvoiceItemsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InvoiceItemsListQuery, request?: RequestOptions): Promise<Page<T.InvoiceItemWithRelations>> {
-    return this.ctx.page(OPS[278], [], query, undefined, request);
+    return this.ctx.page(OPS[279], [], query, undefined, request);
   }
 
   /**
@@ -4254,7 +4273,7 @@ export class InvoiceItemsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InvoiceItemsListQuery, request?: RequestOptions): PageIterator<T.InvoiceItemWithRelations> {
-    return this.ctx.iterate(OPS[278], [], query, undefined, request);
+    return this.ctx.iterate(OPS[279], [], query, undefined, request);
   }
 
   /**
@@ -4263,7 +4282,7 @@ export class InvoiceItemsResource {
    * Returns a single invoice line item by ID. Optional includes: invoice, product.
    */
   get(id: string, query?: T.InvoiceItemsGetQuery, request?: RequestOptions): Promise<T.InvoiceItemWithRelations> {
-    return this.ctx.send(OPS[279], [id], query, undefined, request);
+    return this.ctx.send(OPS[280], [id], query, undefined, request);
   }
 }
 
@@ -4277,7 +4296,7 @@ export class LedgerOpeningBalancesResource {
    * Removes an opening balance. Refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when the customer's guarded ledger would go below zero, for example when the deposit was refunded since. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   delete(id: string, body?: T.LedgerOpeningBalancesDeleteBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[280], [id], undefined, body, request);
+    return this.ctx.send(OPS[281], [id], undefined, body, request);
   }
 
   /**
@@ -4286,7 +4305,7 @@ export class LedgerOpeningBalancesResource {
    * Changes an opening balance. Lowering it below what the customer's guarded ledger still holds is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   update(id: string, body?: T.LedgerOpeningBalancesUpdateBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[281], [id], undefined, body, request);
+    return this.ctx.send(OPS[282], [id], undefined, body, request);
   }
 
   /**
@@ -4295,7 +4314,7 @@ export class LedgerOpeningBalancesResource {
    * Matches each row to a customer (Tillor customer number or id) and an existing opening balance (same ledger and reference), without writing anything. Returns the status per row and the total per ledger.
    */
   previewImport(body: T.LedgerOpeningBalancesPreviewImportBody, request?: RequestOptions): Promise<T.LedgerOpeningBalancesPreviewImportResponse> {
-    return this.ctx.send(OPS[282], [], undefined, body, request);
+    return this.ctx.send(OPS[283], [], undefined, body, request);
   }
 
   /**
@@ -4304,7 +4323,7 @@ export class LedgerOpeningBalancesResource {
    * Creates opening balances and updates the ones whose reference already exists; rows without a matching customer or repeated in the file are skipped. Refused as a whole (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when a row would take a guarded ledger below zero. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   import(body: T.LedgerOpeningBalancesImportBody, request?: RequestOptions): Promise<T.LedgerOpeningBalancesImportResponse> {
-    return this.ctx.send(OPS[283], [], undefined, body, request);
+    return this.ctx.send(OPS[284], [], undefined, body, request);
   }
 }
 
@@ -4318,7 +4337,7 @@ export class PeppolResource {
    * Search Peppol recipients. Backend uses PEPPOL_DIRECTORY_PROVIDER (recommand | eu): Recommand search-peppol-directory API or official EU directory.
    */
   lookupDirectory(body: T.PeppolLookupDirectoryBody, request?: RequestOptions): Promise<T.PeppolDirectoryResponse> {
-    return this.ctx.send(OPS[284], [], undefined, body, request);
+    return this.ctx.send(OPS[285], [], undefined, body, request);
   }
 
   /**
@@ -4327,7 +4346,7 @@ export class PeppolResource {
    * Directory lookup by customer VAT (sanitized; FR VAT check digits stripped to SIREN). Provider is selected via PEPPOL_DIRECTORY_PROVIDER.
    */
   lookupDirectoryByCustomer(query: T.PeppolLookupDirectoryByCustomerQuery, request?: RequestOptions): Promise<T.PeppolDirectoryResponse> {
-    return this.ctx.send(OPS[285], [], query, undefined, request);
+    return this.ctx.send(OPS[286], [], query, undefined, request);
   }
 }
 
@@ -4346,7 +4365,7 @@ export class MetersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MetersListQuery, request?: RequestOptions): Promise<Page<T.MetersListItem>> {
-    return this.ctx.page(OPS[286], [], query, undefined, request);
+    return this.ctx.page(OPS[287], [], query, undefined, request);
   }
 
   /**
@@ -4356,7 +4375,7 @@ export class MetersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MetersListQuery, request?: RequestOptions): PageIterator<T.MetersListItem> {
-    return this.ctx.iterate(OPS[286], [], query, undefined, request);
+    return this.ctx.iterate(OPS[287], [], query, undefined, request);
   }
 
   /**
@@ -4365,7 +4384,7 @@ export class MetersResource {
    * Creates a new meter with the provided data.
    */
   create(body: T.MetersCreateBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[287], [], undefined, body, request);
+    return this.ctx.send(OPS[288], [], undefined, body, request);
   }
 
   /**
@@ -4374,7 +4393,7 @@ export class MetersResource {
    * Gets a meter by its ID. Supports virtual fields: customer, occupation (same as list endpoint). Use include parameter to include relations like terrain, lastReading.
    */
   get(meterId: string, query?: T.MetersGetQuery, request?: RequestOptions): Promise<T.MetersGetResponse> {
-    return this.ctx.send(OPS[288], [meterId], query, undefined, request);
+    return this.ctx.send(OPS[289], [meterId], query, undefined, request);
   }
 
   /**
@@ -4383,7 +4402,7 @@ export class MetersResource {
    * Deletes a meter.
    */
   delete(meterId: string, request?: RequestOptions): Promise<T.MetersDeleteResponse> {
-    return this.ctx.send(OPS[289], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[290], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4392,7 +4411,7 @@ export class MetersResource {
    * Updates a meter with the provided data.
    */
   update(meterId: string, body?: T.MetersUpdateBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[290], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[291], [meterId], undefined, body, request);
   }
 
   /**
@@ -4401,7 +4420,7 @@ export class MetersResource {
    * Gets the capabilities for a meter.
    */
   getCapabilities(meterId: string, request?: RequestOptions): Promise<T.MetersGetCapabilitiesResponse> {
-    return this.ctx.send(OPS[291], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[292], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4410,7 +4429,7 @@ export class MetersResource {
    * Lists external meters from a specific provider.
    */
   listExternal(query: T.MetersListExternalQuery, request?: RequestOptions): Promise<T.MetersListExternalResponse> {
-    return this.ctx.send(OPS[292], [], query, undefined, request);
+    return this.ctx.send(OPS[293], [], query, undefined, request);
   }
 
   /**
@@ -4419,7 +4438,7 @@ export class MetersResource {
    * Gets the name of an external meter.
    */
   getExternalName(meterId: string, request?: RequestOptions): Promise<T.MetersGetExternalNameResponse> {
-    return this.ctx.send(OPS[293], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[294], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4428,7 +4447,7 @@ export class MetersResource {
    * Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.
    */
   sync(meterId: string, body?: T.MetersSyncBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[294], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[295], [meterId], undefined, body, request);
   }
 
   /**
@@ -4437,7 +4456,7 @@ export class MetersResource {
    * Generates an XLSX export of meters grouped by provider with provider-specific sheets.
    */
   export(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[295], [], undefined, undefined, request);
+    return this.ctx.send(OPS[296], [], undefined, undefined, request);
   }
 
   /**
@@ -4446,7 +4465,7 @@ export class MetersResource {
    * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
    */
   import(body: T.MetersImportBody, request?: RequestOptions): Promise<T.ImportMeters> {
-    return this.ctx.send(OPS[296], [], undefined, body, request);
+    return this.ctx.send(OPS[297], [], undefined, body, request);
   }
 
   /**
@@ -4455,7 +4474,7 @@ export class MetersResource {
    * Sets the switch state of a meter.
    */
   setSwitchState(meterId: string, body: T.MetersSetSwitchStateBody, request?: RequestOptions): Promise<T.MetersSetSwitchStateResponse> {
-    return this.ctx.send(OPS[297], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[298], [meterId], undefined, body, request);
   }
 
   /**
@@ -4464,7 +4483,7 @@ export class MetersResource {
    * Lists the amperage steps configured for this organization's iCY branch.
    */
   listAmperageOptions(request?: RequestOptions): Promise<T.MetersListAmperageOptionsResponse> {
-    return this.ctx.send(OPS[298], [], undefined, undefined, request);
+    return this.ctx.send(OPS[299], [], undefined, undefined, request);
   }
 
   /**
@@ -4473,7 +4492,7 @@ export class MetersResource {
    * Sets the current amperage of a meter.
    */
   setCurrentAmperage(meterId: string, body: T.MetersSetCurrentAmperageBody, request?: RequestOptions): Promise<T.MetersSetCurrentAmperageResponse> {
-    return this.ctx.send(OPS[299], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[300], [meterId], undefined, body, request);
   }
 
   /**
@@ -4482,7 +4501,7 @@ export class MetersResource {
    * Assigns a meter to a terrain.
    */
   assignToTerrain(meterId: string, terrainId: string, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[300], [meterId, terrainId], undefined, undefined, request);
+    return this.ctx.send(OPS[301], [meterId, terrainId], undefined, undefined, request);
   }
 
   /**
@@ -4491,7 +4510,7 @@ export class MetersResource {
    * Unassigns a meter from its terrain.
    */
   unassign(meterId: string, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[301], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[302], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4500,7 +4519,7 @@ export class MetersResource {
    * Clears all alarms for a meter.
    */
   clearAlarms(meterId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[302], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[303], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4509,7 +4528,7 @@ export class MetersResource {
    * Resets the amperage warning notification count for a meter.
    */
   resetAmperageWarnings(meterId: string, request?: RequestOptions): Promise<T.MetersResetAmperageWarningsResponse> {
-    return this.ctx.send(OPS[303], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[304], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4518,7 +4537,7 @@ export class MetersResource {
    * Returns per-day (and, with granularity=hour, per-hour) consumption derived from this meter's readings, plus weekly totals, a trailing baseline, and an elevated-usage signal.
    */
   getConsumptionTrends(meterId: string, query?: T.MetersGetConsumptionTrendsQuery, request?: RequestOptions): Promise<T.MetersGetConsumptionTrendsResponse> {
-    return this.ctx.send(OPS[304], [meterId], query, undefined, request);
+    return this.ctx.send(OPS[305], [meterId], query, undefined, request);
   }
 
   /**
@@ -4527,7 +4546,7 @@ export class MetersResource {
    * Returns park-wide consumption trends grouped per meter type, derived from meter readings, optionally narrowed by meter type and provider.
    */
   getParkConsumptionTrends(query?: T.MetersGetParkConsumptionTrendsQuery, request?: RequestOptions): Promise<T.MetersGetParkConsumptionTrendsResponse> {
-    return this.ctx.send(OPS[305], [], query, undefined, request);
+    return this.ctx.send(OPS[306], [], query, undefined, request);
   }
 
   /**
@@ -4536,7 +4555,7 @@ export class MetersResource {
    * Gets all consumption batches for a meter across all customers.
    */
   listBatches(meterId: string, request?: RequestOptions): Promise<T.MetersListBatchesResponse> {
-    return this.ctx.send(OPS[306], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[307], [meterId], undefined, undefined, request);
   }
 }
 
@@ -4550,7 +4569,7 @@ export class MetersReadingsResource {
    * Gets readings for a meter within an optional date range.
    */
   list(meterId: string, query?: T.MetersReadingsListQuery, request?: RequestOptions): Promise<T.MetersReadingsListResponse> {
-    return this.ctx.send(OPS[307], [meterId], query, undefined, request);
+    return this.ctx.send(OPS[308], [meterId], query, undefined, request);
   }
 
   /**
@@ -4559,7 +4578,7 @@ export class MetersReadingsResource {
    * Adds readings for a meter.
    */
   create(meterId: string, body: T.MetersReadingsCreateBody, request?: RequestOptions): Promise<T.MeterWithLastReading> {
-    return this.ctx.send(OPS[308], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[309], [meterId], undefined, body, request);
   }
 
   /**
@@ -4568,7 +4587,7 @@ export class MetersReadingsResource {
    * Deletes a reading for a meter.
    */
   delete(id: string, request?: RequestOptions): Promise<T.MeterReading> {
-    return this.ctx.send(OPS[309], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[310], [id], undefined, undefined, request);
   }
 
   /**
@@ -4577,7 +4596,7 @@ export class MetersReadingsResource {
    * Gets the last reading for a meter.
    */
   getLast(meterId: string, request?: RequestOptions): Promise<T.MetersReadingsGetLastResponse> {
-    return this.ctx.send(OPS[310], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[311], [meterId], undefined, undefined, request);
   }
 }
 
@@ -4592,7 +4611,7 @@ export class IntegrationAlarmsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.IntegrationAlarmsListQuery, request?: RequestOptions): Promise<Page<T.IntegrationAlarmWithIcyControllerAndMeter>> {
-    return this.ctx.page(OPS[311], [], query, undefined, request);
+    return this.ctx.page(OPS[312], [], query, undefined, request);
   }
 
   /**
@@ -4602,7 +4621,7 @@ export class IntegrationAlarmsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.IntegrationAlarmsListQuery, request?: RequestOptions): PageIterator<T.IntegrationAlarmWithIcyControllerAndMeter> {
-    return this.ctx.iterate(OPS[311], [], query, undefined, request);
+    return this.ctx.iterate(OPS[312], [], query, undefined, request);
   }
 
   /**
@@ -4611,7 +4630,7 @@ export class IntegrationAlarmsResource {
    * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
    */
   get(id: string, query?: T.IntegrationAlarmsGetQuery, request?: RequestOptions): Promise<T.IntegrationAlarmWithIcyControllerAndMeter> {
-    return this.ctx.send(OPS[312], [id], query, undefined, request);
+    return this.ctx.send(OPS[313], [id], query, undefined, request);
   }
 }
 
@@ -4634,7 +4653,7 @@ export class ConsumptionBatchesResource {
    * Marks a consumption batch as invoiced without creating an invoice.
    */
   markInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionBatchesMarkInvoicedResponse> {
-    return this.ctx.send(OPS[313], [batchId], undefined, undefined, request);
+    return this.ctx.send(OPS[314], [batchId], undefined, undefined, request);
   }
 
   /**
@@ -4643,7 +4662,7 @@ export class ConsumptionBatchesResource {
    * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
    */
   markNotInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionBatchesMarkNotInvoicedResponse> {
-    return this.ctx.send(OPS[314], [batchId], undefined, undefined, request);
+    return this.ctx.send(OPS[315], [batchId], undefined, undefined, request);
   }
 }
 
@@ -4658,7 +4677,7 @@ export class OccupationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.OccupationsListQuery, request?: RequestOptions): Promise<Page<T.OccupationsListItem>> {
-    return this.ctx.page(OPS[315], [], query, undefined, request);
+    return this.ctx.page(OPS[316], [], query, undefined, request);
   }
 
   /**
@@ -4668,7 +4687,7 @@ export class OccupationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.OccupationsListQuery, request?: RequestOptions): PageIterator<T.OccupationsListItem> {
-    return this.ctx.iterate(OPS[315], [], query, undefined, request);
+    return this.ctx.iterate(OPS[316], [], query, undefined, request);
   }
 
   /**
@@ -4677,7 +4696,7 @@ export class OccupationsResource {
    * Creates a new occupation (optional description, paid until and invoiced until).
    */
   create(body: T.OccupationsCreateBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[316], [], undefined, body, request);
+    return this.ctx.send(OPS[317], [], undefined, body, request);
   }
 
   /**
@@ -4686,7 +4705,7 @@ export class OccupationsResource {
    * Gets a single occupation by ID with optional includes.
    */
   get(id: string, query?: T.OccupationsGetQuery, request?: RequestOptions): Promise<T.OccupationsGetResponse> {
-    return this.ctx.send(OPS[317], [id], query, undefined, request);
+    return this.ctx.send(OPS[318], [id], query, undefined, request);
   }
 
   /**
@@ -4695,7 +4714,7 @@ export class OccupationsResource {
    * Deletes an existing occupation.
    */
   delete(id: string, body?: T.OccupationsDeleteBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[318], [id], undefined, body, request);
+    return this.ctx.send(OPS[319], [id], undefined, body, request);
   }
 
   /**
@@ -4704,7 +4723,7 @@ export class OccupationsResource {
    * Updates an existing occupation (type, rent period, price, description, paid until, invoiced until).
    */
   update(id: string, body?: T.OccupationsUpdateBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[319], [id], undefined, body, request);
+    return this.ctx.send(OPS[320], [id], undefined, body, request);
   }
 
   /**
@@ -4713,7 +4732,7 @@ export class OccupationsResource {
    * Gets the occupation for a specific terrain, if it exists.
    */
   getByTerrain(terrainId: string, request?: RequestOptions): Promise<T.OccupationsGetByTerrainResponse> {
-    return this.ctx.send(OPS[320], [terrainId], undefined, undefined, request);
+    return this.ctx.send(OPS[321], [terrainId], undefined, undefined, request);
   }
 
   /**
@@ -4722,7 +4741,7 @@ export class OccupationsResource {
    * Creates one draft invoice for the customer with the first Extend occupation period product (sorted by name) and one anchor line per occupation id (same order as the request). Invoice-bundle children are resolved server-side per anchor. When requested, appends billable meter consumption for all meters on those occupations' terrains to the same draft. All occupation ids must belong to the same customer.
    */
   createExtendDraftInvoices(body: T.OccupationsCreateExtendDraftInvoicesBody, request?: RequestOptions): Promise<T.OccupationsCreateExtendDraftInvoicesResponse> {
-    return this.ctx.send(OPS[321], [], undefined, body, request);
+    return this.ctx.send(OPS[322], [], undefined, body, request);
   }
 }
 
@@ -4737,7 +4756,7 @@ export class ControllersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllersListQuery, request?: RequestOptions): Promise<Page<T.ControllerWithRelations>> {
-    return this.ctx.page(OPS[322], [], query, undefined, request);
+    return this.ctx.page(OPS[323], [], query, undefined, request);
   }
 
   /**
@@ -4747,7 +4766,7 @@ export class ControllersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllersListQuery, request?: RequestOptions): PageIterator<T.ControllerWithRelations> {
-    return this.ctx.iterate(OPS[322], [], query, undefined, request);
+    return this.ctx.iterate(OPS[323], [], query, undefined, request);
   }
 
   /**
@@ -4756,7 +4775,7 @@ export class ControllersResource {
    * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
    */
   get(id: string, query?: T.ControllersGetQuery, request?: RequestOptions): Promise<T.ControllerWithRelations> {
-    return this.ctx.send(OPS[323], [id], query, undefined, request);
+    return this.ctx.send(OPS[324], [id], query, undefined, request);
   }
 
   /**
@@ -4765,7 +4784,7 @@ export class ControllersResource {
    * Updates a controller's properties. settings.targetVersion is only applied for super admins.
    */
   update(id: string, body?: T.ControllersUpdateBody, request?: RequestOptions): Promise<T.ControllersUpdateResponse> {
-    return this.ctx.send(OPS[324], [id], undefined, body, request);
+    return this.ctx.send(OPS[325], [id], undefined, body, request);
   }
 
   /**
@@ -4774,7 +4793,7 @@ export class ControllersResource {
    * Deletes a controller. The controller can request adoption again to be re-added.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllersDeleteResponse> {
-    return this.ctx.send(OPS[325], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[326], [id], undefined, undefined, request);
   }
 }
 
@@ -4789,7 +4808,7 @@ export class ControllerGroupsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerGroupsListQuery, request?: RequestOptions): Promise<Page<T.ControllerGroupWithRelations>> {
-    return this.ctx.page(OPS[326], [], query, undefined, request);
+    return this.ctx.page(OPS[327], [], query, undefined, request);
   }
 
   /**
@@ -4799,7 +4818,7 @@ export class ControllerGroupsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerGroupsListQuery, request?: RequestOptions): PageIterator<T.ControllerGroupWithRelations> {
-    return this.ctx.iterate(OPS[326], [], query, undefined, request);
+    return this.ctx.iterate(OPS[327], [], query, undefined, request);
   }
 
   /**
@@ -4808,7 +4827,7 @@ export class ControllerGroupsResource {
    * Creates a controller group used for NFC authorized-groups and controller assignment.
    */
   create(body: T.ControllerGroupsCreateBody, request?: RequestOptions): Promise<T.ControllerGroupsCreateResponse> {
-    return this.ctx.send(OPS[327], [], undefined, body, request);
+    return this.ctx.send(OPS[328], [], undefined, body, request);
   }
 
   /**
@@ -4817,7 +4836,7 @@ export class ControllerGroupsResource {
    * Gets a controller group by its ID.
    */
   get(id: string, query?: T.ControllerGroupsGetQuery, request?: RequestOptions): Promise<T.ControllerGroupWithRelations> {
-    return this.ctx.send(OPS[328], [id], query, undefined, request);
+    return this.ctx.send(OPS[329], [id], query, undefined, request);
   }
 
   /**
@@ -4826,7 +4845,7 @@ export class ControllerGroupsResource {
    * Deletes a controller group. Controllers in the group are unassigned, not deleted.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerGroupsDeleteResponse> {
-    return this.ctx.send(OPS[329], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[330], [id], undefined, undefined, request);
   }
 
   /**
@@ -4835,7 +4854,7 @@ export class ControllerGroupsResource {
    * Updates a controller group's name.
    */
   update(id: string, body: T.ControllerGroupsUpdateBody, request?: RequestOptions): Promise<T.ControllerGroupsUpdateResponse> {
-    return this.ctx.send(OPS[330], [id], undefined, body, request);
+    return this.ctx.send(OPS[331], [id], undefined, body, request);
   }
 }
 
@@ -4850,7 +4869,7 @@ export class ControllerTariffPlansResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerTariffPlansListQuery, request?: RequestOptions): Promise<Page<T.ControllerTariffPlansListItem>> {
-    return this.ctx.page(OPS[331], [], query, undefined, request);
+    return this.ctx.page(OPS[332], [], query, undefined, request);
   }
 
   /**
@@ -4860,7 +4879,7 @@ export class ControllerTariffPlansResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerTariffPlansListQuery, request?: RequestOptions): PageIterator<T.ControllerTariffPlansListItem> {
-    return this.ctx.iterate(OPS[331], [], query, undefined, request);
+    return this.ctx.iterate(OPS[332], [], query, undefined, request);
   }
 
   /**
@@ -4869,7 +4888,7 @@ export class ControllerTariffPlansResource {
    * Creates a tariff plan with the price of one start.
    */
   create(body: T.ControllerTariffPlansCreateBody, request?: RequestOptions): Promise<T.ControllerTariffPlansCreateResponse> {
-    return this.ctx.send(OPS[332], [], undefined, body, request);
+    return this.ctx.send(OPS[333], [], undefined, body, request);
   }
 
   /**
@@ -4878,7 +4897,7 @@ export class ControllerTariffPlansResource {
    * Gets a controller tariff plan by its ID.
    */
   get(id: string, query?: T.ControllerTariffPlansGetQuery, request?: RequestOptions): Promise<T.ControllerTariffPlansGetResponse> {
-    return this.ctx.send(OPS[333], [id], query, undefined, request);
+    return this.ctx.send(OPS[334], [id], query, undefined, request);
   }
 
   /**
@@ -4887,7 +4906,7 @@ export class ControllerTariffPlansResource {
    * Deletes a tariff plan. Controllers on it lose their price and can no longer be paid for until they get another plan.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerTariffPlansDeleteResponse> {
-    return this.ctx.send(OPS[334], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[335], [id], undefined, undefined, request);
   }
 
   /**
@@ -4896,7 +4915,7 @@ export class ControllerTariffPlansResource {
    * Updates a tariff plan. Controllers on the plan are asked to fetch the new price.
    */
   update(id: string, body: T.ControllerTariffPlansUpdateBody, request?: RequestOptions): Promise<T.ControllerTariffPlansUpdateResponse> {
-    return this.ctx.send(OPS[335], [id], undefined, body, request);
+    return this.ctx.send(OPS[336], [id], undefined, body, request);
   }
 }
 
@@ -4911,7 +4930,7 @@ export class ControllerPaymentPointsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerPaymentPointsListQuery, request?: RequestOptions): Promise<Page<T.ControllerPaymentPointsListItem>> {
-    return this.ctx.page(OPS[336], [], query, undefined, request);
+    return this.ctx.page(OPS[337], [], query, undefined, request);
   }
 
   /**
@@ -4921,7 +4940,7 @@ export class ControllerPaymentPointsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerPaymentPointsListQuery, request?: RequestOptions): PageIterator<T.ControllerPaymentPointsListItem> {
-    return this.ctx.iterate(OPS[336], [], query, undefined, request);
+    return this.ctx.iterate(OPS[337], [], query, undefined, request);
   }
 
   /**
@@ -4930,7 +4949,7 @@ export class ControllerPaymentPointsResource {
    * Creates a payment point with the controllers a guest can pick from. A controller sits on one payment point at most.
    */
   create(body: T.ControllerPaymentPointsCreateBody, request?: RequestOptions): Promise<T.ControllerPaymentPointsCreateResponse> {
-    return this.ctx.send(OPS[337], [], undefined, body, request);
+    return this.ctx.send(OPS[338], [], undefined, body, request);
   }
 
   /**
@@ -4939,7 +4958,7 @@ export class ControllerPaymentPointsResource {
    * Gets a controller payment point by its ID.
    */
   get(id: string, query?: T.ControllerPaymentPointsGetQuery, request?: RequestOptions): Promise<T.ControllerPaymentPointsGetResponse> {
-    return this.ctx.send(OPS[338], [id], query, undefined, request);
+    return this.ctx.send(OPS[339], [id], query, undefined, request);
   }
 
   /**
@@ -4948,7 +4967,7 @@ export class ControllerPaymentPointsResource {
    * Deletes a payment point. Its controllers keep working and keep their own QR code; the payment point's QR code stops working.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerPaymentPointsDeleteResponse> {
-    return this.ctx.send(OPS[339], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[340], [id], undefined, undefined, request);
   }
 
   /**
@@ -4957,7 +4976,7 @@ export class ControllerPaymentPointsResource {
    * Updates a payment point's name and controllers. Its QR code and short link stay the same.
    */
   update(id: string, body: T.ControllerPaymentPointsUpdateBody, request?: RequestOptions): Promise<T.ControllerPaymentPointsUpdateResponse> {
-    return this.ctx.send(OPS[340], [id], undefined, body, request);
+    return this.ctx.send(OPS[341], [id], undefined, body, request);
   }
 }
 
@@ -4972,7 +4991,7 @@ export class ControllerStartsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerStartsListQuery, request?: RequestOptions): Promise<Page<T.ControllerStartsListItem>> {
-    return this.ctx.page(OPS[341], [], query, undefined, request);
+    return this.ctx.page(OPS[342], [], query, undefined, request);
   }
 
   /**
@@ -4982,7 +5001,7 @@ export class ControllerStartsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerStartsListQuery, request?: RequestOptions): PageIterator<T.ControllerStartsListItem> {
-    return this.ctx.iterate(OPS[341], [], query, undefined, request);
+    return this.ctx.iterate(OPS[342], [], query, undefined, request);
   }
 }
 
@@ -4996,7 +5015,7 @@ export class ControllerShortLinksResource {
    * Gets the permanent short link (/c/<code>) and its QR code (PNG, base64) of a controller or a payment point. The code never changes, also not when the controller's hardware is replaced.
    */
   get(targetType: string, targetId: string, request?: RequestOptions): Promise<T.ControllerShortLinksGetResponse> {
-    return this.ctx.send(OPS[342], [targetType, targetId], undefined, undefined, request);
+    return this.ctx.send(OPS[343], [targetType, targetId], undefined, undefined, request);
   }
 }
 
@@ -5011,7 +5030,7 @@ export class ProductsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ProductsListQuery, request?: RequestOptions): Promise<Page<T.ProductWithRelations>> {
-    return this.ctx.page(OPS[343], [], query, undefined, request);
+    return this.ctx.page(OPS[344], [], query, undefined, request);
   }
 
   /**
@@ -5021,7 +5040,7 @@ export class ProductsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ProductsListQuery, request?: RequestOptions): PageIterator<T.ProductWithRelations> {
-    return this.ctx.iterate(OPS[343], [], query, undefined, request);
+    return this.ctx.iterate(OPS[344], [], query, undefined, request);
   }
 
   /**
@@ -5030,7 +5049,7 @@ export class ProductsResource {
    * Creates a new product.
    */
   create(body: T.ProductsCreateBody, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[344], [], undefined, body, request);
+    return this.ctx.send(OPS[345], [], undefined, body, request);
   }
 
   /**
@@ -5039,7 +5058,7 @@ export class ProductsResource {
    * Retrieves a product by its ID.
    */
   get(id: string, query?: T.ProductsGetQuery, request?: RequestOptions): Promise<T.ProductWithRelations> {
-    return this.ctx.send(OPS[345], [id], query, undefined, request);
+    return this.ctx.send(OPS[346], [id], query, undefined, request);
   }
 
   /**
@@ -5048,7 +5067,7 @@ export class ProductsResource {
    * Updates an existing product.
    */
   update(id: string, body: T.ProductsUpdateBody, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[346], [id], undefined, body, request);
+    return this.ctx.send(OPS[347], [id], undefined, body, request);
   }
 
   /**
@@ -5057,7 +5076,7 @@ export class ProductsResource {
    * Deletes a product by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[347], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[348], [id], undefined, undefined, request);
   }
 }
 
@@ -5071,7 +5090,7 @@ export class ProductPriceChangesResource {
    * Lists the queued and applied price changes of a product, newest date first. `effectiveFrom` is a date in the organization's time zone; `appliedAt` is set once the price was copied onto the product.
    */
   list(productId: string, request?: RequestOptions): Promise<T.ProductPriceChangesListResponse> {
-    return this.ctx.send(OPS[348], [productId], undefined, undefined, request);
+    return this.ctx.send(OPS[349], [productId], undefined, undefined, request);
   }
 
   /**
@@ -5080,7 +5099,7 @@ export class ProductPriceChangesResource {
    * Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
    */
   create(productId: string, body: T.ProductPriceChangesCreateBody, request?: RequestOptions): Promise<T.ProductPriceChange> {
-    return this.ctx.send(OPS[349], [productId], undefined, body, request);
+    return this.ctx.send(OPS[350], [productId], undefined, body, request);
   }
 
   /**
@@ -5089,7 +5108,7 @@ export class ProductPriceChangesResource {
    * Removes a pending price change. Applied changes are history and cannot be deleted, except by a super admin with `force`.
    */
   delete(productId: string, id: string, body?: T.ProductPriceChangesDeleteBody, request?: RequestOptions): Promise<T.ProductPriceChange> {
-    return this.ctx.send(OPS[350], [productId, id], undefined, body, request);
+    return this.ctx.send(OPS[351], [productId, id], undefined, body, request);
   }
 }
 
@@ -5104,7 +5123,7 @@ export class ThermostatsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ThermostatsListQuery, request?: RequestOptions): Promise<Page<T.ThermostatWithRelations>> {
-    return this.ctx.page(OPS[351], [], query, undefined, request);
+    return this.ctx.page(OPS[352], [], query, undefined, request);
   }
 
   /**
@@ -5114,7 +5133,7 @@ export class ThermostatsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ThermostatsListQuery, request?: RequestOptions): PageIterator<T.ThermostatWithRelations> {
-    return this.ctx.iterate(OPS[351], [], query, undefined, request);
+    return this.ctx.iterate(OPS[352], [], query, undefined, request);
   }
 
   /**
@@ -5123,7 +5142,7 @@ export class ThermostatsResource {
    * Registers a LoRaWAN thermostat by its DevEUI.
    */
   create(body: T.ThermostatsCreateBody, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[352], [], undefined, body, request);
+    return this.ctx.send(OPS[353], [], undefined, body, request);
   }
 
   /**
@@ -5132,7 +5151,7 @@ export class ThermostatsResource {
    * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
    */
   get(id: string, query?: T.ThermostatsGetQuery, request?: RequestOptions): Promise<T.ThermostatWithRelations> {
-    return this.ctx.send(OPS[353], [id], query, undefined, request);
+    return this.ctx.send(OPS[354], [id], query, undefined, request);
   }
 
   /**
@@ -5141,7 +5160,7 @@ export class ThermostatsResource {
    * Deletes a thermostat. The device itself keeps its settings.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[354], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[355], [id], undefined, undefined, request);
   }
 
   /**
@@ -5150,7 +5169,7 @@ export class ThermostatsResource {
    * Renames a thermostat, or assigns it to a terrain or removes it from one.
    */
   update(id: string, body?: T.ThermostatsUpdateBody, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[355], [id], undefined, body, request);
+    return this.ctx.send(OPS[356], [id], undefined, body, request);
   }
 
   /**
@@ -5159,7 +5178,7 @@ export class ThermostatsResource {
    * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
    */
   sendCommand(id: string, body: T.ThermostatsSendCommandBody, request?: RequestOptions): Promise<T.ThermostatsSendCommandResponse> {
-    return this.ctx.send(OPS[356], [id], undefined, body, request);
+    return this.ctx.send(OPS[357], [id], undefined, body, request);
   }
 
   /**
@@ -5168,7 +5187,7 @@ export class ThermostatsResource {
    * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
    */
   cancelCommand(id: string, commandId: string, request?: RequestOptions): Promise<T.ThermostatCommand> {
-    return this.ctx.send(OPS[357], [id, commandId], undefined, undefined, request);
+    return this.ctx.send(OPS[358], [id, commandId], undefined, undefined, request);
   }
 }
 
@@ -5183,7 +5202,7 @@ export class ThermostatCommandsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(id: string, query?: T.ThermostatCommandsListQuery, request?: RequestOptions): Promise<Page<T.ThermostatCommandsListItem>> {
-    return this.ctx.page(OPS[358], [id], query, undefined, request);
+    return this.ctx.page(OPS[359], [id], query, undefined, request);
   }
 
   /**
@@ -5193,7 +5212,7 @@ export class ThermostatCommandsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(id: string, query?: T.ThermostatCommandsListQuery, request?: RequestOptions): PageIterator<T.ThermostatCommandsListItem> {
-    return this.ctx.iterate(OPS[358], [id], query, undefined, request);
+    return this.ctx.iterate(OPS[359], [id], query, undefined, request);
   }
 }
 
@@ -5208,7 +5227,7 @@ export class MeterCabinetsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MeterCabinetsListQuery, request?: RequestOptions): Promise<Page<T.MeterCabinetWithRelations>> {
-    return this.ctx.page(OPS[359], [], query, undefined, request);
+    return this.ctx.page(OPS[360], [], query, undefined, request);
   }
 
   /**
@@ -5218,7 +5237,7 @@ export class MeterCabinetsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MeterCabinetsListQuery, request?: RequestOptions): PageIterator<T.MeterCabinetWithRelations> {
-    return this.ctx.iterate(OPS[359], [], query, undefined, request);
+    return this.ctx.iterate(OPS[360], [], query, undefined, request);
   }
 
   /**
@@ -5227,7 +5246,7 @@ export class MeterCabinetsResource {
    * Creates a new meter cabinet.
    */
   create(body: T.MeterCabinetsCreateBody, request?: RequestOptions): Promise<T.MeterCabinetsCreateResponse> {
-    return this.ctx.send(OPS[360], [], undefined, body, request);
+    return this.ctx.send(OPS[361], [], undefined, body, request);
   }
 
   /**
@@ -5236,7 +5255,7 @@ export class MeterCabinetsResource {
    * Retrieves a meter cabinet by its ID.
    */
   get(id: string, query?: T.MeterCabinetsGetQuery, request?: RequestOptions): Promise<T.MeterCabinetWithRelations> {
-    return this.ctx.send(OPS[361], [id], query, undefined, request);
+    return this.ctx.send(OPS[362], [id], query, undefined, request);
   }
 
   /**
@@ -5245,7 +5264,7 @@ export class MeterCabinetsResource {
    * Updates an existing meter cabinet.
    */
   update(id: string, body: T.MeterCabinetsUpdateBody, request?: RequestOptions): Promise<T.MeterCabinetsUpdateResponse> {
-    return this.ctx.send(OPS[362], [id], undefined, body, request);
+    return this.ctx.send(OPS[363], [id], undefined, body, request);
   }
 
   /**
@@ -5254,7 +5273,7 @@ export class MeterCabinetsResource {
    * Deletes a meter cabinet by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.MeterCabinetsDeleteResponse> {
-    return this.ctx.send(OPS[363], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[364], [id], undefined, undefined, request);
   }
 }
 
@@ -5269,7 +5288,7 @@ export class ReservationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ReservationsListQuery, request?: RequestOptions): Promise<Page<T.ReservationWithRelations>> {
-    return this.ctx.page(OPS[364], [], query, undefined, request);
+    return this.ctx.page(OPS[365], [], query, undefined, request);
   }
 
   /**
@@ -5279,7 +5298,7 @@ export class ReservationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ReservationsListQuery, request?: RequestOptions): PageIterator<T.ReservationWithRelations> {
-    return this.ctx.iterate(OPS[364], [], query, undefined, request);
+    return this.ctx.iterate(OPS[365], [], query, undefined, request);
   }
 
   /**
@@ -5288,7 +5307,7 @@ export class ReservationsResource {
    * Creates a new reservation.
    */
   create(body: T.ReservationsCreateBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[365], [], undefined, body, request);
+    return this.ctx.send(OPS[366], [], undefined, body, request);
   }
 
   /**
@@ -5297,7 +5316,7 @@ export class ReservationsResource {
    * Gets a reservation by its ID.
    */
   get(id: string, query?: T.ReservationsGetQuery, request?: RequestOptions): Promise<T.ReservationWithRelations> {
-    return this.ctx.send(OPS[366], [id], query, undefined, request);
+    return this.ctx.send(OPS[367], [id], query, undefined, request);
   }
 
   /**
@@ -5306,7 +5325,7 @@ export class ReservationsResource {
    * Replaces an existing reservation.
    */
   update(id: string, body: T.ReservationsUpdateBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[367], [id], undefined, body, request);
+    return this.ctx.send(OPS[368], [id], undefined, body, request);
   }
 
   /**
@@ -5315,7 +5334,7 @@ export class ReservationsResource {
    * Records check-in (status → checked in).
    */
   checkIn(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[368], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[369], [id], undefined, undefined, request);
   }
 
   /**
@@ -5324,7 +5343,7 @@ export class ReservationsResource {
    * Records check-out (status → checked out).
    */
   checkOut(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[369], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[370], [id], undefined, undefined, request);
   }
 
   /**
@@ -5333,7 +5352,7 @@ export class ReservationsResource {
    * Clears check-out timestamp and sets status back to checked in (accidental check-out).
    */
   revertCheckOut(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[370], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[371], [id], undefined, undefined, request);
   }
 
   /**
@@ -5342,7 +5361,7 @@ export class ReservationsResource {
    * Clears check-in timestamp and sets status back to booked (accidental check-in). Not allowed when already checked out.
    */
   revertCheckIn(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[371], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[372], [id], undefined, undefined, request);
   }
 
   /**
@@ -5351,7 +5370,7 @@ export class ReservationsResource {
    * Records cancellation (status → canceled). Only allowed while the reservation is still booked (not checked in).
    */
   cancel(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[372], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[373], [id], undefined, undefined, request);
   }
 
   /**
@@ -5360,7 +5379,7 @@ export class ReservationsResource {
    * Clears cancellation and sets status back to booked (accidental cancellation). Only allowed when the reservation was canceled before check-in.
    */
   revertCancel(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[373], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[374], [id], undefined, undefined, request);
   }
 
   /**
@@ -5369,7 +5388,7 @@ export class ReservationsResource {
    * Null when the reservation is not part of a group.
    */
   getGroup(id: string, request?: RequestOptions): Promise<T.ReservationsGetGroupResponse> {
-    return this.ctx.send(OPS[374], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[375], [id], undefined, undefined, request);
   }
 }
 
@@ -5384,7 +5403,7 @@ export class CustomerReservationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerReservationsListQuery, request?: RequestOptions): Promise<Page<T.ReservationWithRelations>> {
-    return this.ctx.page(OPS[375], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[376], [customerId], query, undefined, request);
   }
 
   /**
@@ -5394,7 +5413,7 @@ export class CustomerReservationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerReservationsListQuery, request?: RequestOptions): PageIterator<T.ReservationWithRelations> {
-    return this.ctx.iterate(OPS[375], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[376], [customerId], query, undefined, request);
   }
 }
 
@@ -5408,7 +5427,7 @@ export class ReservationGuestSegmentsResource {
    * Periods of the stay where a different party is present.
    */
   list(reservationId: string, request?: RequestOptions): Promise<T.ReservationGuestSegmentsListResponse> {
-    return this.ctx.send(OPS[376], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[377], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5417,7 +5436,7 @@ export class ReservationGuestSegmentsResource {
    * Sets who is there for part of the stay; the segment must lie inside the stay and not overlap another.
    */
   upsert(reservationId: string, body: T.ReservationGuestSegmentsUpsertBody, request?: RequestOptions): Promise<T.ReservationGuestSegment> {
-    return this.ctx.send(OPS[377], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[378], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5426,7 +5445,7 @@ export class ReservationGuestSegmentsResource {
    * The reservation's own counts apply again on those nights.
    */
   delete(reservationId: string, id: string, request?: RequestOptions): Promise<T.ReservationGuestSegmentsDeleteResponse> {
-    return this.ctx.send(OPS[378], [reservationId, id], undefined, undefined, request);
+    return this.ctx.send(OPS[379], [reservationId, id], undefined, undefined, request);
   }
 }
 
@@ -5440,7 +5459,7 @@ export class ReservationExtrasResource {
    * Add-ons on the reservation with their agreed price.
    */
   list(reservationId: string, request?: RequestOptions): Promise<T.ReservationExtrasListResponse> {
-    return this.ctx.send(OPS[379], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[380], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5449,7 +5468,7 @@ export class ReservationExtrasResource {
    * From the booking catalog or typed in; a period limits per-night extras to part of the stay.
    */
   upsert(reservationId: string, body: T.ReservationExtrasUpsertBody, request?: RequestOptions): Promise<T.ReservationExtra> {
-    return this.ctx.send(OPS[380], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[381], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5458,7 +5477,7 @@ export class ReservationExtrasResource {
    * Removes the add-on from the reservation.
    */
   delete(reservationId: string, id: string, request?: RequestOptions): Promise<T.ReservationExtrasDeleteResponse> {
-    return this.ctx.send(OPS[381], [reservationId, id], undefined, undefined, request);
+    return this.ctx.send(OPS[382], [reservationId, id], undefined, undefined, request);
   }
 }
 
@@ -5476,7 +5495,7 @@ export class ReservationGroupsResource {
    * The lead customer, the invoice and every stay in the group with its guests and extras.
    */
   get(reservationGroupId: string, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[382], [reservationGroupId], undefined, undefined, request);
+    return this.ctx.send(OPS[383], [reservationGroupId], undefined, undefined, request);
   }
 
   /**
@@ -5485,7 +5504,7 @@ export class ReservationGroupsResource {
    * Name and note of the group.
    */
   update(reservationGroupId: string, body?: T.ReservationGroupsUpdateBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[383], [reservationGroupId], undefined, body, request);
+    return this.ctx.send(OPS[384], [reservationGroupId], undefined, body, request);
   }
 
   /**
@@ -5494,7 +5513,7 @@ export class ReservationGroupsResource {
    * The reservation becomes the group's first stay and its customer the lead.
    */
   create(body: T.ReservationGroupsCreateBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[384], [], undefined, body, request);
+    return this.ctx.send(OPS[385], [], undefined, body, request);
   }
 
   /**
@@ -5503,7 +5522,7 @@ export class ReservationGroupsResource {
    * Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
    */
   listCandidates(reservationGroupId: string, query?: T.ReservationGroupsListCandidatesQuery, request?: RequestOptions): Promise<T.ReservationGroupsListCandidatesResponse> {
-    return this.ctx.send(OPS[385], [reservationGroupId], query, undefined, request);
+    return this.ctx.send(OPS[386], [reservationGroupId], query, undefined, request);
   }
 }
 
@@ -5517,7 +5536,7 @@ export class ReservationGroupsStaysResource {
    * Creates another reservation (own terrain, dates and guests) in the group.
    */
   add(reservationGroupId: string, body: T.ReservationGroupsStaysAddBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[386], [reservationGroupId], undefined, body, request);
+    return this.ctx.send(OPS[387], [reservationGroupId], undefined, body, request);
   }
 
   /**
@@ -5526,7 +5545,7 @@ export class ReservationGroupsStaysResource {
    * Adds a reservation of any customer to the group; it keeps its own customer, so every stay can pay its own part.
    */
   link(reservationGroupId: string, reservationId: string, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[387], [reservationGroupId, reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[388], [reservationGroupId, reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5535,7 +5554,7 @@ export class ReservationGroupsStaysResource {
    * The reservation stays; an emptied group is removed.
    */
   remove(reservationGroupId: string, reservationId: string, request?: RequestOptions): Promise<T.ReservationGroupsStaysRemoveResponse> {
-    return this.ctx.send(OPS[388], [reservationGroupId, reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[389], [reservationGroupId, reservationId], undefined, undefined, request);
   }
 }
 
@@ -5549,7 +5568,7 @@ export class HolidaysResource {
    * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
    */
   list(query: T.HolidaysListQuery, request?: RequestOptions): Promise<T.HolidaysListResponse> {
-    return this.ctx.send(OPS[389], [], query, undefined, request);
+    return this.ctx.send(OPS[390], [], query, undefined, request);
   }
 }
 
@@ -5591,7 +5610,7 @@ export class BookingResource {
    * Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
    */
   getEmbed(request?: RequestOptions): Promise<T.BookingGetEmbedResponse> {
-    return this.ctx.send(OPS[390], [], undefined, undefined, request);
+    return this.ctx.send(OPS[391], [], undefined, undefined, request);
   }
 
   /**
@@ -5600,7 +5619,7 @@ export class BookingResource {
    * Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
    */
   getCatalog(request?: RequestOptions): Promise<T.BookingGetCatalogResponse> {
-    return this.ctx.send(OPS[391], [], undefined, undefined, request);
+    return this.ctx.send(OPS[392], [], undefined, undefined, request);
   }
 }
 
@@ -5614,7 +5633,7 @@ export class BookingAccommodationsResource {
    * How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
    */
   update(id: string, body: T.BookingAccommodationsUpdateBody, request?: RequestOptions): Promise<T.TerrainType> {
-    return this.ctx.send(OPS[392], [id], undefined, body, request);
+    return this.ctx.send(OPS[393], [id], undefined, body, request);
   }
 }
 
@@ -5628,7 +5647,7 @@ export class BookingRatesResource {
    * Adds a seasonal price per night for an accommodation type.
    */
   create(body: T.BookingRatesCreateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[393], [], undefined, body, request);
+    return this.ctx.send(OPS[394], [], undefined, body, request);
   }
 
   /**
@@ -5637,7 +5656,7 @@ export class BookingRatesResource {
    * Changes a seasonal rate.
    */
   update(id: string, body: T.BookingRatesUpdateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[394], [id], undefined, body, request);
+    return this.ctx.send(OPS[395], [id], undefined, body, request);
   }
 
   /**
@@ -5646,7 +5665,7 @@ export class BookingRatesResource {
    * Removes a seasonal rate.
    */
   delete(id: string, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[395], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[396], [id], undefined, undefined, request);
   }
 }
 
@@ -5660,7 +5679,7 @@ export class BookingExtrasResource {
    * Adds an optional add-on guests can pick while booking.
    */
   create(body: T.BookingExtrasCreateBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[396], [], undefined, body, request);
+    return this.ctx.send(OPS[397], [], undefined, body, request);
   }
 
   /**
@@ -5669,7 +5688,7 @@ export class BookingExtrasResource {
    * Changes an add-on.
    */
   update(id: string, body: T.BookingExtrasUpdateBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[397], [id], undefined, body, request);
+    return this.ctx.send(OPS[398], [id], undefined, body, request);
   }
 
   /**
@@ -5678,7 +5697,7 @@ export class BookingExtrasResource {
    * Removes an add-on.
    */
   delete(id: string, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[398], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[399], [id], undefined, undefined, request);
   }
 }
 
@@ -5696,7 +5715,7 @@ export class BookingPromoCodesResource {
    * Adds a discount code for the booking widget.
    */
   create(body: T.BookingPromoCodesCreateBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[399], [], undefined, body, request);
+    return this.ctx.send(OPS[400], [], undefined, body, request);
   }
 
   /**
@@ -5705,7 +5724,7 @@ export class BookingPromoCodesResource {
    * Changes a discount code.
    */
   update(id: string, body: T.BookingPromoCodesUpdateBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[400], [id], undefined, body, request);
+    return this.ctx.send(OPS[401], [id], undefined, body, request);
   }
 
   /**
@@ -5714,7 +5733,7 @@ export class BookingPromoCodesResource {
    * Removes a discount code.
    */
   delete(id: string, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[401], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[402], [id], undefined, undefined, request);
   }
 }
 
@@ -5728,7 +5747,7 @@ export class BookingPromoCodesRedemptionsResource {
    * The reservations that used a code, newest first.
    */
   list(id: string, request?: RequestOptions): Promise<T.BookingPromoCodesRedemptionsListResponse> {
-    return this.ctx.send(OPS[402], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[403], [id], undefined, undefined, request);
   }
 }
 
@@ -5742,7 +5761,7 @@ export class BookingClosuresResource {
    * Blocks online bookings for a period, for one accommodation type or the whole park.
    */
   create(body: T.BookingClosuresCreateBody, request?: RequestOptions): Promise<T.BookingClosuresCreateResponse> {
-    return this.ctx.send(OPS[403], [], undefined, body, request);
+    return this.ctx.send(OPS[404], [], undefined, body, request);
   }
 
   /**
@@ -5751,7 +5770,7 @@ export class BookingClosuresResource {
    * Changes a closure.
    */
   update(id: string, body: T.BookingClosuresUpdateBody, request?: RequestOptions): Promise<T.BookingClosuresUpdateResponse> {
-    return this.ctx.send(OPS[404], [id], undefined, body, request);
+    return this.ctx.send(OPS[405], [id], undefined, body, request);
   }
 
   /**
@@ -5760,7 +5779,7 @@ export class BookingClosuresResource {
    * Removes a closure.
    */
   delete(id: string, request?: RequestOptions): Promise<T.BookingClosuresDeleteResponse> {
-    return this.ctx.send(OPS[405], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[406], [id], undefined, undefined, request);
   }
 }
 
@@ -5774,7 +5793,7 @@ export class BookingRequestsResource {
    * Reservations that came in through the website, newest first; filter by status to see open requests.
    */
   list(query?: T.BookingRequestsListQuery, request?: RequestOptions): Promise<T.BookingRequestsListResponse> {
-    return this.ctx.send(OPS[406], [], query, undefined, request);
+    return this.ctx.send(OPS[407], [], query, undefined, request);
   }
 
   /**
@@ -5783,7 +5802,7 @@ export class BookingRequestsResource {
    * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
    */
   confirm(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[407], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[408], [id], undefined, undefined, request);
   }
 
   /**
@@ -5792,7 +5811,7 @@ export class BookingRequestsResource {
    * Cancels a requested or unpaid stay and tells the guest, with an optional message.
    */
   decline(id: string, body?: T.BookingRequestsDeclineBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[408], [id], undefined, body, request);
+    return this.ctx.send(OPS[409], [id], undefined, body, request);
   }
 
   /**
@@ -5801,7 +5820,7 @@ export class BookingRequestsResource {
    * Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
    */
   declineCancellation(id: string, body?: T.BookingRequestsDeclineCancellationBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[409], [id], undefined, body, request);
+    return this.ctx.send(OPS[410], [id], undefined, body, request);
   }
 }
 
@@ -5815,7 +5834,7 @@ export class BookingReservationsResource {
    * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
    */
   getQuote(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsGetQuoteResponse> {
-    return this.ctx.send(OPS[410], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[411], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5824,7 +5843,7 @@ export class BookingReservationsResource {
    * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
    */
   applyPromoCode(reservationId: string, body: T.BookingReservationsApplyPromoCodeBody, request?: RequestOptions): Promise<T.BookingReservationsApplyPromoCodeResponse> {
-    return this.ctx.send(OPS[411], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[412], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5833,7 +5852,7 @@ export class BookingReservationsResource {
    * Releases the code's use and returns the price without it.
    */
   removePromoCode(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsRemovePromoCodeResponse> {
-    return this.ctx.send(OPS[412], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[413], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5842,7 +5861,7 @@ export class BookingReservationsResource {
    * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
    */
   createInvoice(reservationId: string, body?: T.BookingReservationsCreateInvoiceBody, request?: RequestOptions): Promise<T.BookingReservationsCreateInvoiceResponse> {
-    return this.ctx.send(OPS[413], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[414], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5851,7 +5870,7 @@ export class BookingReservationsResource {
    * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
    */
   createInvoiceAdjustment(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsCreateInvoiceAdjustmentResponse> {
-    return this.ctx.send(OPS[414], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[415], [reservationId], undefined, undefined, request);
   }
 }
 
@@ -5865,7 +5884,7 @@ export class WeatherResource {
    * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
    */
   listDaily(query: T.WeatherListDailyQuery, request?: RequestOptions): Promise<T.WeatherListDailyResponse> {
-    return this.ctx.send(OPS[415], [], query, undefined, request);
+    return this.ctx.send(OPS[416], [], query, undefined, request);
   }
 }
 
@@ -5879,7 +5898,7 @@ export class AddressesResource {
    * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
    */
   listSuggestions(query: T.AddressesListSuggestionsQuery, request?: RequestOptions): Promise<T.AddressesListSuggestionsResponse> {
-    return this.ctx.send(OPS[416], [], query, undefined, request);
+    return this.ctx.send(OPS[417], [], query, undefined, request);
   }
 }
 
@@ -5894,7 +5913,7 @@ export class DocumentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.DocumentsListQuery, request?: RequestOptions): Promise<Page<T.DocumentWithRelations>> {
-    return this.ctx.page(OPS[417], [], query, undefined, request);
+    return this.ctx.page(OPS[418], [], query, undefined, request);
   }
 
   /**
@@ -5904,7 +5923,7 @@ export class DocumentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.DocumentsListQuery, request?: RequestOptions): PageIterator<T.DocumentWithRelations> {
-    return this.ctx.iterate(OPS[417], [], query, undefined, request);
+    return this.ctx.iterate(OPS[418], [], query, undefined, request);
   }
 
   /**
@@ -5913,7 +5932,7 @@ export class DocumentsResource {
    * Retrieves a document by its ID.
    */
   get(id: string, query?: T.DocumentsGetQuery, request?: RequestOptions): Promise<T.DocumentWithRelations> {
-    return this.ctx.send(OPS[418], [id], query, undefined, request);
+    return this.ctx.send(OPS[419], [id], query, undefined, request);
   }
 
   /**
@@ -5922,7 +5941,7 @@ export class DocumentsResource {
    * Updates a document by its ID.
    */
   update(id: string, body?: T.DocumentsUpdateBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[419], [id], undefined, body, request);
+    return this.ctx.send(OPS[420], [id], undefined, body, request);
   }
 
   /**
@@ -5931,7 +5950,7 @@ export class DocumentsResource {
    * Deletes a document by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[420], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[421], [id], undefined, undefined, request);
   }
 
   /**
@@ -5941,7 +5960,7 @@ export class DocumentsResource {
    * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   getPdf(documentId: string, query?: T.DocumentsGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[421], [documentId], query, undefined, request);
+    return this.ctx.send(OPS[422], [documentId], query, undefined, request);
   }
 
   /**
@@ -5951,7 +5970,7 @@ export class DocumentsResource {
    * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   download(documentId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[422], [documentId], undefined, undefined, request);
+    return this.ctx.send(OPS[423], [documentId], undefined, undefined, request);
   }
 
   /**
@@ -5960,7 +5979,7 @@ export class DocumentsResource {
    * Returns how to show the document in a browser (image or PDF rendition). Starts PDF generation when a rendition is missing; poll while the status is `generating`.
    */
   ensurePreview(documentId: string, request?: RequestOptions): Promise<T.DocumentsEnsurePreviewResponse> {
-    return this.ctx.send(OPS[423], [documentId], undefined, undefined, request);
+    return this.ctx.send(OPS[424], [documentId], undefined, undefined, request);
   }
 
   /**
@@ -5969,7 +5988,7 @@ export class DocumentsResource {
    * Archives a document so it is hidden from active document lists.
    */
   archive(id: string, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[424], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[425], [id], undefined, undefined, request);
   }
 
   /**
@@ -5978,7 +5997,7 @@ export class DocumentsResource {
    * Restores an archived document to the active document lists.
    */
   unarchive(id: string, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[425], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[426], [id], undefined, undefined, request);
   }
 
   /**
@@ -5987,7 +6006,7 @@ export class DocumentsResource {
    * Uploads a new document.
    */
   upload(body: T.DocumentsUploadBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[426], [], undefined, body, request);
+    return this.ctx.send(OPS[427], [], undefined, body, request);
   }
 
   /**
@@ -5996,7 +6015,7 @@ export class DocumentsResource {
    * Recreates a deleted document from its temp-folder copy (tempKey from the deletion notification).
    */
   restoreFromTemp(body: T.DocumentsRestoreFromTempBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[427], [], undefined, body, request);
+    return this.ctx.send(OPS[428], [], undefined, body, request);
   }
 }
 
@@ -6011,7 +6030,7 @@ export class CustomerDocumentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerDocumentsListQuery, request?: RequestOptions): Promise<Page<T.DocumentWithRelations>> {
-    return this.ctx.page(OPS[428], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[429], [customerId], query, undefined, request);
   }
 
   /**
@@ -6021,7 +6040,7 @@ export class CustomerDocumentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerDocumentsListQuery, request?: RequestOptions): PageIterator<T.DocumentWithRelations> {
-    return this.ctx.iterate(OPS[428], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[429], [customerId], query, undefined, request);
   }
 }
 
@@ -6040,7 +6059,7 @@ export class SignatureRequestsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.SignatureRequestsListQuery, request?: RequestOptions): Promise<Page<T.SignatureRequestWithRelations>> {
-    return this.ctx.page(OPS[429], [], query, undefined, request);
+    return this.ctx.page(OPS[430], [], query, undefined, request);
   }
 
   /**
@@ -6050,7 +6069,7 @@ export class SignatureRequestsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.SignatureRequestsListQuery, request?: RequestOptions): PageIterator<T.SignatureRequestWithRelations> {
-    return this.ctx.iterate(OPS[429], [], query, undefined, request);
+    return this.ctx.iterate(OPS[430], [], query, undefined, request);
   }
 
   /**
@@ -6059,7 +6078,7 @@ export class SignatureRequestsResource {
    * Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
    */
   create(body: T.SignatureRequestsCreateBody, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[430], [], undefined, body, request);
+    return this.ctx.send(OPS[431], [], undefined, body, request);
   }
 
   /**
@@ -6068,7 +6087,7 @@ export class SignatureRequestsResource {
    * Returns one signature request, optionally with its customer, documents, signers or fields.
    */
   get(requestId: string, query?: T.SignatureRequestsGetQuery, request?: RequestOptions): Promise<T.SignatureRequestWithRelations> {
-    return this.ctx.send(OPS[431], [requestId], query, undefined, request);
+    return this.ctx.send(OPS[432], [requestId], query, undefined, request);
   }
 
   /**
@@ -6077,7 +6096,7 @@ export class SignatureRequestsResource {
    * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
    */
   delete(requestId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[432], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[433], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -6086,7 +6105,7 @@ export class SignatureRequestsResource {
    * Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
    */
   update(requestId: string, body: T.SignatureRequestsUpdateBody, request?: RequestOptions): Promise<T.SignatureRequestWithCustomerAndFieldsAndSigners> {
-    return this.ctx.send(OPS[433], [requestId], undefined, body, request);
+    return this.ctx.send(OPS[434], [requestId], undefined, body, request);
   }
 
   /**
@@ -6095,7 +6114,7 @@ export class SignatureRequestsResource {
    * Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
    */
   send(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[434], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[435], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -6104,7 +6123,7 @@ export class SignatureRequestsResource {
    * Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
    */
   revertToDraft(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[435], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[436], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -6113,7 +6132,7 @@ export class SignatureRequestsResource {
    * Withdraws a request that has not completed; its signing links stop working.
    */
   cancel(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[436], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[437], [requestId], undefined, undefined, request);
   }
 }
 
@@ -6127,7 +6146,7 @@ export class SignatureRequestsSignersResource {
    * Sends the signer whose turn it is a new signing link; the previous link stops working.
    */
   remind(signerId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[437], [signerId], undefined, undefined, request);
+    return this.ctx.send(OPS[438], [signerId], undefined, undefined, request);
   }
 
   /**
@@ -6136,7 +6155,7 @@ export class SignatureRequestsSignersResource {
    * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
    */
   sendToTablet(signerId: string, body?: T.SignatureRequestsSignersSendToTabletBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[438], [signerId], undefined, body, request);
+    return this.ctx.send(OPS[439], [signerId], undefined, body, request);
   }
 
   /**
@@ -6145,7 +6164,7 @@ export class SignatureRequestsSignersResource {
    * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
    */
   startTabletSession(signerId: string, request?: RequestOptions): Promise<T.SignatureRequestsSignersStartTabletSessionResponse> {
-    return this.ctx.send(OPS[439], [signerId], undefined, undefined, request);
+    return this.ctx.send(OPS[440], [signerId], undefined, undefined, request);
   }
 }
 
@@ -6159,7 +6178,7 @@ export class ViesResource {
    * Validates a VAT number using the VIES system.
    */
   validateVatNumber(body: T.ViesValidateVatNumberBody, request?: RequestOptions): Promise<T.ViesValidateVatNumberResponse> {
-    return this.ctx.send(OPS[440], [], undefined, body, request);
+    return this.ctx.send(OPS[441], [], undefined, body, request);
   }
 }
 
@@ -6173,7 +6192,7 @@ export class PaymentsResource {
    * Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
    */
   listMethodStatuses(request?: RequestOptions): Promise<T.PaymentsListMethodStatusesResponse> {
-    return this.ctx.send(OPS[441], [], undefined, undefined, request);
+    return this.ctx.send(OPS[442], [], undefined, undefined, request);
   }
 
   /**
@@ -6182,7 +6201,7 @@ export class PaymentsResource {
    * Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
    */
   getPdf(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[442], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[443], [id], undefined, undefined, request);
   }
 
   /**
@@ -6191,7 +6210,7 @@ export class PaymentsResource {
    * Generates the payment evidence PDF and sends it to iPad devices.
    */
   sendPdfToIpad(id: string, request?: RequestOptions): Promise<T.PaymentsSendPdfToIpadResponse> {
-    return this.ctx.send(OPS[443], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[444], [id], undefined, undefined, request);
   }
 
   /**
@@ -6200,7 +6219,7 @@ export class PaymentsResource {
    * Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
    */
   sendManualBankTransferReminder(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[444], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[445], [id], undefined, undefined, request);
   }
 
   /**
@@ -6210,7 +6229,7 @@ export class PaymentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PaymentsListQuery, request?: RequestOptions): Promise<Page<T.PaymentWithRelations>> {
-    return this.ctx.page(OPS[445], [], query, undefined, request);
+    return this.ctx.page(OPS[446], [], query, undefined, request);
   }
 
   /**
@@ -6220,7 +6239,7 @@ export class PaymentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PaymentsListQuery, request?: RequestOptions): PageIterator<T.PaymentWithRelations> {
-    return this.ctx.iterate(OPS[445], [], query, undefined, request);
+    return this.ctx.iterate(OPS[446], [], query, undefined, request);
   }
 
   /**
@@ -6229,7 +6248,7 @@ export class PaymentsResource {
    * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
    */
   get(id: string, query?: T.PaymentsGetQuery, request?: RequestOptions): Promise<T.PaymentWithRelations> {
-    return this.ctx.send(OPS[446], [id], query, undefined, request);
+    return this.ctx.send(OPS[447], [id], query, undefined, request);
   }
 
   /**
@@ -6238,7 +6257,7 @@ export class PaymentsResource {
    * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
    */
   getCreditRefundEpcQr(paymentId: string, query: T.PaymentsGetCreditRefundEpcQrQuery, request?: RequestOptions): Promise<T.PaymentsGetCreditRefundEpcQrResponse> {
-    return this.ctx.send(OPS[447], [paymentId], query, undefined, request);
+    return this.ctx.send(OPS[448], [paymentId], query, undefined, request);
   }
 
   /**
@@ -6247,7 +6266,7 @@ export class PaymentsResource {
    * For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
    */
   sync(paymentId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[448], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[449], [paymentId], undefined, undefined, request);
   }
 
   /**
@@ -6256,7 +6275,7 @@ export class PaymentsResource {
    * Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
    */
   ingestExternal(body: T.PaymentsIngestExternalBody, request?: RequestOptions): Promise<T.PaymentsIngestExternalResponse> {
-    return this.ctx.send(OPS[449], [], undefined, body, request);
+    return this.ctx.send(OPS[450], [], undefined, body, request);
   }
 
   /**
@@ -6265,7 +6284,7 @@ export class PaymentsResource {
    * Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
    */
   deleteExternal(externalId: string, request?: RequestOptions): Promise<T.PaymentsDeleteExternalResponse> {
-    return this.ctx.send(OPS[450], [externalId], undefined, undefined, request);
+    return this.ctx.send(OPS[451], [externalId], undefined, undefined, request);
   }
 
   /**
@@ -6274,7 +6293,7 @@ export class PaymentsResource {
    * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
    */
   listUnassigned(query?: T.PaymentsListUnassignedQuery, request?: RequestOptions): Promise<T.PaymentsListUnassignedResponse> {
-    return this.ctx.send(OPS[451], [], query, undefined, request);
+    return this.ctx.send(OPS[452], [], query, undefined, request);
   }
 
   /**
@@ -6283,7 +6302,7 @@ export class PaymentsResource {
    * Updates the invoice assignment for a transferrable payment. When an invoice is assigned, the payment's customerId is automatically set from the invoice. Passing invoiceId null unassigns the payment. Payments that belong to a payment group cannot be changed here. With force: true, super admins may reassign non-transferrable Mollie payments.
    */
   updateInvoiceAssignment(paymentId: string, body: T.PaymentsUpdateInvoiceAssignmentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[452], [paymentId], undefined, body, request);
+    return this.ctx.send(OPS[453], [paymentId], undefined, body, request);
   }
 
   /**
@@ -6292,7 +6311,7 @@ export class PaymentsResource {
    * Creates a new manual payment.
    */
   create(body: T.PaymentsCreateBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[453], [], undefined, body, request);
+    return this.ctx.send(OPS[454], [], undefined, body, request);
   }
 
   /**
@@ -6301,7 +6320,7 @@ export class PaymentsResource {
    * Deletes a manual payment.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[454], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[455], [id], undefined, undefined, request);
   }
 
   /**
@@ -6310,7 +6329,7 @@ export class PaymentsResource {
    * Sends a delayed mandate payment to the bank immediately.
    */
   skipDelay(paymentId: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[455], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[456], [paymentId], undefined, undefined, request);
   }
 }
 
@@ -6328,7 +6347,7 @@ export class TerminalsResource {
    * Lists all payment terminals.
    */
   list(query?: T.TerminalsListQuery, request?: RequestOptions): Promise<T.TerminalsListResponse> {
-    return this.ctx.send(OPS[456], [], query, undefined, request);
+    return this.ctx.send(OPS[457], [], query, undefined, request);
   }
 
   /**
@@ -6337,7 +6356,7 @@ export class TerminalsResource {
    * Executes a payment using a terminal.
    */
   executePayment(terminalId: string, body: T.TerminalsExecutePaymentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[457], [terminalId], undefined, body, request);
+    return this.ctx.send(OPS[458], [terminalId], undefined, body, request);
   }
 
   /**
@@ -6346,7 +6365,7 @@ export class TerminalsResource {
    * Prints the invoice on A4 and/or mails it once the terminal payment succeeds, even if the client disconnects.
    */
   setPaymentFollowUps(paymentId: string, body: T.TerminalsSetPaymentFollowUpsBody, request?: RequestOptions): Promise<T.TerminalsSetPaymentFollowUpsResponse> {
-    return this.ctx.send(OPS[458], [paymentId], undefined, body, request);
+    return this.ctx.send(OPS[459], [paymentId], undefined, body, request);
   }
 }
 
@@ -6360,7 +6379,7 @@ export class TerminalsPaymentsResource {
    * Cancels a terminal payment.
    */
   cancel(paymentId: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[459], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[460], [paymentId], undefined, undefined, request);
   }
 }
 
@@ -6375,7 +6394,7 @@ export class CustomerMandatesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerMandatesListQuery, request?: RequestOptions): Promise<Page<T.CustomerMandatesListItem>> {
-    return this.ctx.page(OPS[460], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[461], [customerId], query, undefined, request);
   }
 
   /**
@@ -6385,7 +6404,7 @@ export class CustomerMandatesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerMandatesListQuery, request?: RequestOptions): PageIterator<T.CustomerMandatesListItem> {
-    return this.ctx.iterate(OPS[460], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[461], [customerId], query, undefined, request);
   }
 
   /**
@@ -6394,7 +6413,7 @@ export class CustomerMandatesResource {
    * Creates a new mandate for a customer.
    */
   create(customerId: string, body?: T.CustomerMandatesCreateBody, request?: RequestOptions): Promise<T.CustomerMandatesCreateResponse> {
-    return this.ctx.send(OPS[461], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[462], [customerId], undefined, body, request);
   }
 }
 
@@ -6408,7 +6427,7 @@ export class MandatesResource {
    * Gets the supported mandate methods.
    */
   listSupportedMethods(request?: RequestOptions): Promise<T.MandatesListSupportedMethodsResponse> {
-    return this.ctx.send(OPS[462], [], undefined, undefined, request);
+    return this.ctx.send(OPS[463], [], undefined, undefined, request);
   }
 
   /**
@@ -6417,7 +6436,7 @@ export class MandatesResource {
    * Gets a mandate by its ID.
    */
   get(mandateId: string, request?: RequestOptions): Promise<T.Mandate> {
-    return this.ctx.send(OPS[463], [mandateId], undefined, undefined, request);
+    return this.ctx.send(OPS[464], [mandateId], undefined, undefined, request);
   }
 
   /**
@@ -6426,7 +6445,7 @@ export class MandatesResource {
    * Deletes a mandate for a customer.
    */
   delete(mandateId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[464], [mandateId], undefined, undefined, request);
+    return this.ctx.send(OPS[465], [mandateId], undefined, undefined, request);
   }
 
   /**
@@ -6435,7 +6454,7 @@ export class MandatesResource {
    * Creates or executes a mandate payment. Pass delayDays (0-7) to wait before sending to the bank.
    */
   executePayment(mandateId: string, body: T.MandatesExecutePaymentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[465], [mandateId], undefined, body, request);
+    return this.ctx.send(OPS[466], [mandateId], undefined, body, request);
   }
 }
 
@@ -6450,7 +6469,7 @@ export class MandateAgreementsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MandateAgreementsListQuery, request?: RequestOptions): Promise<Page<T.MandateAgreementWithCustomerAndMandateAndSignedDocument>> {
-    return this.ctx.page(OPS[466], [], query, undefined, request);
+    return this.ctx.page(OPS[467], [], query, undefined, request);
   }
 
   /**
@@ -6460,7 +6479,7 @@ export class MandateAgreementsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MandateAgreementsListQuery, request?: RequestOptions): PageIterator<T.MandateAgreementWithCustomerAndMandateAndSignedDocument> {
-    return this.ctx.iterate(OPS[466], [], query, undefined, request);
+    return this.ctx.iterate(OPS[467], [], query, undefined, request);
   }
 
   /**
@@ -6469,7 +6488,7 @@ export class MandateAgreementsResource {
    * Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
    */
   create(body: T.MandateAgreementsCreateBody, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[467], [], undefined, body, request);
+    return this.ctx.send(OPS[468], [], undefined, body, request);
   }
 
   /**
@@ -6478,7 +6497,7 @@ export class MandateAgreementsResource {
    * Returns one mandate agreement, optionally with its customer, mandate or document.
    */
   get(id: string, query?: T.MandateAgreementsGetQuery, request?: RequestOptions): Promise<T.MandateAgreementWithCustomerAndMandateAndSignedDocument> {
-    return this.ctx.send(OPS[468], [id], query, undefined, request);
+    return this.ctx.send(OPS[469], [id], query, undefined, request);
   }
 
   /**
@@ -6487,7 +6506,7 @@ export class MandateAgreementsResource {
    * Issues a fresh signing link for an agreement that is still unsigned or expired.
    */
   resend(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[469], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[470], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6496,7 +6515,7 @@ export class MandateAgreementsResource {
    * Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
    */
   sendReminder(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[470], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[471], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6505,7 +6524,7 @@ export class MandateAgreementsResource {
    * Withdraws a mandate request the customer has not signed.
    */
   cancel(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[471], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[472], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6514,7 +6533,7 @@ export class MandateAgreementsResource {
    * Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
    */
   revoke(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[472], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[473], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6523,7 +6542,7 @@ export class MandateAgreementsResource {
    * Returns a link to the signed mandate PDF, or null while it is unsigned.
    */
   getSignedDocumentUrl(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetSignedDocumentUrlResponse> {
-    return this.ctx.send(OPS[473], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[474], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6532,7 +6551,7 @@ export class MandateAgreementsResource {
    * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
    */
   getSigningDeviceAvailability(request?: RequestOptions): Promise<T.MandateAgreementsGetSigningDeviceAvailabilityResponse> {
-    return this.ctx.send(OPS[474], [], undefined, undefined, request);
+    return this.ctx.send(OPS[475], [], undefined, undefined, request);
   }
 
   /**
@@ -6541,7 +6560,7 @@ export class MandateAgreementsResource {
    * Shows an unsigned mandate on the reception iPad so the customer signs it there.
    */
   sendToDevice(agreementId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[475], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[476], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6550,7 +6569,7 @@ export class MandateAgreementsResource {
    * What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
    */
   getForDevice(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetForDeviceResponse> {
-    return this.ctx.send(OPS[476], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[477], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6559,7 +6578,7 @@ export class MandateAgreementsResource {
    * Texts the customer the code that confirms an IBAN mandate signed on the iPad.
    */
   sendDeviceVerificationCode(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsSendDeviceVerificationCodeResponse> {
-    return this.ctx.send(OPS[477], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[478], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6568,7 +6587,7 @@ export class MandateAgreementsResource {
    * Signs an IBAN mandate on the reception iPad with the SMS code and the drawn signature; the signed PDF records the device user.
    */
   signOnDevice(agreementId: string, body: T.MandateAgreementsSignOnDeviceBody, request?: RequestOptions): Promise<T.MandateAgreementsSignOnDeviceResponse> {
-    return this.ctx.send(OPS[478], [agreementId], undefined, body, request);
+    return this.ctx.send(OPS[479], [agreementId], undefined, body, request);
   }
 
   /**
@@ -6577,7 +6596,7 @@ export class MandateAgreementsResource {
    * Signs the mandate on the reception iPad (unless already signed) and starts the first payment; the response always carries a QR the customer scans to pay on their phone.
    */
   startDeviceCheckout(agreementId: string, body: T.MandateAgreementsStartDeviceCheckoutBody, request?: RequestOptions): Promise<T.MandateAgreementsStartDeviceCheckoutResponse> {
-    return this.ctx.send(OPS[479], [agreementId], undefined, body, request);
+    return this.ctx.send(OPS[480], [agreementId], undefined, body, request);
   }
 
   /**
@@ -6586,7 +6605,7 @@ export class MandateAgreementsResource {
    * Where a first payment started from the reception iPad stands.
    */
   getDeviceCheckoutState(agreementId: string, paymentId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetDeviceCheckoutStateResponse> {
-    return this.ctx.send(OPS[480], [agreementId, paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[481], [agreementId, paymentId], undefined, undefined, request);
   }
 }
 
@@ -6601,7 +6620,7 @@ export class BankTransactionsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.BankTransactionsListQuery, request?: RequestOptions): Promise<Page<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>> {
-    return this.ctx.page(OPS[481], [], query, undefined, request);
+    return this.ctx.page(OPS[482], [], query, undefined, request);
   }
 
   /**
@@ -6611,7 +6630,7 @@ export class BankTransactionsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.BankTransactionsListQuery, request?: RequestOptions): PageIterator<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
-    return this.ctx.iterate(OPS[481], [], query, undefined, request);
+    return this.ctx.iterate(OPS[482], [], query, undefined, request);
   }
 
   /**
@@ -6620,7 +6639,7 @@ export class BankTransactionsResource {
    * Get a bank account transaction by ID
    */
   get(id: string, query?: T.BankTransactionsGetQuery, request?: RequestOptions): Promise<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
-    return this.ctx.send(OPS[482], [id], query, undefined, request);
+    return this.ctx.send(OPS[483], [id], query, undefined, request);
   }
 
   /**
@@ -6629,7 +6648,7 @@ export class BankTransactionsResource {
    * Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
    */
   sync(request?: RequestOptions): Promise<T.BankTransactionsSyncResponse> {
-    return this.ctx.send(OPS[483], [], undefined, undefined, request);
+    return this.ctx.send(OPS[484], [], undefined, undefined, request);
   }
 
   /**
@@ -6638,7 +6657,7 @@ export class BankTransactionsResource {
    * Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.
    */
   assignToInvoice(id: string, body: T.BankTransactionsAssignToInvoiceBody, request?: RequestOptions): Promise<T.BankTransactionsAssignToInvoiceResponse> {
-    return this.ctx.send(OPS[484], [id], undefined, body, request);
+    return this.ctx.send(OPS[485], [id], undefined, body, request);
   }
 }
 
@@ -6652,7 +6671,7 @@ export class BankAccountsResource {
    * Lists the bank accounts linked through the Bank Accounts integration, with the bank, the state of its consent and how many transactions Tillor imported for each.
    */
   list(request?: RequestOptions): Promise<T.BankAccountsListResponse> {
-    return this.ctx.send(OPS[485], [], undefined, undefined, request);
+    return this.ctx.send(OPS[486], [], undefined, undefined, request);
   }
 }
 
@@ -6670,7 +6689,7 @@ export class MqttResource {
    * Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
    */
   createCredentials(body?: T.MqttCreateCredentialsBody, request?: RequestOptions): Promise<T.MqttCreateCredentialsResponse> {
-    return this.ctx.send(OPS[486], [], undefined, body, request);
+    return this.ctx.send(OPS[487], [], undefined, body, request);
   }
 }
 
@@ -6684,7 +6703,7 @@ export class MqttStaticCredentialsResource {
    * Lists static (long-lived) MQTT credentials for this organization.
    */
   list(request?: RequestOptions): Promise<T.MqttStaticCredentialsListResponse> {
-    return this.ctx.send(OPS[487], [], undefined, undefined, request);
+    return this.ctx.send(OPS[488], [], undefined, undefined, request);
   }
 
   /**
@@ -6693,7 +6712,7 @@ export class MqttStaticCredentialsResource {
    * Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
    */
   create(body: T.MqttStaticCredentialsCreateBody, request?: RequestOptions): Promise<T.MqttStaticCredentialsCreateResponse> {
-    return this.ctx.send(OPS[488], [], undefined, body, request);
+    return this.ctx.send(OPS[489], [], undefined, body, request);
   }
 
   /**
@@ -6702,7 +6721,7 @@ export class MqttStaticCredentialsResource {
    * Deletes static MQTT credentials and disconnects the client if it is connected.
    */
   delete(id: string, request?: RequestOptions): Promise<T.MqttStaticCredentialsDeleteResponse> {
-    return this.ctx.send(OPS[489], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[490], [id], undefined, undefined, request);
   }
 }
 
@@ -6716,7 +6735,7 @@ export class ConnectorsResource {
    * Returns the organization's connectors (edge devices), oldest first, with their last heartbeat and label-printer availability. Used by the app to detect a live connector and whether label printing is possible.
    */
   list(request?: RequestOptions): Promise<T.ConnectorsListResponse> {
-    return this.ctx.send(OPS[490], [], undefined, undefined, request);
+    return this.ctx.send(OPS[491], [], undefined, undefined, request);
   }
 }
 
@@ -6730,7 +6749,7 @@ export class ConnectorResource {
    * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
    */
   getCredentials(query?: T.ConnectorGetCredentialsQuery, request?: RequestOptions): Promise<T.ConnectorGetCredentialsResponse> {
-    return this.ctx.send(OPS[491], [], query, undefined, request);
+    return this.ctx.send(OPS[492], [], query, undefined, request);
   }
 
   /**
@@ -6739,7 +6758,7 @@ export class ConnectorResource {
    * Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
    */
   requestPendingPush(body: T.ConnectorRequestPendingPushBody, request?: RequestOptions): Promise<T.ConnectorRequestPendingPushResponse> {
-    return this.ctx.send(OPS[492], [], undefined, body, request);
+    return this.ctx.send(OPS[493], [], undefined, body, request);
   }
 
   /**
@@ -6748,7 +6767,7 @@ export class ConnectorResource {
    * Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
    */
   resetCache(body: T.ConnectorResetCacheBody, request?: RequestOptions): Promise<T.ConnectorResetCacheResponse> {
-    return this.ctx.send(OPS[493], [], undefined, body, request);
+    return this.ctx.send(OPS[494], [], undefined, body, request);
   }
 }
 
@@ -6763,7 +6782,7 @@ export class IdentityDocumentScansResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.IdentityDocumentScansListQuery, request?: RequestOptions): Promise<Page<T.IdentityDocumentScanWithRelations>> {
-    return this.ctx.page(OPS[494], [], query, undefined, request);
+    return this.ctx.page(OPS[495], [], query, undefined, request);
   }
 
   /**
@@ -6773,7 +6792,7 @@ export class IdentityDocumentScansResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.IdentityDocumentScansListQuery, request?: RequestOptions): PageIterator<T.IdentityDocumentScanWithRelations> {
-    return this.ctx.iterate(OPS[494], [], query, undefined, request);
+    return this.ctx.iterate(OPS[495], [], query, undefined, request);
   }
 
   /**
@@ -6782,7 +6801,7 @@ export class IdentityDocumentScansResource {
    * Gets an identity document scan by its ID.
    */
   get(id: string, query?: T.IdentityDocumentScansGetQuery, request?: RequestOptions): Promise<T.IdentityDocumentScanWithRelations> {
-    return this.ctx.send(OPS[495], [id], query, undefined, request);
+    return this.ctx.send(OPS[496], [id], query, undefined, request);
   }
 
   /**
@@ -6791,7 +6810,7 @@ export class IdentityDocumentScansResource {
    * Permanently deletes an identity document scan and its encrypted files from storage.
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[496], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[497], [id], undefined, undefined, request);
   }
 
   /**
@@ -6800,7 +6819,7 @@ export class IdentityDocumentScansResource {
    * Downloads all decrypted files for an identity document scan as a ZIP archive.
    */
   download(id: string, query?: T.IdentityDocumentScansDownloadQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[497], [id], query, undefined, request);
+    return this.ctx.send(OPS[498], [id], query, undefined, request);
   }
 
   /**
@@ -6809,7 +6828,7 @@ export class IdentityDocumentScansResource {
    * Downloads a decrypted raster image: document front, document back, or face portrait.
    */
   getRaster(id: string, kind: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[498], [id, kind], undefined, undefined, request);
+    return this.ctx.send(OPS[499], [id, kind], undefined, undefined, request);
   }
 
   /**
@@ -6818,7 +6837,7 @@ export class IdentityDocumentScansResource {
    * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
    */
   getPdf(id: string, query?: T.IdentityDocumentScansGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[499], [id], query, undefined, request);
+    return this.ctx.send(OPS[500], [id], query, undefined, request);
   }
 
   /**
@@ -6827,7 +6846,7 @@ export class IdentityDocumentScansResource {
    * Queues the identity document scan PDF for the organization's A4 printer.
    */
   printPdf(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansPrintPdfResponse> {
-    return this.ctx.send(OPS[500], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[501], [id], undefined, undefined, request);
   }
 
   /**
@@ -6836,7 +6855,7 @@ export class IdentityDocumentScansResource {
    * Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
    */
   getNameMatchSuggestions(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansGetNameMatchSuggestionsResponse> {
-    return this.ctx.send(OPS[501], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[502], [id], undefined, undefined, request);
   }
 
   /**
@@ -6845,7 +6864,7 @@ export class IdentityDocumentScansResource {
    * Links an identity document scan to an existing customer (primary guest). Clears any contact link.
    */
   assignToCustomer(id: string, body: T.IdentityDocumentScansAssignToCustomerBody, request?: RequestOptions): Promise<T.IdentityDocumentScansAssignToCustomerResponse> {
-    return this.ctx.send(OPS[502], [id], undefined, body, request);
+    return this.ctx.send(OPS[503], [id], undefined, body, request);
   }
 
   /**
@@ -6854,7 +6873,7 @@ export class IdentityDocumentScansResource {
    * Links an identity document scan to an existing contact and sets the scan's customer to that contact's customer.
    */
   assignToContact(id: string, body: T.IdentityDocumentScansAssignToContactBody, request?: RequestOptions): Promise<T.IdentityDocumentScansAssignToContactResponse> {
-    return this.ctx.send(OPS[503], [id], undefined, body, request);
+    return this.ctx.send(OPS[504], [id], undefined, body, request);
   }
 
   /**
@@ -6863,7 +6882,7 @@ export class IdentityDocumentScansResource {
    * Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
    */
   createCustomer(id: string, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[504], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[505], [id], undefined, undefined, request);
   }
 
   /**
@@ -6872,7 +6891,7 @@ export class IdentityDocumentScansResource {
    * Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.
    */
   createContact(id: string, body: T.IdentityDocumentScansCreateContactBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[505], [id], undefined, body, request);
+    return this.ctx.send(OPS[506], [id], undefined, body, request);
   }
 
   /**
@@ -6881,7 +6900,7 @@ export class IdentityDocumentScansResource {
    * Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
    */
   unlink(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansUnlinkResponse> {
-    return this.ctx.send(OPS[506], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[507], [id], undefined, undefined, request);
   }
 }
 
@@ -6903,7 +6922,7 @@ export class IdentityDocumentReaderResource {
    * Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
    */
   getConnection(request?: RequestOptions): Promise<T.IdentityDocumentReaderGetConnectionResponse> {
-    return this.ctx.send(OPS[507], [], undefined, undefined, request);
+    return this.ctx.send(OPS[508], [], undefined, undefined, request);
   }
 
   /**
@@ -6912,7 +6931,7 @@ export class IdentityDocumentReaderResource {
    * Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
    */
   replaceAuthority(request?: RequestOptions): Promise<T.IdentityDocumentReaderReplaceAuthorityResponse> {
-    return this.ctx.send(OPS[508], [], undefined, undefined, request);
+    return this.ctx.send(OPS[509], [], undefined, undefined, request);
   }
 }
 
@@ -6926,7 +6945,7 @@ export class IdentityDocumentReaderCertificatesResource {
    * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
    */
   create(body: T.IdentityDocumentReaderCertificatesCreateBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[509], [], undefined, body, request);
+    return this.ctx.send(OPS[510], [], undefined, body, request);
   }
 }
 
@@ -6940,7 +6959,7 @@ export class IdentityDocumentReaderWebCertificatesResource {
    * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
    */
   create(body: T.IdentityDocumentReaderWebCertificatesCreateBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[510], [], undefined, body, request);
+    return this.ctx.send(OPS[511], [], undefined, body, request);
   }
 }
 
@@ -6955,7 +6974,7 @@ export class AccessLogsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessLogsListQuery, request?: RequestOptions): Promise<Page<T.AccessLogEntryWithRelations>> {
-    return this.ctx.page(OPS[511], [], query, undefined, request);
+    return this.ctx.page(OPS[512], [], query, undefined, request);
   }
 
   /**
@@ -6965,7 +6984,7 @@ export class AccessLogsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessLogsListQuery, request?: RequestOptions): PageIterator<T.AccessLogEntryWithRelations> {
-    return this.ctx.iterate(OPS[511], [], query, undefined, request);
+    return this.ctx.iterate(OPS[512], [], query, undefined, request);
   }
 
   /**
@@ -6974,7 +6993,7 @@ export class AccessLogsResource {
    * Returns one access log entry by ID, with optional includes
    */
   get(id: string, query?: T.AccessLogsGetQuery, request?: RequestOptions): Promise<T.AccessLogEntryWithRelations> {
-    return this.ctx.send(OPS[512], [id], query, undefined, request);
+    return this.ctx.send(OPS[513], [id], query, undefined, request);
   }
 
   /**
@@ -6983,7 +7002,7 @@ export class AccessLogsResource {
    * The camera frame at the entry's detection time. Without an offset it returns imageUrl, a short-lived Tillor URL to the stored frame (kept 12 months as a 960 px WebP; NFC/QR entries use their coupled LPR entry's frame); a frame not stored yet is fetched live through the on-site connector and stored first. With offsetSeconds it returns the live recording frame inline as imageDataUrl.
    */
   getCameraSnapshot(id: string, query?: T.AccessLogsGetCameraSnapshotQuery, request?: RequestOptions): Promise<T.AccessLogsGetCameraSnapshotResponse> {
-    return this.ctx.send(OPS[513], [id], query, undefined, request);
+    return this.ctx.send(OPS[514], [id], query, undefined, request);
   }
 
   /**
@@ -6992,7 +7011,7 @@ export class AccessLogsResource {
    * Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.
    */
   readPlateFromRecording(id: string, request?: RequestOptions): Promise<T.AccessLogsReadPlateFromRecordingResponse> {
-    return this.ctx.send(OPS[514], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[515], [id], undefined, undefined, request);
   }
 
   /**
@@ -7001,7 +7020,7 @@ export class AccessLogsResource {
    * The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.
    */
   getSecondReading(id: string, request?: RequestOptions): Promise<T.AccessLogsGetSecondReadingResponse> {
-    return this.ctx.send(OPS[515], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[516], [id], undefined, undefined, request);
   }
 
   /**
@@ -7010,7 +7029,7 @@ export class AccessLogsResource {
    * Generates an XLSX export of all access log entries.
    */
   export(body: T.AccessLogsExportBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[516], [], undefined, body, request);
+    return this.ctx.send(OPS[517], [], undefined, body, request);
   }
 
   /**
@@ -7019,7 +7038,7 @@ export class AccessLogsResource {
    * Generates an XLSX export of access log entries for a specific customer.
    */
   exportForCustomer(customerId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[517], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[518], [customerId], undefined, undefined, request);
   }
 }
 
@@ -7033,7 +7052,7 @@ export class AccessPointsResource {
    * Opens an access point by ID
    */
   open(accessPointId: string, request?: RequestOptions): Promise<T.AccessPointsOpenResponse> {
-    return this.ctx.send(OPS[518], [accessPointId], undefined, undefined, request);
+    return this.ctx.send(OPS[519], [accessPointId], undefined, undefined, request);
   }
 
   /**
@@ -7042,7 +7061,7 @@ export class AccessPointsResource {
    * Closes an access point by ID (optional closeConfig required for CONNECTOR)
    */
   close(accessPointId: string, request?: RequestOptions): Promise<T.AccessPointsCloseResponse> {
-    return this.ctx.send(OPS[519], [accessPointId], undefined, undefined, request);
+    return this.ctx.send(OPS[520], [accessPointId], undefined, undefined, request);
   }
 
   /**
@@ -7052,7 +7071,7 @@ export class AccessPointsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessPointsListQuery, request?: RequestOptions): Promise<Page<T.AccessPointWithRelations>> {
-    return this.ctx.page(OPS[520], [], query, undefined, request);
+    return this.ctx.page(OPS[521], [], query, undefined, request);
   }
 
   /**
@@ -7062,7 +7081,7 @@ export class AccessPointsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessPointsListQuery, request?: RequestOptions): PageIterator<T.AccessPointWithRelations> {
-    return this.ctx.iterate(OPS[520], [], query, undefined, request);
+    return this.ctx.iterate(OPS[521], [], query, undefined, request);
   }
 
   /**
@@ -7071,7 +7090,7 @@ export class AccessPointsResource {
    * Creates a new access point
    */
   create(body: T.AccessPointsCreateBody, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[521], [], undefined, body, request);
+    return this.ctx.send(OPS[522], [], undefined, body, request);
   }
 
   /**
@@ -7080,7 +7099,7 @@ export class AccessPointsResource {
    * Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
    */
   getUnifiProtectPlaybackContext(request?: RequestOptions): Promise<T.AccessPointsGetUnifiProtectPlaybackContextResponse> {
-    return this.ctx.send(OPS[522], [], undefined, undefined, request);
+    return this.ctx.send(OPS[523], [], undefined, undefined, request);
   }
 
   /**
@@ -7089,7 +7108,7 @@ export class AccessPointsResource {
    * Gets an access point by its ID with optional includes
    */
   get(id: string, query?: T.AccessPointsGetQuery, request?: RequestOptions): Promise<T.AccessPointWithRelations> {
-    return this.ctx.send(OPS[523], [id], query, undefined, request);
+    return this.ctx.send(OPS[524], [id], query, undefined, request);
   }
 
   /**
@@ -7098,7 +7117,7 @@ export class AccessPointsResource {
    * Updates an access point
    */
   update(id: string, body?: T.AccessPointsUpdateBody, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[524], [id], undefined, body, request);
+    return this.ctx.send(OPS[525], [id], undefined, body, request);
   }
 
   /**
@@ -7107,7 +7126,7 @@ export class AccessPointsResource {
    * Deletes an access point
    */
   delete(id: string, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[525], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[526], [id], undefined, undefined, request);
   }
 }
 
@@ -7121,7 +7140,7 @@ export class AccessControllersResource {
    * Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
    */
   clearApbList(body: T.AccessControllersClearApbListBody, request?: RequestOptions): Promise<T.AccessControllersClearApbListResponse> {
-    return this.ctx.send(OPS[526], [], undefined, body, request);
+    return this.ctx.send(OPS[527], [], undefined, body, request);
   }
 
   /**
@@ -7129,7 +7148,7 @@ export class AccessControllersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessControllersListQuery, request?: RequestOptions): Promise<Page<T.AccessControllerWithRelations>> {
-    return this.ctx.page(OPS[527], [], query, undefined, request);
+    return this.ctx.page(OPS[528], [], query, undefined, request);
   }
 
   /**
@@ -7137,7 +7156,7 @@ export class AccessControllersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessControllersListQuery, request?: RequestOptions): PageIterator<T.AccessControllerWithRelations> {
-    return this.ctx.iterate(OPS[527], [], query, undefined, request);
+    return this.ctx.iterate(OPS[528], [], query, undefined, request);
   }
 
   /**
@@ -7146,14 +7165,14 @@ export class AccessControllersResource {
    * Creates an access controller (for example a KC80). Optional accessPointLinks attach entrance/exit points.
    */
   create(body: T.AccessControllersCreateBody, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[528], [], undefined, body, request);
+    return this.ctx.send(OPS[529], [], undefined, body, request);
   }
 
   /**
    * Get Access Controller
    */
   get(id: string, query?: T.AccessControllersGetQuery, request?: RequestOptions): Promise<T.AccessControllerWithRelations> {
-    return this.ctx.send(OPS[529], [id], query, undefined, request);
+    return this.ctx.send(OPS[530], [id], query, undefined, request);
   }
 
   /**
@@ -7162,7 +7181,7 @@ export class AccessControllersResource {
    * Deletes an access controller and its access-point links.
    */
   delete(id: string, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[530], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[531], [id], undefined, undefined, request);
   }
 
   /**
@@ -7171,7 +7190,7 @@ export class AccessControllersResource {
    * Updates an access controller. When accessPointLinks is sent, it replaces the existing links.
    */
   update(id: string, body?: T.AccessControllersUpdateBody, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[531], [id], undefined, body, request);
+    return this.ctx.send(OPS[532], [id], undefined, body, request);
   }
 }
 
@@ -7190,7 +7209,7 @@ export class AccessMethodsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessMethodsListQuery, request?: RequestOptions): Promise<Page<T.AccessMethodWithRelations>> {
-    return this.ctx.page(OPS[532], [], query, undefined, request);
+    return this.ctx.page(OPS[533], [], query, undefined, request);
   }
 
   /**
@@ -7200,7 +7219,7 @@ export class AccessMethodsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessMethodsListQuery, request?: RequestOptions): PageIterator<T.AccessMethodWithRelations> {
-    return this.ctx.iterate(OPS[532], [], query, undefined, request);
+    return this.ctx.iterate(OPS[533], [], query, undefined, request);
   }
 
   /**
@@ -7209,7 +7228,7 @@ export class AccessMethodsResource {
    * Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
    */
   create(body: T.AccessMethodsCreateBody, request?: RequestOptions): Promise<T.AccessMethodsCreateResponse> {
-    return this.ctx.send(OPS[533], [], undefined, body, request);
+    return this.ctx.send(OPS[534], [], undefined, body, request);
   }
 
   /**
@@ -7218,7 +7237,7 @@ export class AccessMethodsResource {
    * Gets an access method by its ID
    */
   get(id: string, query?: T.AccessMethodsGetQuery, request?: RequestOptions): Promise<T.AccessMethodWithRelations> {
-    return this.ctx.send(OPS[534], [id], query, undefined, request);
+    return this.ctx.send(OPS[535], [id], query, undefined, request);
   }
 
   /**
@@ -7227,7 +7246,7 @@ export class AccessMethodsResource {
    * Updates an access method
    */
   update(id: string, body?: T.AccessMethodsUpdateBody, request?: RequestOptions): Promise<T.AccessMethod> {
-    return this.ctx.send(OPS[535], [id], undefined, body, request);
+    return this.ctx.send(OPS[536], [id], undefined, body, request);
   }
 
   /**
@@ -7236,7 +7255,7 @@ export class AccessMethodsResource {
    * Deletes an access method
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[536], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[537], [id], undefined, undefined, request);
   }
 
   /**
@@ -7245,7 +7264,7 @@ export class AccessMethodsResource {
    * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
    */
   listUnusedNfcTags(query?: T.AccessMethodsListUnusedNfcTagsQuery, request?: RequestOptions): Promise<T.AccessMethodsListUnusedNfcTagsResponse> {
-    return this.ctx.send(OPS[537], [], query, undefined, request);
+    return this.ctx.send(OPS[538], [], query, undefined, request);
   }
 
   /**
@@ -7254,7 +7273,7 @@ export class AccessMethodsResource {
    * Deletes multiple access methods by id (maximum 100)
    */
   deleteMany(body: T.AccessMethodsDeleteManyBody, request?: RequestOptions): Promise<T.AccessMethodsDeleteManyResponse> {
-    return this.ctx.send(OPS[538], [], undefined, body, request);
+    return this.ctx.send(OPS[539], [], undefined, body, request);
   }
 
   /**
@@ -7263,7 +7282,7 @@ export class AccessMethodsResource {
    * Returns base64 PNG of the QR code for a QR_CODE access method
    */
   getQrCodeImage(id: string, request?: RequestOptions): Promise<T.AccessMethodsGetQrCodeImageResponse> {
-    return this.ctx.send(OPS[539], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[540], [id], undefined, undefined, request);
   }
 
   /**
@@ -7272,7 +7291,7 @@ export class AccessMethodsResource {
    * Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.
    */
   sendNotification(id: string, body?: T.AccessMethodsSendNotificationBody, request?: RequestOptions): Promise<T.AccessMethodsSendNotificationResponse> {
-    return this.ctx.send(OPS[540], [id], undefined, body, request);
+    return this.ctx.send(OPS[541], [id], undefined, body, request);
   }
 
   /**
@@ -7281,7 +7300,7 @@ export class AccessMethodsResource {
    * Queues a QR code for printing as a thermal entrance ticket
    */
   printQrCodeLabel(id: string, request?: RequestOptions): Promise<T.AccessMethodsPrintQrCodeLabelResponse> {
-    return this.ctx.send(OPS[541], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[542], [id], undefined, undefined, request);
   }
 
   /**
@@ -7290,7 +7309,7 @@ export class AccessMethodsResource {
    * For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
    */
   sync(id: string, request?: RequestOptions): Promise<T.AccessMethodsSyncResponse> {
-    return this.ctx.send(OPS[542], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[543], [id], undefined, undefined, request);
   }
 
   /**
@@ -7299,7 +7318,7 @@ export class AccessMethodsResource {
    * Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
    */
   importFromAccessExport(body: T.AccessMethodsImportFromAccessExportBody, request?: RequestOptions): Promise<T.AccessMethodsImportFromAccessExportResponse> {
-    return this.ctx.send(OPS[543], [], undefined, body, request);
+    return this.ctx.send(OPS[544], [], undefined, body, request);
   }
 
   /**
@@ -7308,7 +7327,7 @@ export class AccessMethodsResource {
    * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
    */
   createPersonalUrl(id: string, request?: RequestOptions): Promise<T.AccessMethodsCreatePersonalUrlResponse> {
-    return this.ctx.send(OPS[544], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[545], [id], undefined, undefined, request);
   }
 }
 
@@ -7322,7 +7341,7 @@ export class AccessMethodsWalletPassResource {
    * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
    */
   getApple(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[545], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[546], [id], undefined, undefined, request);
   }
 
   /**
@@ -7332,7 +7351,7 @@ export class AccessMethodsWalletPassResource {
    * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
   getGoogleUrl(id: string, request?: RequestOptions): Promise<string> {
-    return this.ctx.send(OPS[546], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[547], [id], undefined, undefined, request);
   }
 
   /**
@@ -7341,7 +7360,7 @@ export class AccessMethodsWalletPassResource {
    * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
    */
   sync(id: string, request?: RequestOptions): Promise<T.AccessMethodsWalletPassSyncResponse> {
-    return this.ctx.send(OPS[547], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[548], [id], undefined, undefined, request);
   }
 }
 
@@ -7356,7 +7375,7 @@ export class AccessPointStateEventsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessPointStateEventsListQuery, request?: RequestOptions): Promise<Page<T.AccessPointStateEventsListItem>> {
-    return this.ctx.page(OPS[548], [], query, undefined, request);
+    return this.ctx.page(OPS[549], [], query, undefined, request);
   }
 
   /**
@@ -7366,7 +7385,7 @@ export class AccessPointStateEventsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessPointStateEventsListQuery, request?: RequestOptions): PageIterator<T.AccessPointStateEventsListItem> {
-    return this.ctx.iterate(OPS[548], [], query, undefined, request);
+    return this.ctx.iterate(OPS[549], [], query, undefined, request);
   }
 }
 
@@ -7384,7 +7403,7 @@ export class WalletPassResource {
    * Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
    */
   getStatus(request?: RequestOptions): Promise<T.WalletPassGetStatusResponse> {
-    return this.ctx.send(OPS[549], [], undefined, undefined, request);
+    return this.ctx.send(OPS[550], [], undefined, undefined, request);
   }
 
   /**
@@ -7393,7 +7412,7 @@ export class WalletPassResource {
    * Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
    */
   getGoogleBrandingLogo(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[550], [], undefined, undefined, request);
+    return this.ctx.send(OPS[551], [], undefined, undefined, request);
   }
 
   /**
@@ -7402,7 +7421,7 @@ export class WalletPassResource {
    * Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
    */
   getGoogleBrandingHero(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[551], [], undefined, undefined, request);
+    return this.ctx.send(OPS[552], [], undefined, undefined, request);
   }
 
   /**
@@ -7411,7 +7430,7 @@ export class WalletPassResource {
    * Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
    */
   getGoogleWalletNfcTagPassBrandingHero(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[552], [], undefined, undefined, request);
+    return this.ctx.send(OPS[553], [], undefined, undefined, request);
   }
 }
 
@@ -7425,7 +7444,7 @@ export class WalletPassGuestResource {
    * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
    */
   getAccessMethodInstalled(id: string, query: T.WalletPassGuestGetAccessMethodInstalledQuery, request?: RequestOptions): Promise<T.WalletPassGuestGetAccessMethodInstalledResponse> {
-    return this.ctx.send(OPS[553], [id], query, undefined, request);
+    return this.ctx.send(OPS[554], [id], query, undefined, request);
   }
 
   /**
@@ -7434,7 +7453,7 @@ export class WalletPassGuestResource {
    * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
    */
   getAccessMethod(id: string, query: T.WalletPassGuestGetAccessMethodQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[554], [id], query, undefined, request);
+    return this.ctx.send(OPS[555], [id], query, undefined, request);
   }
 
   /**
@@ -7444,7 +7463,7 @@ export class WalletPassGuestResource {
    * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
   getAccessMethodGoogleUrl(id: string, query: T.WalletPassGuestGetAccessMethodGoogleUrlQuery, request?: RequestOptions): Promise<string> {
-    return this.ctx.send(OPS[555], [id], query, undefined, request);
+    return this.ctx.send(OPS[556], [id], query, undefined, request);
   }
 
   /**
@@ -7453,7 +7472,7 @@ export class WalletPassGuestResource {
    * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
    */
   getNfcTag(id: string, query: T.WalletPassGuestGetNfcTagQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[556], [id], query, undefined, request);
+    return this.ctx.send(OPS[557], [id], query, undefined, request);
   }
 
   /**
@@ -7463,7 +7482,7 @@ export class WalletPassGuestResource {
    * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
   getNfcTagGoogleUrl(id: string, query: T.WalletPassGuestGetNfcTagGoogleUrlQuery, request?: RequestOptions): Promise<string> {
-    return this.ctx.send(OPS[557], [id], query, undefined, request);
+    return this.ctx.send(OPS[558], [id], query, undefined, request);
   }
 }
 
@@ -7476,7 +7495,7 @@ export class AccessOperationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessOperationsListQuery, request?: RequestOptions): Promise<Page<T.AccessMethodOperationWithRelations>> {
-    return this.ctx.page(OPS[558], [], query, undefined, request);
+    return this.ctx.page(OPS[559], [], query, undefined, request);
   }
 
   /**
@@ -7484,14 +7503,14 @@ export class AccessOperationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessOperationsListQuery, request?: RequestOptions): PageIterator<T.AccessMethodOperationWithRelations> {
-    return this.ctx.iterate(OPS[558], [], query, undefined, request);
+    return this.ctx.iterate(OPS[559], [], query, undefined, request);
   }
 
   /**
    * Get Access Method Operation
    */
   get(id: string, query?: T.AccessOperationsGetQuery, request?: RequestOptions): Promise<T.AccessMethodOperationWithRelations> {
-    return this.ctx.send(OPS[559], [id], query, undefined, request);
+    return this.ctx.send(OPS[560], [id], query, undefined, request);
   }
 }
 
@@ -7506,7 +7525,7 @@ export class VehiclePresencesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.VehiclePresencesListQuery, request?: RequestOptions): Promise<Page<T.VehiclePresencesListItem>> {
-    return this.ctx.page(OPS[560], [], query, undefined, request);
+    return this.ctx.page(OPS[561], [], query, undefined, request);
   }
 
   /**
@@ -7516,7 +7535,7 @@ export class VehiclePresencesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.VehiclePresencesListQuery, request?: RequestOptions): PageIterator<T.VehiclePresencesListItem> {
-    return this.ctx.iterate(OPS[560], [], query, undefined, request);
+    return this.ctx.iterate(OPS[561], [], query, undefined, request);
   }
 
   /**
@@ -7525,7 +7544,7 @@ export class VehiclePresencesResource {
    * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
    */
   getTrends(query?: T.VehiclePresencesGetTrendsQuery, request?: RequestOptions): Promise<T.VehiclePresencesGetTrendsResponse> {
-    return this.ctx.send(OPS[561], [], query, undefined, request);
+    return this.ctx.send(OPS[562], [], query, undefined, request);
   }
 }
 
@@ -7540,7 +7559,7 @@ export class AuditResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AuditListQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
-    return this.ctx.page(OPS[562], [], query, undefined, request);
+    return this.ctx.page(OPS[563], [], query, undefined, request);
   }
 
   /**
@@ -7550,7 +7569,7 @@ export class AuditResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AuditListQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
-    return this.ctx.iterate(OPS[562], [], query, undefined, request);
+    return this.ctx.iterate(OPS[563], [], query, undefined, request);
   }
 
   /**
@@ -7559,7 +7578,7 @@ export class AuditResource {
    * Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
    */
   export(query: T.AuditExportQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[563], [], query, undefined, request);
+    return this.ctx.send(OPS[564], [], query, undefined, request);
   }
 
   /**
@@ -7568,7 +7587,7 @@ export class AuditResource {
    * Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.
    */
   getIntegrity(request?: RequestOptions): Promise<T.AuditGetIntegrityResponse> {
-    return this.ctx.send(OPS[564], [], undefined, undefined, request);
+    return this.ctx.send(OPS[565], [], undefined, undefined, request);
   }
 
   /**
@@ -7577,7 +7596,7 @@ export class AuditResource {
    * Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.
    */
   getEntryIntegrity(auditLogId: string, request?: RequestOptions): Promise<T.AuditGetEntryIntegrityResponse> {
-    return this.ctx.send(OPS[565], [auditLogId], undefined, undefined, request);
+    return this.ctx.send(OPS[566], [auditLogId], undefined, undefined, request);
   }
 
   /**
@@ -7586,7 +7605,7 @@ export class AuditResource {
    * Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
    */
   get(id: string, query?: T.AuditGetQuery, request?: RequestOptions): Promise<T.EventLogWithRelations> {
-    return this.ctx.send(OPS[566], [id], query, undefined, request);
+    return this.ctx.send(OPS[567], [id], query, undefined, request);
   }
 }
 
@@ -7601,7 +7620,7 @@ export class CustomerEventsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerEventsListQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
-    return this.ctx.page(OPS[567], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[568], [customerId], query, undefined, request);
   }
 
   /**
@@ -7611,7 +7630,7 @@ export class CustomerEventsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerEventsListQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
-    return this.ctx.iterate(OPS[567], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[568], [customerId], query, undefined, request);
   }
 }
 
@@ -7626,7 +7645,7 @@ export class AttachmentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AttachmentsListQuery, request?: RequestOptions): Promise<Page<T.AttachmentWithRelations>> {
-    return this.ctx.page(OPS[568], [], query, undefined, request);
+    return this.ctx.page(OPS[569], [], query, undefined, request);
   }
 
   /**
@@ -7636,7 +7655,7 @@ export class AttachmentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AttachmentsListQuery, request?: RequestOptions): PageIterator<T.AttachmentWithRelations> {
-    return this.ctx.iterate(OPS[568], [], query, undefined, request);
+    return this.ctx.iterate(OPS[569], [], query, undefined, request);
   }
 
   /**
@@ -7645,7 +7664,7 @@ export class AttachmentsResource {
    * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
    */
   get(id: string, query?: T.AttachmentsGetQuery, request?: RequestOptions): Promise<T.AttachmentWithRelations> {
-    return this.ctx.send(OPS[569], [id], query, undefined, request);
+    return this.ctx.send(OPS[570], [id], query, undefined, request);
   }
 
   /**
@@ -7654,7 +7673,7 @@ export class AttachmentsResource {
    * Deletes an attachment that is not yet linked to a sent inbox message. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Attachment> {
-    return this.ctx.send(OPS[570], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[571], [id], undefined, undefined, request);
   }
 
   /**
@@ -7663,7 +7682,7 @@ export class AttachmentsResource {
    * Renames an attachment that is not linked to a sent inbox message or event log. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
    */
   update(id: string, body: T.AttachmentsUpdateBody, request?: RequestOptions): Promise<T.Attachment> {
-    return this.ctx.send(OPS[571], [id], undefined, body, request);
+    return this.ctx.send(OPS[572], [id], undefined, body, request);
   }
 
   /**
@@ -7672,7 +7691,7 @@ export class AttachmentsResource {
    * Uploads a file as an orphan attachment. Pass purpose so inbox uploads require `inbox:write`, task uploads `tasks:write` and a visible task, meter reading pictures `meters:write`. Types a browser could render as markup or script are stored as `application/octet-stream`. With purpose `customField` (plus customFieldEntity and customFieldPath) the file is for a FILE custom field: the field's write access, type and size limits apply; save the returned id as the field's value, an upload no record holds is deleted after a day. Blobs are always encrypted at rest (AES-256-GCM).
    */
   upload(body: T.AttachmentsUploadBody, request?: RequestOptions): Promise<T.AttachmentsUploadResponse> {
-    return this.ctx.send(OPS[572], [], undefined, body, request);
+    return this.ctx.send(OPS[573], [], undefined, body, request);
   }
 
   /**
@@ -7681,7 +7700,7 @@ export class AttachmentsResource {
    * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
    */
   createLink(body: T.AttachmentsCreateLinkBody, request?: RequestOptions): Promise<T.AttachmentsCreateLinkResponse> {
-    return this.ctx.send(OPS[573], [], undefined, body, request);
+    return this.ctx.send(OPS[574], [], undefined, body, request);
   }
 
   /**
@@ -7690,7 +7709,7 @@ export class AttachmentsResource {
    * Downloads an attachment. PDFs, raster images and mp4/webm videos keep their type; every other file is sent as `application/octet-stream`.
    */
   download(attachmentId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[574], [attachmentId], undefined, undefined, request);
+    return this.ctx.send(OPS[575], [attachmentId], undefined, undefined, request);
   }
 
   /**
@@ -7699,7 +7718,7 @@ export class AttachmentsResource {
    * Returns a signed preview URL for the attachment. Open in a browser to view PDFs/images inline.
    */
   preview(attachmentId: string, request?: RequestOptions): Promise<T.AttachmentsPreviewResponse> {
-    return this.ctx.send(OPS[575], [attachmentId], undefined, undefined, request);
+    return this.ctx.send(OPS[576], [attachmentId], undefined, undefined, request);
   }
 
   /**
@@ -7708,7 +7727,7 @@ export class AttachmentsResource {
    * Returns how to show the attachment in a browser (image or PDF rendition). Starts PDF generation for office files and Outlook messages when the rendition is missing; poll while the status is `generating`.
    */
   ensurePreview(attachmentId: string, request?: RequestOptions): Promise<T.AttachmentsEnsurePreviewResponse> {
-    return this.ctx.send(OPS[576], [attachmentId], undefined, undefined, request);
+    return this.ctx.send(OPS[577], [attachmentId], undefined, undefined, request);
   }
 }
 
@@ -7722,7 +7741,7 @@ export class CommentsResource {
    * Retrieves a comment by its ID.
    */
   get(id: string, query?: T.CommentsGetQuery, request?: RequestOptions): Promise<T.CommentWithRelations> {
-    return this.ctx.send(OPS[577], [id], query, undefined, request);
+    return this.ctx.send(OPS[578], [id], query, undefined, request);
   }
 
   /**
@@ -7731,7 +7750,7 @@ export class CommentsResource {
    * Deletes a comment. Users can only delete their own comments unless they are a super admin.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Comment> {
-    return this.ctx.send(OPS[578], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[579], [id], undefined, undefined, request);
   }
 
   /**
@@ -7740,7 +7759,7 @@ export class CommentsResource {
    * Updates an existing comment with partial data. Users can only update their own comments unless they are a super admin.
    */
   update(id: string, body: T.CommentsUpdateBody, request?: RequestOptions): Promise<T.CommentWithRelationsForCreateComment> {
-    return this.ctx.send(OPS[579], [id], undefined, body, request);
+    return this.ctx.send(OPS[580], [id], undefined, body, request);
   }
 
   /**
@@ -7750,7 +7769,7 @@ export class CommentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.CommentsListQuery, request?: RequestOptions): Promise<Page<T.CommentWithRelations>> {
-    return this.ctx.page(OPS[580], [], query, undefined, request);
+    return this.ctx.page(OPS[581], [], query, undefined, request);
   }
 
   /**
@@ -7760,7 +7779,7 @@ export class CommentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.CommentsListQuery, request?: RequestOptions): PageIterator<T.CommentWithRelations> {
-    return this.ctx.iterate(OPS[580], [], query, undefined, request);
+    return this.ctx.iterate(OPS[581], [], query, undefined, request);
   }
 
   /**
@@ -7769,7 +7788,7 @@ export class CommentsResource {
    * Creates a new comment with the provided data.
    */
   create(body: T.CommentsCreateBody, request?: RequestOptions): Promise<T.CommentWithRelationsForCreateComment> {
-    return this.ctx.send(OPS[581], [], undefined, body, request);
+    return this.ctx.send(OPS[582], [], undefined, body, request);
   }
 
   /**
@@ -7778,7 +7797,7 @@ export class CommentsResource {
    * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
    */
   listAsTree(query?: T.CommentsListAsTreeQuery, request?: RequestOptions): Promise<T.CommentsListAsTreeResponse> {
-    return this.ctx.send(OPS[582], [], query, undefined, request);
+    return this.ctx.send(OPS[583], [], query, undefined, request);
   }
 
   /**
@@ -7787,7 +7806,7 @@ export class CommentsResource {
    * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
    */
   getPdf(query?: T.CommentsGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[583], [], query, undefined, request);
+    return this.ctx.send(OPS[584], [], query, undefined, request);
   }
 
   /**
@@ -7796,7 +7815,7 @@ export class CommentsResource {
    * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
    */
   previewPdf(query?: T.CommentsPreviewPdfQuery, request?: RequestOptions): Promise<T.CommentsPreviewPdfResponse> {
-    return this.ctx.send(OPS[584], [], query, undefined, request);
+    return this.ctx.send(OPS[585], [], query, undefined, request);
   }
 
   /**
@@ -7805,7 +7824,7 @@ export class CommentsResource {
    * Pins or unpins a comment. Any authenticated user can pin/unpin comments.
    */
   pin(id: string, body: T.CommentsPinBody, request?: RequestOptions): Promise<T.CommentWithRelationsForCreateComment> {
-    return this.ctx.send(OPS[585], [id], undefined, body, request);
+    return this.ctx.send(OPS[586], [id], undefined, body, request);
   }
 
   /**
@@ -7814,7 +7833,7 @@ export class CommentsResource {
    * Resolves or unresolves a comment. Any authenticated user can resolve/unresolve comments.
    */
   resolve(id: string, body: T.CommentsResolveBody, request?: RequestOptions): Promise<T.CommentWithRelationsForCreateComment> {
-    return this.ctx.send(OPS[586], [id], undefined, body, request);
+    return this.ctx.send(OPS[587], [id], undefined, body, request);
   }
 }
 
@@ -7829,7 +7848,7 @@ export class PaymentReportsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PaymentReportsListQuery, request?: RequestOptions): Promise<Page<T.PaymentReportWithRelations>> {
-    return this.ctx.page(OPS[587], [], query, undefined, request);
+    return this.ctx.page(OPS[588], [], query, undefined, request);
   }
 
   /**
@@ -7839,7 +7858,7 @@ export class PaymentReportsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PaymentReportsListQuery, request?: RequestOptions): PageIterator<T.PaymentReportWithRelations> {
-    return this.ctx.iterate(OPS[587], [], query, undefined, request);
+    return this.ctx.iterate(OPS[588], [], query, undefined, request);
   }
 
   /**
@@ -7848,7 +7867,7 @@ export class PaymentReportsResource {
    * Retrieves a payment report by its ID with associated payments.
    */
   get(id: string, query?: T.PaymentReportsGetQuery, request?: RequestOptions): Promise<T.PaymentReportWithRelations> {
-    return this.ctx.send(OPS[588], [id], query, undefined, request);
+    return this.ctx.send(OPS[589], [id], query, undefined, request);
   }
 
   /**
@@ -7857,7 +7876,7 @@ export class PaymentReportsResource {
    * Gets navigation information for a payment report.
    */
   getNavigation(id: string, request?: RequestOptions): Promise<T.PaymentReportsGetNavigationResponse> {
-    return this.ctx.send(OPS[589], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[590], [id], undefined, undefined, request);
   }
 
   /**
@@ -7866,7 +7885,7 @@ export class PaymentReportsResource {
    * Generates a PDF for the payment report and returns a URL for inline viewing.
    */
   getPdf(id: string, request?: RequestOptions): Promise<T.PaymentReportsGetPdfResponse> {
-    return this.ctx.send(OPS[590], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[591], [id], undefined, undefined, request);
   }
 
   /**
@@ -7875,7 +7894,7 @@ export class PaymentReportsResource {
    * Sends the payment report PDF to a printer.
    */
   print(id: string, request?: RequestOptions): Promise<T.PaymentReportsPrintResponse> {
-    return this.ctx.send(OPS[591], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[592], [id], undefined, undefined, request);
   }
 
   /**
@@ -7884,7 +7903,7 @@ export class PaymentReportsResource {
    * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
    */
   exportToAccounting(id: string, request?: RequestOptions): Promise<T.PaymentReportsExportToAccountingResponse> {
-    return this.ctx.send(OPS[592], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[593], [id], undefined, undefined, request);
   }
 
   /**
@@ -7893,7 +7912,7 @@ export class PaymentReportsResource {
    * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
    */
   getMonthlyExport(query: T.PaymentReportsGetMonthlyExportQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[593], [], query, undefined, request);
+    return this.ctx.send(OPS[594], [], query, undefined, request);
   }
 
   /**
@@ -7902,7 +7921,7 @@ export class PaymentReportsResource {
    * Recalculates total amount and payment count from linked payments, syncs Mollie settlement refund links when the report has a settlement, and emits update events for accounting export when configured.
    */
   recalculate(id: string, request?: RequestOptions): Promise<T.PaymentReportsRecalculateResponse> {
-    return this.ctx.send(OPS[594], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[595], [id], undefined, undefined, request);
   }
 }
 
@@ -7921,7 +7940,7 @@ export class PaymentGroupsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PaymentGroupsListQuery, request?: RequestOptions): Promise<Page<T.PaymentGroupWithRelations>> {
-    return this.ctx.page(OPS[595], [], query, undefined, request);
+    return this.ctx.page(OPS[596], [], query, undefined, request);
   }
 
   /**
@@ -7931,7 +7950,7 @@ export class PaymentGroupsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PaymentGroupsListQuery, request?: RequestOptions): PageIterator<T.PaymentGroupWithRelations> {
-    return this.ctx.iterate(OPS[595], [], query, undefined, request);
+    return this.ctx.iterate(OPS[596], [], query, undefined, request);
   }
 
   /**
@@ -7940,7 +7959,7 @@ export class PaymentGroupsResource {
    * Creates a new payment group. The customer is propagated per member payment from the invoice at assign-time, not stored on the group itself. Optional `metadata` is an integration-owned JSON object for dedupe keys, external shift ids, etc.
    */
   create(body: T.PaymentGroupsCreateBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[596], [], undefined, body, request);
+    return this.ctx.send(OPS[597], [], undefined, body, request);
   }
 
   /**
@@ -7949,7 +7968,7 @@ export class PaymentGroupsResource {
    * Retrieves a payment group by its ID, optionally with member payments and assigned invoice. Pass `withStats` (e.g. `true`, `yes`, bare `?withStats`) to add `paymentCount`, `totalAmount`, and `totalAmountRemaining` (when member refunds apply) aggregated across member payments (same fields as the list endpoint).
    */
   get(id: string, query?: T.PaymentGroupsGetQuery, request?: RequestOptions): Promise<T.PaymentGroupWithRelations> {
-    return this.ctx.send(OPS[597], [id], query, undefined, request);
+    return this.ctx.send(OPS[598], [id], query, undefined, request);
   }
 
   /**
@@ -7958,7 +7977,7 @@ export class PaymentGroupsResource {
    * Deletes an OPEN payment group. Member payments are unlinked from the group (ON DELETE SET NULL); payment rows are not deleted.
    */
   delete(id: string, request?: RequestOptions): Promise<T.PaymentGroupsDeleteResponse> {
-    return this.ctx.send(OPS[598], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[599], [id], undefined, undefined, request);
   }
 
   /**
@@ -7967,7 +7986,7 @@ export class PaymentGroupsResource {
    * Updates an OPEN payment group: `name`, `description`, and/or `metadata` (integration JSON; send `null` to clear `metadata`). ASSIGNED groups are immutable.
    */
   update(id: string, body?: T.PaymentGroupsUpdateBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[599], [id], undefined, body, request);
+    return this.ctx.send(OPS[600], [id], undefined, body, request);
   }
 
   /**
@@ -7976,7 +7995,7 @@ export class PaymentGroupsResource {
    * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
    */
   assignToInvoice(id: string, body: T.PaymentGroupsAssignToInvoiceBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[600], [id], undefined, body, request);
+    return this.ctx.send(OPS[601], [id], undefined, body, request);
   }
 
   /**
@@ -7985,7 +8004,7 @@ export class PaymentGroupsResource {
    * Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
    */
   unassignFromInvoice(id: string, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[601], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[602], [id], undefined, undefined, request);
   }
 
   /**
@@ -7994,7 +8013,7 @@ export class PaymentGroupsResource {
    * Loads all Tillor payments in the payment group by `id`, then refreshes each from the backing provider where supported (Mollie webhook-equivalent pathway). Non-applicable payments are skipped; failures are aggregated without stopping the remainder.
    */
   syncPayments(id: string, request?: RequestOptions): Promise<T.PaymentGroupsSyncPaymentsResponse> {
-    return this.ctx.send(OPS[602], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[603], [id], undefined, undefined, request);
   }
 }
 
@@ -8008,7 +8027,7 @@ export class PaymentGroupsPaymentsResource {
    * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
    */
   add(id: string, body: T.PaymentGroupsPaymentsAddBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[603], [id], undefined, body, request);
+    return this.ctx.send(OPS[604], [id], undefined, body, request);
   }
 
   /**
@@ -8017,7 +8036,7 @@ export class PaymentGroupsPaymentsResource {
    * Unlinks one or more payments from an OPEN payment group.
    */
   remove(id: string, body: T.PaymentGroupsPaymentsRemoveBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[604], [id], undefined, body, request);
+    return this.ctx.send(OPS[605], [id], undefined, body, request);
   }
 }
 
@@ -8032,7 +8051,7 @@ export class WebhooksResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.WebhooksListQuery, request?: RequestOptions): Promise<Page<T.Webhook>> {
-    return this.ctx.page(OPS[605], [], query, undefined, request);
+    return this.ctx.page(OPS[606], [], query, undefined, request);
   }
 
   /**
@@ -8042,7 +8061,7 @@ export class WebhooksResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.WebhooksListQuery, request?: RequestOptions): PageIterator<T.Webhook> {
-    return this.ctx.iterate(OPS[605], [], query, undefined, request);
+    return this.ctx.iterate(OPS[606], [], query, undefined, request);
   }
 
   /**
@@ -8051,7 +8070,7 @@ export class WebhooksResource {
    * Creates a new webhook. subscribedEventKeys must only include events the current member is allowed to receive (see organization permissions).
    */
   create(body: T.WebhooksCreateBody, request?: RequestOptions): Promise<T.Webhook> {
-    return this.ctx.send(OPS[606], [], undefined, body, request);
+    return this.ctx.send(OPS[607], [], undefined, body, request);
   }
 
   /**
@@ -8060,7 +8079,7 @@ export class WebhooksResource {
    * Returns counts of webhook deliveries waiting for retry and permanently failed deliveries for the organization, grouped by webhook endpoint.
    */
   getDeliveryStats(request?: RequestOptions): Promise<T.WebhooksGetDeliveryStatsResponse> {
-    return this.ctx.send(OPS[607], [], undefined, undefined, request);
+    return this.ctx.send(OPS[608], [], undefined, undefined, request);
   }
 
   /**
@@ -8069,7 +8088,7 @@ export class WebhooksResource {
    * Retries webhook dead-letter deliveries. Use `mode: failed` to re-queue permanently failed deliveries and attempt immediate redelivery (synchronous). Use `mode: force` to retry pending scheduled and permanently failed deliveries immediately in the background, ignoring retry wait times. Pass optional `id` to scope to one enabled webhook; omit `id` for all enabled webhooks.
    */
   retryDeliveries(body: T.WebhooksRetryDeliveriesBody, request?: RequestOptions): Promise<T.WebhooksRetryDeliveriesResponse> {
-    return this.ctx.send(OPS[608], [], undefined, body, request);
+    return this.ctx.send(OPS[609], [], undefined, body, request);
   }
 
   /**
@@ -8078,7 +8097,7 @@ export class WebhooksResource {
    * Gets a webhook by ID.
    */
   get(id: string, query?: T.WebhooksGetQuery, request?: RequestOptions): Promise<T.Webhook> {
-    return this.ctx.send(OPS[609], [id], query, undefined, request);
+    return this.ctx.send(OPS[610], [id], query, undefined, request);
   }
 
   /**
@@ -8087,7 +8106,7 @@ export class WebhooksResource {
    * Deletes a webhook.
    */
   delete(id: string, body?: T.WebhooksDeleteBody, request?: RequestOptions): Promise<T.WebhooksDeleteResponse> {
-    return this.ctx.send(OPS[610], [id], undefined, body, request);
+    return this.ctx.send(OPS[611], [id], undefined, body, request);
   }
 
   /**
@@ -8096,7 +8115,7 @@ export class WebhooksResource {
    * Updates a webhook. When subscribedEventKeys is set, each key must be allowed for the current member's permissions.
    */
   update(id: string, body?: T.WebhooksUpdateBody, request?: RequestOptions): Promise<T.Webhook> {
-    return this.ctx.send(OPS[611], [id], undefined, body, request);
+    return this.ctx.send(OPS[612], [id], undefined, body, request);
   }
 }
 
@@ -8111,7 +8130,7 @@ export class AutomationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AutomationsListQuery, request?: RequestOptions): Promise<Page<T.Automation>> {
-    return this.ctx.page(OPS[612], [], query, undefined, request);
+    return this.ctx.page(OPS[613], [], query, undefined, request);
   }
 
   /**
@@ -8121,7 +8140,7 @@ export class AutomationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AutomationsListQuery, request?: RequestOptions): PageIterator<T.Automation> {
-    return this.ctx.iterate(OPS[612], [], query, undefined, request);
+    return this.ctx.iterate(OPS[613], [], query, undefined, request);
   }
 
   /**
@@ -8130,7 +8149,7 @@ export class AutomationsResource {
    * Creates an automation. It starts disabled. Needs automations:read (viewing) or automations:write (changing).
    */
   create(body: T.AutomationsCreateBody, request?: RequestOptions): Promise<T.Automation> {
-    return this.ctx.send(OPS[613], [], undefined, body, request);
+    return this.ctx.send(OPS[614], [], undefined, body, request);
   }
 
   /**
@@ -8139,7 +8158,7 @@ export class AutomationsResource {
    * Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
    */
   get(id: string, query?: T.AutomationsGetQuery, request?: RequestOptions): Promise<T.Automation> {
-    return this.ctx.send(OPS[614], [id], query, undefined, request);
+    return this.ctx.send(OPS[615], [id], query, undefined, request);
   }
 
   /**
@@ -8148,7 +8167,7 @@ export class AutomationsResource {
    * Deletes an automation and its run history. Needs automations:read (viewing) or automations:write (changing).
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[615], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[616], [id], undefined, undefined, request);
   }
 
   /**
@@ -8157,7 +8176,7 @@ export class AutomationsResource {
    * Updates an automation's name, flow, or enabled state. An automation with open issues cannot be enabled. Needs automations:read (viewing) or automations:write (changing).
    */
   update(id: string, body?: T.AutomationsUpdateBody, request?: RequestOptions): Promise<T.Automation> {
-    return this.ctx.send(OPS[616], [id], undefined, body, request);
+    return this.ctx.send(OPS[617], [id], undefined, body, request);
   }
 
   /**
@@ -8166,7 +8185,7 @@ export class AutomationsResource {
    * Lists Tillor API operations an automation can call, from the OpenAPI spec. Needs automations:read (viewing) or automations:write (changing).
    */
   listApiOperations(request?: RequestOptions): Promise<T.AutomationsListApiOperationsResponse> {
-    return this.ctx.send(OPS[617], [], undefined, undefined, request);
+    return this.ctx.send(OPS[618], [], undefined, undefined, request);
   }
 
   /**
@@ -8175,7 +8194,7 @@ export class AutomationsResource {
    * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
    */
   getWebhookUrl(id: string, query?: T.AutomationsGetWebhookUrlQuery, request?: RequestOptions): Promise<T.AutomationsGetWebhookUrlResponse> {
-    return this.ctx.send(OPS[618], [id], query, undefined, request);
+    return this.ctx.send(OPS[619], [id], query, undefined, request);
   }
 
   /**
@@ -8184,7 +8203,7 @@ export class AutomationsResource {
    * Asks the Tillor team for a trigger, condition or action that automations do not offer yet. Needs automations:read (viewing) or automations:write (changing).
    */
   requestStep(body: T.AutomationsRequestStepBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[619], [], undefined, body, request);
+    return this.ctx.send(OPS[620], [], undefined, body, request);
   }
 
   /**
@@ -8193,7 +8212,7 @@ export class AutomationsResource {
    * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
    */
   listTestRecords(query: T.AutomationsListTestRecordsQuery, request?: RequestOptions): Promise<T.AutomationsListTestRecordsResponse> {
-    return this.ctx.send(OPS[620], [], query, undefined, request);
+    return this.ctx.send(OPS[621], [], query, undefined, request);
   }
 
   /**
@@ -8202,7 +8221,7 @@ export class AutomationsResource {
    * Sends a request step's GET to its outside address once, so the editor can offer the fields of the answer. Nothing is stored; other methods and Tillor API requests are refused. Needs automations:write.
    */
   fetchRequestSample(body: T.AutomationsFetchRequestSampleBody, request?: RequestOptions): Promise<T.AutomationsFetchRequestSampleResponse> {
-    return this.ctx.send(OPS[621], [], undefined, body, request);
+    return this.ctx.send(OPS[622], [], undefined, body, request);
   }
 
   /**
@@ -8211,7 +8230,7 @@ export class AutomationsResource {
    * Builds the data a run would start with for the chosen records, so a test run can use real data. Reads only; nothing is sent, created or changed. Needs automations:write.
    */
   loadTestContext(body: T.AutomationsLoadTestContextBody, request?: RequestOptions): Promise<T.AutomationsLoadTestContextResponse> {
-    return this.ctx.send(OPS[622], [], undefined, body, request);
+    return this.ctx.send(OPS[623], [], undefined, body, request);
   }
 }
 
@@ -8225,7 +8244,7 @@ export class AutomationHooksResource {
    * Starts an enabled automation with an incoming-webhook trigger. The JSON body and query string become the variables body and query. The address itself is the secret; a wrong or revoked address returns 404. When the trigger ignores repeats, a repeat returns accepted with duplicate true and does not start another run. A call that is missing the configured idempotency key returns 400.
    */
   receiveAutomationWebhook(id: string, token: string, body?: T.AutomationHooksReceiveAutomationWebhookBody, request?: RequestOptions): Promise<T.AutomationHooksReceiveAutomationWebhookResponse> {
-    return this.ctx.send(OPS[623], [id, token], undefined, body, request);
+    return this.ctx.send(OPS[624], [id, token], undefined, body, request);
   }
 }
 
@@ -8240,7 +8259,7 @@ export class AutomationRunsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AutomationRunsListQuery, request?: RequestOptions): Promise<Page<T.AutomationRunsListItem>> {
-    return this.ctx.page(OPS[624], [], query, undefined, request);
+    return this.ctx.page(OPS[625], [], query, undefined, request);
   }
 
   /**
@@ -8250,7 +8269,7 @@ export class AutomationRunsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AutomationRunsListQuery, request?: RequestOptions): PageIterator<T.AutomationRunsListItem> {
-    return this.ctx.iterate(OPS[624], [], query, undefined, request);
+    return this.ctx.iterate(OPS[625], [], query, undefined, request);
   }
 }
 
@@ -8264,7 +8283,7 @@ export class AutomationVersionsResource {
    * Lists earlier versions of an automation's flow, newest first, with who saved each and how many steps changed. Needs automations:read (viewing) or automations:write (changing).
    */
   list(automationId: string, request?: RequestOptions): Promise<T.AutomationVersionsListResponse> {
-    return this.ctx.send(OPS[625], [automationId], undefined, undefined, request);
+    return this.ctx.send(OPS[626], [automationId], undefined, undefined, request);
   }
 
   /**
@@ -8273,7 +8292,7 @@ export class AutomationVersionsResource {
    * Gets the flow of an automation as it was saved in one earlier version. Needs automations:read (viewing) or automations:write (changing).
    */
   get(automationId: string, versionId: string, request?: RequestOptions): Promise<T.AutomationVersionsGetResponse> {
-    return this.ctx.send(OPS[626], [automationId, versionId], undefined, undefined, request);
+    return this.ctx.send(OPS[627], [automationId, versionId], undefined, undefined, request);
   }
 }
 
@@ -8287,7 +8306,7 @@ export class PrinterResource {
    * Prints a PDF from a URL to the organization's printer.
    */
   printPdf(body: T.PrinterPrintPdfBody, request?: RequestOptions): Promise<T.PrinterPrintPdfResponse> {
-    return this.ctx.send(OPS[627], [], undefined, body, request);
+    return this.ctx.send(OPS[628], [], undefined, body, request);
   }
 }
 
@@ -8302,7 +8321,7 @@ export class PrintQueueResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PrintQueueListQuery, request?: RequestOptions): Promise<Page<T.PrintQueueJobWithRelations>> {
-    return this.ctx.page(OPS[628], [], query, undefined, request);
+    return this.ctx.page(OPS[629], [], query, undefined, request);
   }
 
   /**
@@ -8312,7 +8331,7 @@ export class PrintQueueResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PrintQueueListQuery, request?: RequestOptions): PageIterator<T.PrintQueueJobWithRelations> {
-    return this.ctx.iterate(OPS[628], [], query, undefined, request);
+    return this.ctx.iterate(OPS[629], [], query, undefined, request);
   }
 
   /**
@@ -8321,7 +8340,7 @@ export class PrintQueueResource {
    * Returns whether printing is paused for the organization, and until when. While paused, instant and delayed print jobs stay queued and are not processed.
    */
   getControl(request?: RequestOptions): Promise<T.PrintQueueGetControlResponse> {
-    return this.ctx.send(OPS[629], [], undefined, undefined, request);
+    return this.ctx.send(OPS[630], [], undefined, undefined, request);
   }
 
   /**
@@ -8330,7 +8349,7 @@ export class PrintQueueResource {
    * Pauses printing for a duration (15m, 1h, 4h, 6h, 1d, or until resumed) or resumes it. Jobs keep queueing while paused. Timed pauses schedule a flush when they expire; resuming flushes due jobs immediately.
    */
   setPaused(body: T.PrintQueueSetPausedBody, request?: RequestOptions): Promise<T.PrintQueueSetPausedResponse> {
-    return this.ctx.send(OPS[630], [], undefined, body, request);
+    return this.ctx.send(OPS[631], [], undefined, body, request);
   }
 
   /**
@@ -8339,7 +8358,7 @@ export class PrintQueueResource {
    * Retrieves a print queue job by its ID.
    */
   get(id: string, query?: T.PrintQueueGetQuery, request?: RequestOptions): Promise<T.PrintQueueJobWithRelations> {
-    return this.ctx.send(OPS[631], [id], query, undefined, request);
+    return this.ctx.send(OPS[632], [id], query, undefined, request);
   }
 
   /**
@@ -8348,7 +8367,7 @@ export class PrintQueueResource {
    * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
    */
   retry(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancel> {
-    return this.ctx.send(OPS[632], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[633], [id], undefined, undefined, request);
   }
 
   /**
@@ -8357,7 +8376,7 @@ export class PrintQueueResource {
    * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
    */
   cancel(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancel> {
-    return this.ctx.send(OPS[633], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[634], [id], undefined, undefined, request);
   }
 
   /**
@@ -8366,7 +8385,7 @@ export class PrintQueueResource {
    * Promotes all scheduled print queue jobs to pending (due now), then schedules an immediate background run to process pending and due jobs for the organization. No-ops while printing is paused.
    */
   flush(body?: T.PrintQueueFlushBody, request?: RequestOptions): Promise<T.PrintQueueFlushResponse> {
-    return this.ctx.send(OPS[634], [], undefined, body, request);
+    return this.ctx.send(OPS[635], [], undefined, body, request);
   }
 }
 
@@ -8378,14 +8397,14 @@ export class MiscResource {
    * Send image to display (testing)
    */
   sendImage(body: T.MiscSendImageBody, request?: RequestOptions): Promise<T.MiscSendImageResponse> {
-    return this.ctx.send(OPS[635], [], undefined, body, request);
+    return this.ctx.send(OPS[636], [], undefined, body, request);
   }
 
   /**
    * Send PDF to display (testing)
    */
   sendPdf(body: T.MiscSendPdfBody, request?: RequestOptions): Promise<T.MiscSendPdfResponse> {
-    return this.ctx.send(OPS[636], [], undefined, body, request);
+    return this.ctx.send(OPS[637], [], undefined, body, request);
   }
 
   /**
@@ -8394,7 +8413,7 @@ export class MiscResource {
    * Returns what should currently be shown on the on-site iPad (PDF, image, or nothing). Used by the display device to re-sync after reconnecting, so a stale receipt is cleared or an active one restored even if a realtime event was missed during the disconnect.
    */
   getCurrentDisplay(request?: RequestOptions): Promise<T.MiscGetCurrentDisplayResponse> {
-    return this.ctx.send(OPS[637], [], undefined, undefined, request);
+    return this.ctx.send(OPS[638], [], undefined, undefined, request);
   }
 }
 
@@ -8412,7 +8431,7 @@ export class OrganizationSettingsResource {
    * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
    */
   get(request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
-    return this.ctx.send(OPS[638], [], undefined, undefined, request);
+    return this.ctx.send(OPS[639], [], undefined, undefined, request);
   }
 
   /**
@@ -8421,7 +8440,7 @@ export class OrganizationSettingsResource {
    * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
    */
   update(body: T.OrganizationSettingsUpdateBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
-    return this.ctx.send(OPS[639], [], undefined, body, request);
+    return this.ctx.send(OPS[640], [], undefined, body, request);
   }
 
   /**
@@ -8430,7 +8449,7 @@ export class OrganizationSettingsResource {
    * Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.
    */
   getFeatureFlags(request?: RequestOptions): Promise<T.OrganizationSettingsGetFeatureFlagsResponse> {
-    return this.ctx.send(OPS[640], [], undefined, undefined, request);
+    return this.ctx.send(OPS[641], [], undefined, undefined, request);
   }
 
   /**
@@ -8439,7 +8458,7 @@ export class OrganizationSettingsResource {
    * Returns the VAT percentages products and invoice lines of the current organization may use. Available to every organization member, since product forms need them; they are edited through PATCH /organization-settings.
    */
   getValidTaxPercentages(request?: RequestOptions): Promise<T.OrganizationSettingsGetValidTaxPercentagesResponse> {
-    return this.ctx.send(OPS[641], [], undefined, undefined, request);
+    return this.ctx.send(OPS[642], [], undefined, undefined, request);
   }
 
   /**
@@ -8448,7 +8467,7 @@ export class OrganizationSettingsResource {
    * Returns the TypeScript formula that calculates a terrain's annual tariff. Available to every organization member, since occupation prices derive from it; it is edited through PATCH /organization-settings.
    */
   getTerrainTariffFormula(request?: RequestOptions): Promise<T.OrganizationSettingsGetTerrainTariffFormulaResponse> {
-    return this.ctx.send(OPS[642], [], undefined, undefined, request);
+    return this.ctx.send(OPS[643], [], undefined, undefined, request);
   }
 
   /**
@@ -8457,7 +8476,7 @@ export class OrganizationSettingsResource {
    * Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
    */
   listOpeningHours(query?: T.OrganizationSettingsListOpeningHoursQuery, request?: RequestOptions): Promise<T.OrganizationSettingsListOpeningHoursResponse> {
-    return this.ctx.send(OPS[643], [], query, undefined, request);
+    return this.ctx.send(OPS[644], [], query, undefined, request);
   }
 
   /**
@@ -8466,7 +8485,7 @@ export class OrganizationSettingsResource {
    * Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
    */
   getOpeningHoursOverview(query?: T.OrganizationSettingsGetOpeningHoursOverviewQuery, request?: RequestOptions): Promise<T.OrganizationSettingsGetOpeningHoursOverviewResponse> {
-    return this.ctx.send(OPS[644], [], query, undefined, request);
+    return this.ctx.send(OPS[645], [], query, undefined, request);
   }
 }
 
@@ -8480,7 +8499,7 @@ export class OrganizationSettingsWalletPassBackgroundResource {
    * Returns whether a custom Apple Wallet Poster Generic background is configured.
    */
   get(request?: RequestOptions): Promise<T.OrganizationSettingsWalletPassBackgroundGetResponse> {
-    return this.ctx.send(OPS[645], [], undefined, undefined, request);
+    return this.ctx.send(OPS[646], [], undefined, undefined, request);
   }
 
   /**
@@ -8489,7 +8508,7 @@ export class OrganizationSettingsWalletPassBackgroundResource {
    * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
    */
   upload(body: T.OrganizationSettingsWalletPassBackgroundUploadBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
-    return this.ctx.send(OPS[646], [], undefined, body, request);
+    return this.ctx.send(OPS[647], [], undefined, body, request);
   }
 
   /**
@@ -8498,7 +8517,7 @@ export class OrganizationSettingsWalletPassBackgroundResource {
    * Removes the custom Apple Wallet background and restores the default gradient.
    */
   delete(body: T.OrganizationSettingsWalletPassBackgroundDeleteBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
-    return this.ctx.send(OPS[647], [], undefined, body, request);
+    return this.ctx.send(OPS[648], [], undefined, body, request);
   }
 
   /**
@@ -8507,7 +8526,7 @@ export class OrganizationSettingsWalletPassBackgroundResource {
    * Returns the uploaded Apple Wallet background image for settings preview.
    */
   getPreview(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[648], [], undefined, undefined, request);
+    return this.ctx.send(OPS[649], [], undefined, undefined, request);
   }
 }
 
@@ -8521,7 +8540,7 @@ export class AdmisolResource {
    * Retrieves a list of open customer documents (invoices) from Admisol.
    */
   listCustomerOpenDocuments(request?: RequestOptions): Promise<T.AdmisolListCustomerOpenDocumentsResponse> {
-    return this.ctx.send(OPS[649], [], undefined, undefined, request);
+    return this.ctx.send(OPS[650], [], undefined, undefined, request);
   }
 }
 
@@ -8536,7 +8555,7 @@ export class NotificationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.NotificationsListQuery, request?: RequestOptions): Promise<Page<T.NotificationDeliveryWithRelations>> {
-    return this.ctx.page(OPS[650], [], query, undefined, request);
+    return this.ctx.page(OPS[651], [], query, undefined, request);
   }
 
   /**
@@ -8546,7 +8565,7 @@ export class NotificationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.NotificationsListQuery, request?: RequestOptions): PageIterator<T.NotificationDeliveryWithRelations> {
-    return this.ctx.iterate(OPS[650], [], query, undefined, request);
+    return this.ctx.iterate(OPS[651], [], query, undefined, request);
   }
 
   /**
@@ -8555,7 +8574,7 @@ export class NotificationsResource {
    * Retrieves a notification delivery by its ID. Use include for relations.
    */
   get(id: string, query?: T.NotificationsGetQuery, request?: RequestOptions): Promise<T.NotificationDeliveryWithRelations> {
-    return this.ctx.send(OPS[651], [id], query, undefined, request);
+    return this.ctx.send(OPS[652], [id], query, undefined, request);
   }
 
   /**
@@ -8564,7 +8583,7 @@ export class NotificationsResource {
    * Registers a notification that your own system already sent (e.g. an email to a customer) so staff can see it in Tillor. Tillor does not send anything. Idempotent on externalSource + externalReference: repeating the call returns the existing notification. Read registered notifications with GET /notifications?source=EXTERNAL. Requires the notifications:external:write permission.
    */
   createExternal(body: T.NotificationsCreateExternalBody, request?: RequestOptions): Promise<T.NotificationDeliveryWithRelationsForCreateExternalNotification> {
-    return this.ctx.send(OPS[652], [], undefined, body, request);
+    return this.ctx.send(OPS[653], [], undefined, body, request);
   }
 
   /**
@@ -8573,7 +8592,7 @@ export class NotificationsResource {
    * Permanently deletes an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be deleted.
    */
   deleteExternal(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[653], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[654], [id], undefined, undefined, request);
   }
 
   /**
@@ -8582,7 +8601,7 @@ export class NotificationsResource {
    * Updates the status, timestamps or content of an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be changed.
    */
   updateExternal(id: string, body?: T.NotificationsUpdateExternalBody, request?: RequestOptions): Promise<T.NotificationDeliveryWithRelationsForCreateExternalNotification> {
-    return this.ctx.send(OPS[654], [id], undefined, body, request);
+    return this.ctx.send(OPS[655], [id], undefined, body, request);
   }
 }
 
@@ -8597,7 +8616,7 @@ export class NotificationInboxResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.NotificationInboxListQuery, request?: RequestOptions): Promise<Page<T.NotificationInboxListItem>> {
-    return this.ctx.page(OPS[655], [], query, undefined, request);
+    return this.ctx.page(OPS[656], [], query, undefined, request);
   }
 
   /**
@@ -8607,7 +8626,7 @@ export class NotificationInboxResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.NotificationInboxListQuery, request?: RequestOptions): PageIterator<T.NotificationInboxListItem> {
-    return this.ctx.iterate(OPS[655], [], query, undefined, request);
+    return this.ctx.iterate(OPS[656], [], query, undefined, request);
   }
 
   /**
@@ -8616,7 +8635,7 @@ export class NotificationInboxResource {
    * Returns how many notifications sent to the caller they have not read yet.
    */
   getUnreadCount(request?: RequestOptions): Promise<T.NotificationInboxGetUnreadCountResponse> {
-    return this.ctx.send(OPS[656], [], undefined, undefined, request);
+    return this.ctx.send(OPS[657], [], undefined, undefined, request);
   }
 
   /**
@@ -8625,7 +8644,7 @@ export class NotificationInboxResource {
    * Retrieves one notification sent to the caller, with the email that was sent for it when there is one.
    */
   get(id: string, request?: RequestOptions): Promise<T.NotificationInboxGetResponse> {
-    return this.ctx.send(OPS[657], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[658], [id], undefined, undefined, request);
   }
 
   /**
@@ -8634,7 +8653,7 @@ export class NotificationInboxResource {
    * Marks the given notifications of the caller as read, or every unread one when ids is null.
    */
   markRead(body: T.NotificationInboxMarkReadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkReadResponse> {
-    return this.ctx.send(OPS[658], [], undefined, body, request);
+    return this.ctx.send(OPS[659], [], undefined, body, request);
   }
 
   /**
@@ -8643,7 +8662,7 @@ export class NotificationInboxResource {
    * Marks the given notifications of the caller as unread again.
    */
   markUnread(body: T.NotificationInboxMarkUnreadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkUnreadResponse> {
-    return this.ctx.send(OPS[659], [], undefined, body, request);
+    return this.ctx.send(OPS[660], [], undefined, body, request);
   }
 }
 
@@ -8658,7 +8677,7 @@ export class EmailNotificationDeliveriesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.EmailNotificationDeliveriesListQuery, request?: RequestOptions): Promise<Page<T.EmailNotificationDeliveryWithNotificationDelivery>> {
-    return this.ctx.page(OPS[660], [], query, undefined, request);
+    return this.ctx.page(OPS[661], [], query, undefined, request);
   }
 
   /**
@@ -8668,7 +8687,7 @@ export class EmailNotificationDeliveriesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.EmailNotificationDeliveriesListQuery, request?: RequestOptions): PageIterator<T.EmailNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.iterate(OPS[660], [], query, undefined, request);
+    return this.ctx.iterate(OPS[661], [], query, undefined, request);
   }
 
   /**
@@ -8677,7 +8696,7 @@ export class EmailNotificationDeliveriesResource {
    * Retrieves an email notification delivery by its ID. Use include for relations.
    */
   get(id: string, query?: T.EmailNotificationDeliveriesGetQuery, request?: RequestOptions): Promise<T.EmailNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.send(OPS[661], [id], query, undefined, request);
+    return this.ctx.send(OPS[662], [id], query, undefined, request);
   }
 
   /**
@@ -8686,7 +8705,7 @@ export class EmailNotificationDeliveriesResource {
    * Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
    */
   getAttachmentUrl(id: string, index: string, request?: RequestOptions): Promise<T.EmailNotificationDeliveriesGetAttachmentUrlResponse> {
-    return this.ctx.send(OPS[662], [id, index], undefined, undefined, request);
+    return this.ctx.send(OPS[663], [id, index], undefined, undefined, request);
   }
 }
 
@@ -8701,7 +8720,7 @@ export class SmsNotificationDeliveriesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.SmsNotificationDeliveriesListQuery, request?: RequestOptions): Promise<Page<T.SmsNotificationDeliveryWithNotificationDelivery>> {
-    return this.ctx.page(OPS[663], [], query, undefined, request);
+    return this.ctx.page(OPS[664], [], query, undefined, request);
   }
 
   /**
@@ -8711,7 +8730,7 @@ export class SmsNotificationDeliveriesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.SmsNotificationDeliveriesListQuery, request?: RequestOptions): PageIterator<T.SmsNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.iterate(OPS[663], [], query, undefined, request);
+    return this.ctx.iterate(OPS[664], [], query, undefined, request);
   }
 
   /**
@@ -8720,7 +8739,7 @@ export class SmsNotificationDeliveriesResource {
    * Retrieves an SMS notification delivery by its ID. Use include for relations.
    */
   get(id: string, query?: T.SmsNotificationDeliveriesGetQuery, request?: RequestOptions): Promise<T.SmsNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.send(OPS[664], [id], query, undefined, request);
+    return this.ctx.send(OPS[665], [id], query, undefined, request);
   }
 }
 
@@ -8735,7 +8754,7 @@ export class WhatsappNotificationDeliveriesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.WhatsappNotificationDeliveriesListQuery, request?: RequestOptions): Promise<Page<T.WhatsAppNotificationDeliveryWithNotificationDelivery>> {
-    return this.ctx.page(OPS[665], [], query, undefined, request);
+    return this.ctx.page(OPS[666], [], query, undefined, request);
   }
 
   /**
@@ -8745,7 +8764,7 @@ export class WhatsappNotificationDeliveriesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.WhatsappNotificationDeliveriesListQuery, request?: RequestOptions): PageIterator<T.WhatsAppNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.iterate(OPS[665], [], query, undefined, request);
+    return this.ctx.iterate(OPS[666], [], query, undefined, request);
   }
 
   /**
@@ -8754,7 +8773,7 @@ export class WhatsappNotificationDeliveriesResource {
    * Retrieves a WhatsApp notification delivery by its ID. Use include for relations.
    */
   get(id: string, query?: T.WhatsappNotificationDeliveriesGetQuery, request?: RequestOptions): Promise<T.WhatsAppNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.send(OPS[666], [id], query, undefined, request);
+    return this.ctx.send(OPS[667], [id], query, undefined, request);
   }
 }
 
@@ -8769,7 +8788,7 @@ export class PushNotificationDeliveriesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PushNotificationDeliveriesListQuery, request?: RequestOptions): Promise<Page<T.PushNotificationDeliveryWithNotificationDelivery>> {
-    return this.ctx.page(OPS[667], [], query, undefined, request);
+    return this.ctx.page(OPS[668], [], query, undefined, request);
   }
 
   /**
@@ -8779,7 +8798,7 @@ export class PushNotificationDeliveriesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PushNotificationDeliveriesListQuery, request?: RequestOptions): PageIterator<T.PushNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.iterate(OPS[667], [], query, undefined, request);
+    return this.ctx.iterate(OPS[668], [], query, undefined, request);
   }
 
   /**
@@ -8788,7 +8807,7 @@ export class PushNotificationDeliveriesResource {
    * Retrieves a push notification delivery by its ID. Use include for relations.
    */
   get(id: string, query?: T.PushNotificationDeliveriesGetQuery, request?: RequestOptions): Promise<T.PushNotificationDeliveryWithNotificationDelivery> {
-    return this.ctx.send(OPS[668], [id], query, undefined, request);
+    return this.ctx.send(OPS[669], [id], query, undefined, request);
   }
 
   /**
@@ -8797,7 +8816,7 @@ export class PushNotificationDeliveriesResource {
    * Sends a new push attempt to the original recipient's current subscriptions.
    */
   resend(id: string, request?: RequestOptions): Promise<T.PushNotificationDeliveriesResendResponse> {
-    return this.ctx.send(OPS[669], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[670], [id], undefined, undefined, request);
   }
 }
 
@@ -8811,7 +8830,7 @@ export class PostNotificationDeliveriesResource {
    * Returns a signed preview URL for the immutable PDF snapshot that was sent by post.
    */
   getPdfPreview(id: string, request?: RequestOptions): Promise<T.PostNotificationDeliveriesGetPdfPreviewResponse> {
-    return this.ctx.send(OPS[670], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[671], [id], undefined, undefined, request);
   }
 }
 
@@ -8825,6 +8844,6 @@ export class PostResource {
    * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
    */
   getRegisteredQuote(query?: T.PostGetRegisteredQuoteQuery, request?: RequestOptions): Promise<T.PostGetRegisteredQuoteResponse> {
-    return this.ctx.send(OPS[671], [], query, undefined, request);
+    return this.ctx.send(OPS[672], [], query, undefined, request);
   }
 }

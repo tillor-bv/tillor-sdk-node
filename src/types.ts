@@ -17596,50 +17596,6 @@ export type NfcTagsSetBlockedBody = {
   blocked: boolean;
 };
 
-export type NfcTagsCreateTopUpInvoiceBody = {
-  amount: number;
-  verificationCode: string;
-};
-
-export type NfcTagsCreateTopUpInvoiceResponse = {
-  amountOutstanding: number;
-  amountPaid: number;
-  amountSubtotal: number;
-  amountTax: number;
-  amountTotal: number;
-  bookedById: string | null;
-  createdAt: string;
-  currency: string;
-  customerId: string;
-  displayId: string;
-  dueDate: string;
-  excludeFromAutomatedReminders: boolean;
-  excludeFromAutomatedRemindersUntil: string | null;
-  id: string;
-  internalNote: string | null;
-  invoice?: null;
-  invoiceDate: string;
-  mandateCollectionScheduledAt: string | null;
-  mandateId: string | null;
-  note: string | null;
-  originalDisplayId: string | null;
-  paidDate: string | null;
-  paymentLink: string;
-  paymentStatus: "PAID" | "PARTIALLY_PAID" | "PENDING" | "UNPAID";
-  peppolDocumentId: string | null;
-  peppolProvider: "RECOMMAND" | "SCRADA" | null;
-  peppolUblFolder: string | null;
-  peppolUblKey: string | null;
-  reversedFromInvoiceId: string | null;
-  status: "BOOKED" | "DRAFT";
-  structuredCommunication: string | null;
-  type: "CREDIT_NOTE" | "INVOICE";
-  updatedAt: string;
-} | {
-  invoice: InvoiceWithItems;
-  paymentLink: string;
-};
-
 export type NfcTagsSetSelfServiceBlockedBody = {
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   blocked?: boolean;
@@ -17860,6 +17816,33 @@ export type CustomerNfcTagsListQuery = {
   physicalChecked?: boolean;
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   physicalUnchecked?: boolean;
+};
+
+export type NfcTagTopUpStartCheckoutBody = {
+  verificationCode: string;
+  topupId: string;
+  amount: number;
+  method?: "UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS";
+};
+
+export type NfcTagTopUpStartCheckoutResponse = {
+  paymentId: string;
+  paymentUrl: string;
+  returnUrl: string;
+  qrCode?: {
+    src: string;
+    width?: number;
+    height?: number;
+  };
+  mobileAppUrl?: string;
+};
+
+export type NfcTagTopUpGetCheckoutStateQuery = {
+  verificationCode: string;
+};
+
+export type NfcTagTopUpGetCheckoutStateResponse = {
+  state: "open" | "pending" | "settled" | "failed";
 };
 
 export type NfcTagTransactionsListQuery = {
@@ -22379,7 +22362,7 @@ export type InvoicesSendPdfToIpadResponse = {
 export type InvoicesListPaymentsResponse = Payment[];
 
 export type InvoicesCreatePaymentLinkBody = {
-  amount: number;
+  amount?: number;
   method?: "UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS";
 };
 

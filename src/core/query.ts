@@ -4,8 +4,14 @@ import { TillorConfigurationError } from "./errors.js";
  * Serializes a query object the way the Tillor API parses it (bracket notation): scalars as
  * `name=value`, a top-level list as repeated `name=a&name=b`, objects as `name[key]=value`, lists
  * inside objects with indexes (`status[in][0]=A`), and `null` as the literal `null`. A value that
- * cannot be sent throws instead of being left out.
+ * cannot be sent throws instead of being left out; only an empty `include` or `fields` list is omitted.
  */
+/**
+ * Lists that choose what the response contains rather than which rows match: an empty one asks for nothing extra,
+ * so it is left out. An empty filter list still throws, because leaving a filter out widens the result.
+ */
+const OMIT_WHEN_EMPTY = new Set(["include", "fields"]);
+
 export function serializeQuery(operation: string, allowed: readonly string[], query: object | undefined): string {
   if (query === undefined || query === null) return "";
   if (typeof query !== "object" || Array.isArray(query)) throw new TillorConfigurationError(`${operation}: the query must be an object`);
@@ -14,7 +20,10 @@ export function serializeQuery(operation: string, allowed: readonly string[], qu
     if (value === undefined) continue;
     if (!allowed.includes(name)) throw new TillorConfigurationError(`${operation}: unknown query parameter "${name}"`);
     if (Array.isArray(value)) {
-      if (!value.length) throw new TillorConfigurationError(`${operation}: query parameter "${name}" is an empty list, which a query string cannot express`);
+      if (!value.length) {
+        if (OMIT_WHEN_EMPTY.has(name)) continue;
+        throw new TillorConfigurationError(`${operation}: query parameter "${name}" is an empty list, which a query string cannot express`);
+      }
       if (value.every((v) => !isNested(v))) {
         for (const v of value) parts.push(`${encodeKey(name)}=${encodeURIComponent(scalar(operation, name, v))}`);
         continue;

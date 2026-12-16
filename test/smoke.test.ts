@@ -1,6 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import type { ClientContext, OperationMeta } from "../src/core/context.js";
 import { Tillor, TillorApiError, TillorConfigurationError, TillorConnectionError, createTillorClient } from "../src/index.js";
 
 interface Seen {
@@ -226,6 +227,29 @@ describe("Tillor SDK against a mock server", () => {
     const error = await tillor.documents.getPdf("doc_x").catch((e) => e);
     expect(error).toBeInstanceOf(TillorApiError);
     expect(error).toMatchObject({ statusCode: 404, domainCode: "DOCUMENT_NOT_FOUND", traceId: "t-9", organizationId: "org_7" });
+  });
+
+  it("returns the redirect target of a location operation without following it", async () => {
+    handler = (_req, res) => {
+      res.writeHead(302, { location: "https://pay.google.com/gp/v/save/eyJhbGciOi" });
+      res.end();
+    };
+    const tillor = new Tillor({ apiKey: "secret_key", organization: "o", baseUrl });
+    const ctx = (tillor as unknown as { ctx: ClientContext }).ctx;
+    const op: OperationMeta = { key: "walletPass.google", method: "GET", path: "/orgs/{organizationId}/wallet/{id}/google", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "location", idempotent: true };
+    await expect(ctx.send<string>(op, ["am_1"], undefined, undefined, undefined)).resolves.toBe("https://pay.google.com/gp/v/save/eyJhbGciOi");
+    expect(seen).toHaveLength(1);
+
+    handler = (_req, res) => {
+      res.writeHead(302, { location: "/api/wallet/landing?x=1" });
+      res.end();
+    };
+    await expect(ctx.send<string>(op, ["am_1"], undefined, undefined, undefined)).resolves.toBe(`${new URL(baseUrl).origin}/api/wallet/landing?x=1`);
+
+    handler = (_req, res) => json(res, 404, { defined: true, code: "NOT_FOUND", status: 404, message: "No such pass", data: { domainCode: "ACCESS_METHOD_NOT_FOUND" } });
+    const error = await ctx.send(op, ["am_x"], undefined, undefined, undefined).catch((e) => e);
+    expect(error).toBeInstanceOf(TillorApiError);
+    expect(error).toMatchObject({ statusCode: 404, domainCode: "ACCESS_METHOD_NOT_FOUND" });
   });
 
   it("follows a redirect to the file without sending credentials to its host", async () => {

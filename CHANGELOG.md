@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-16)
+
+- An empty `include` or `fields` list is left out instead of throwing. An empty filter list still throws, because leaving a filter out widens the result.
+- `baseUrl` is documented as the API root. Only the bare `https://tillor.eu` gets `/api`; any other host (staging, `https://tillor.test`) needs its own `/api` path, now stated in the README. A base with a query or fragment is refused.
+- Operations marked `x-tillor-sdk.redirect: "location"` in the spec return the URL their redirect points at instead of following it. No operation is marked yet; when the spec marks one, the sync counts it as a breaking change.
+
 ## 0.3.0 (2026-12-16)
 
 - Breaking: requests and responses are plain JSON typed from the spec: required fields are required, `null` only where the spec allows it, dates stay ISO strings, free-form JSON is a plain object. Every spec type is exported by name; the Kiota `models` export is gone.

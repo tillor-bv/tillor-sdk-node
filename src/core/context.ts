@@ -1,4 +1,4 @@
-import type { HttpClient } from "@microsoft/kiota-http-fetchlibrary";
+import { type HttpClient, RedirectHandlerOptionKey, RedirectHandlerOptions } from "@microsoft/kiota-http-fetchlibrary";
 import { toFormData } from "./body.js";
 import { TillorApiError, TillorConfigurationError, parseRetryAfter } from "./errors.js";
 import { serializeQuery } from "./query.js";
@@ -36,8 +36,11 @@ export interface OperationMeta {
   /** Query parameter names the operation accepts. */
   query: string[];
   body: "json" | "multipart" | "binary" | null;
-  /** `binary` returns the bytes (a file, or the file a redirect points at). */
-  response: "json" | "binary" | "none";
+  /**
+   * `binary` returns the bytes (a file, or the file a redirect points at); `location` returns the URL a redirect
+   * points at without following it (a page meant for a browser).
+   */
+  response: "json" | "binary" | "location" | "none";
   idempotent: boolean;
 }
 
@@ -162,7 +165,14 @@ export class ClientContext {
       maxRetries: request?.maxRetries,
       headers,
     });
-    const response = await this.http.executeFetch(url, init, { [REQUEST_CONTEXT_KEY]: option });
+    const options: Record<string, RequestContextOption | RedirectHandlerOptions> = { [REQUEST_CONTEXT_KEY]: option };
+    if (meta.response === "location") options[RedirectHandlerOptionKey] = new RedirectHandlerOptions({ shouldRedirect: () => false });
+    const response = await this.http.executeFetch(url, init, options);
+    if (meta.response === "location") {
+      const location = response.status >= 300 && response.status < 400 ? response.headers.get("location") : null;
+      if (location) return new URL(location, url).href as R;
+      throw await apiError(response, organizationId);
+    }
     if (response.status >= 300) throw await apiError(response, organizationId);
     if (meta.response === "binary") return (await response.arrayBuffer()) as R;
     const text = await response.text();

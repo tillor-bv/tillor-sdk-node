@@ -62,6 +62,16 @@ describe("query strings the API parses", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("leaves out an empty include list, but throws on an empty filter list", async () => {
+    const { calls, fetch } = fakeFetch({ items: [], meta });
+    const tillor = new Tillor({ apiKey: "k", organization: "o", fetch });
+    await tillor.invoices.page({ include: [], limit: 5 });
+    expect(new URL(calls[0].url).search).toBe("?limit=5");
+    await expect(tillor.invoices.page({ paymentStatus: [] })).rejects.toThrow(/"paymentStatus" is an empty list/);
+    await expect(tillor.invoices.page({ status: { in: [] } })).rejects.toThrow(/"status\[in\]" is an empty list/);
+    expect(calls).toHaveLength(1);
+  });
+
   it("returns plain JSON: free-form metadata as an object, dates as ISO strings", async () => {
     const { fetch } = fakeFetch(group);
     const tillor = new Tillor({ apiKey: "k", organization: "o", fetch });
@@ -93,6 +103,9 @@ describe("baseUrl", () => {
     ["https://tillor.eu/api/", "https://tillor.eu/api/orgs/o/payment-groups/pg_1"],
     ["https://tillor.eu", "https://tillor.eu/api/orgs/o/payment-groups/pg_1"],
     ["http://localhost:3000/api", "http://localhost:3000/api/orgs/o/payment-groups/pg_1"],
+    ["https://staging.tillor.eu/api", "https://staging.tillor.eu/api/orgs/o/payment-groups/pg_1"],
+    // Only tillor.eu itself gets /api added; any other host is taken as the API root as given.
+    ["https://tillor.test", "https://tillor.test/orgs/o/payment-groups/pg_1"],
   ];
   for (const [baseUrl, expected] of cases) {
     it(`calls ${expected} for ${baseUrl}`, async () => {

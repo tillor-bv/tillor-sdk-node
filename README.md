@@ -23,9 +23,12 @@ const page = await tillor.customers.page({ search: "Peeters", limit: 25 });
 
 `organization` takes the organization's id or its slug.
 
-`baseUrl` is the part of the URL before `/orgs/...`: the default `https://api.tillor.eu`, or
-`https://tillor.eu/api` (or your own proxy with a path). A trailing slash is ignored, and the bare
-`https://tillor.eu` gets the `/api` the site serves the API under.
+`baseUrl` is the API root, the part of the URL before `/orgs/...`. It defaults to
+`https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
+server, a proxy) pass the whole root including its path, e.g. `baseUrl: "https://tillor.test/api"`: the SDK adds nothing to it, so
+`https://tillor.test` calls `https://tillor.test/orgs/...`. The one shortcut is the bare
+`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored;
+a query or fragment is refused.
 
 ## Types and values
 
@@ -56,8 +59,10 @@ await tillor.invoices.page({ paymentStatus: ["UNPAID", "PARTIALLY_PAID"], create
 // ?paymentStatus=UNPAID&paymentStatus=PARTIALLY_PAID&createdAt[from]=2026-01-01T00%3A00%3A00Z
 ```
 
-A value that a query string cannot carry (an empty list, a function, an unknown parameter) throws
-`TillorConfigurationError` before the request is sent; nothing is dropped silently.
+A value that a query string cannot carry (an empty filter list, a function, an unknown parameter)
+throws `TillorConfigurationError` before the request is sent; nothing is dropped silently. An empty
+`include` or `fields` list is left out, since it only asks for nothing extra; an empty filter list
+(`status: []`, `{ in: [] }`) throws, because leaving a filter out would widen the result.
 
 ## Organizations and credentials
 
@@ -132,7 +137,7 @@ await tillor.payments.create(body, { idempotencyKey: crypto.randomUUID(), signal
 
 An operation the API answers with a redirect (a document's PDF or download) follows it and returns
 the file: `const pdf = await tillor.documents.getPdf(documentId); // ArrayBuffer`. Credentials and your extra headers go only to the API's own host, never to the host a
-redirect points at (signed download URLs).
+redirect points at (signed download URLs). An operation whose redirect leads to a page meant for a browser (marked `x-tillor-sdk.redirect: "location"` in the spec) is not followed: it returns the URL the redirect points at, as a string.
 
 ## How this SDK is made
 

@@ -3416,6 +3416,104 @@ export type DefinitionNodesConfigGroups = {
   }[];
 };
 
+export type DeleteWalletPassBackground = {
+  accessPointLocation: [number, number] | null;
+  allTasksViewDefinition: { [key: string]: unknown };
+  autoGenerateUtilityInvoicesMinimumAmount: number | null;
+  autoPrintIdentityDocumentScanOnLink: boolean;
+  autoPrintInvoiceOnPaid: boolean;
+  cashPaymentMaxAmount: number;
+  customerPortalEnabled: boolean;
+  defaultCountry: string;
+  defaultManualBankTransferReminder: boolean;
+  emailFrom: string | null;
+  featureFlags: {
+    lprAccessMethods: boolean;
+    nfcAccessMethods: boolean;
+    pinCodeAccessMethods: boolean;
+    qrCodeAccessMethods: boolean;
+    sendRealEmailsOutsideProduction: boolean;
+  };
+  headerColor: string;
+  invoiceDueDateDays: number;
+  invoiceItemsPerPage: number;
+  invoicePdfShowGeneralTerms: boolean;
+  invoicePrintTimingByChannel: DeleteWalletPassBackgroundInvoicePrintTimingByChannel;
+  invoiceShowLineItemTaxDropdown: boolean;
+  invoiceShowTaxTable: boolean;
+  lprExitGraceDays: number;
+  lprExitGraceEnabled: boolean;
+  mapBearing: number;
+  mapCenter: [number, number];
+  nativeDeviceSounds: {
+    batteryLow?: string;
+    birthday?: string;
+    invoicePaid?: string;
+    nfcFail?: string;
+    nfcSuccess?: string;
+    pdfReceived?: string;
+    updateComplete?: string;
+  };
+  nfcTopUpProductId: string | null;
+  occupationRentPeriods: {
+    label?: string;
+    monthCount: number;
+    roundToNextPeriod?: boolean;
+    startMonth: number;
+  }[];
+  openingHoursSchedule: DeleteWalletPassBackgroundOpeningHoursSchedule;
+  pdfPrintingEnabled: boolean;
+  posTopUpMaxAmount: number;
+  primaryColor: string;
+  printCutoffSchedule: DeleteWalletPassBackgroundPrintCutoffSchedule;
+  printerIp: string | null;
+  printingPausedUntil: string | null;
+  secondaryColor: string;
+  showOthersPaymentMethod: boolean;
+  storeIdentityDocumentScanConnectorPackage: boolean;
+  terrainTariffFormula: string;
+  thermalPrinterIp: string | null;
+  thermalPrinterPaperWidthMm: 58 | 80;
+  timeZone: string;
+  validTaxPercentages: number[];
+  walletPassBackgroundFocusX: number;
+  walletPassBackgroundFocusY: number;
+  walletPassBackgroundRevision: number;
+  walletPassBackgroundS3Bucket: string | null;
+  walletPassBackgroundS3Key: string | null;
+};
+
+export type DeleteWalletPassBackgroundInvoicePrintTimingByChannel = {
+  BANK_TRANSFER: "cutoff" | "immediate" | "off";
+  MANDATE: "cutoff" | "immediate" | "off";
+  MANUAL: "cutoff" | "immediate" | "off";
+  ONLINE: "cutoff" | "immediate" | "off";
+  TERMINAL: "cutoff" | "immediate" | "off";
+};
+
+export type DeleteWalletPassBackgroundOpeningHoursSchedule = {
+  exceptions: {
+    blocks: {
+      endMinutes: number;
+      startMinutes: number;
+    }[];
+    from: string;
+    until: string;
+  }[];
+  periods: OpeningHoursSchedulePeriods[];
+  weekdays: OpeningHoursScheduleWeekdays;
+};
+
+export type DeleteWalletPassBackgroundPrintCutoffSchedule = {
+  friday: number[];
+  monday: number[];
+  saturday: number[];
+  sunday: number[];
+  thursday: number[];
+  tuesday: number[];
+  wednesday: number[];
+};
+
 export type Document = {
   contentType: string;
   createdAt: string;
@@ -5081,104 +5179,6 @@ export type GetAllTasksViewDefinition = {
   version: 1;
 };
 
-export type GetOrganizationSettings = {
-  accessPointLocation: [number, number] | null;
-  allTasksViewDefinition: { [key: string]: unknown };
-  autoGenerateUtilityInvoicesMinimumAmount: number | null;
-  autoPrintIdentityDocumentScanOnLink: boolean;
-  autoPrintInvoiceOnPaid: boolean;
-  cashPaymentMaxAmount: number;
-  customerPortalEnabled: boolean;
-  defaultCountry: string;
-  defaultManualBankTransferReminder: boolean;
-  emailFrom: string | null;
-  featureFlags: {
-    lprAccessMethods: boolean;
-    nfcAccessMethods: boolean;
-    pinCodeAccessMethods: boolean;
-    qrCodeAccessMethods: boolean;
-    sendRealEmailsOutsideProduction: boolean;
-  };
-  headerColor: string;
-  invoiceDueDateDays: number;
-  invoiceItemsPerPage: number;
-  invoicePdfShowGeneralTerms: boolean;
-  invoicePrintTimingByChannel: GetOrganizationSettingsInvoicePrintTimingByChannel;
-  invoiceShowLineItemTaxDropdown: boolean;
-  invoiceShowTaxTable: boolean;
-  lprExitGraceDays: number;
-  lprExitGraceEnabled: boolean;
-  mapBearing: number;
-  mapCenter: [number, number];
-  nativeDeviceSounds: {
-    batteryLow?: string;
-    birthday?: string;
-    invoicePaid?: string;
-    nfcFail?: string;
-    nfcSuccess?: string;
-    pdfReceived?: string;
-    updateComplete?: string;
-  };
-  nfcTopUpProductId: string | null;
-  occupationRentPeriods: {
-    label?: string;
-    monthCount: number;
-    roundToNextPeriod?: boolean;
-    startMonth: number;
-  }[];
-  openingHoursSchedule: GetOrganizationSettingsOpeningHoursSchedule;
-  pdfPrintingEnabled: boolean;
-  posTopUpMaxAmount: number;
-  primaryColor: string;
-  printCutoffSchedule: GetOrganizationSettingsPrintCutoffSchedule;
-  printerIp: string | null;
-  printingPausedUntil: string | null;
-  secondaryColor: string;
-  showOthersPaymentMethod: boolean;
-  storeIdentityDocumentScanConnectorPackage: boolean;
-  terrainTariffFormula: string;
-  thermalPrinterIp: string | null;
-  thermalPrinterPaperWidthMm: 58 | 80;
-  timeZone: string;
-  validTaxPercentages: number[];
-  walletPassBackgroundFocusX: number;
-  walletPassBackgroundFocusY: number;
-  walletPassBackgroundRevision: number;
-  walletPassBackgroundS3Bucket: string | null;
-  walletPassBackgroundS3Key: string | null;
-};
-
-export type GetOrganizationSettingsInvoicePrintTimingByChannel = {
-  BANK_TRANSFER: "cutoff" | "immediate" | "off";
-  MANDATE: "cutoff" | "immediate" | "off";
-  MANUAL: "cutoff" | "immediate" | "off";
-  ONLINE: "cutoff" | "immediate" | "off";
-  TERMINAL: "cutoff" | "immediate" | "off";
-};
-
-export type GetOrganizationSettingsOpeningHoursSchedule = {
-  exceptions: {
-    blocks: {
-      endMinutes: number;
-      startMinutes: number;
-    }[];
-    from: string;
-    until: string;
-  }[];
-  periods: OpeningHoursSchedulePeriods[];
-  weekdays: OpeningHoursScheduleWeekdays;
-};
-
-export type GetOrganizationSettingsPrintCutoffSchedule = {
-  friday: number[];
-  monday: number[];
-  saturday: number[];
-  sunday: number[];
-  thursday: number[];
-  tuesday: number[];
-  wednesday: number[];
-};
-
 export type IdentityDocumentScan = {
   backPageS3Key: string | null;
   birthDate: string | null;
@@ -5319,7 +5319,7 @@ export type IdentityDocumentScanWithRelations = {
   surname: string | null;
 };
 
-export type ImportXlsx = {
+export type ImportMeters = {
   created: number;
   errors: {
     error: string;
@@ -6639,7 +6639,7 @@ export type NfcTagTransaction = {
   actorId: string;
   actorType: "APP" | "CONTROLLER" | "SYSTEM" | "USER";
   amount: number;
-  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | null;
+  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   cardBalanceAfter: number | null;
   cardBalanceBefore: number | null;
   confirmedAt: string | null;
@@ -6667,7 +6667,7 @@ export type NfcTagTransactionWithControllerAndNfcTag = {
   actorId: string;
   actorType: "APP" | "CONTROLLER" | "SYSTEM" | "USER";
   amount: number;
-  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | null;
+  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   cardBalanceAfter: number | null;
   cardBalanceBefore: number | null;
   confirmedAt: string | null;
@@ -6816,7 +6816,7 @@ export type NfcTapResult = {
   balance: number;
   expiresAt: string | null;
   projectedBalance: number;
-  rejectReason?: "insufficient_balance" | "no_customer";
+  rejectReason?: "insufficient_balance" | "no_customer" | "not_allowed_here" | "tag_blocked" | "tag_expired" | "tag_not_provisioned" | "tag_not_yet_active" | "wrong_credential";
   requiresCardWrite: boolean;
   status: "cancelled" | "committed" | "expired" | "pending";
   tag?: string;
@@ -7896,7 +7896,7 @@ export type PrintQueueJobWithRelations = {
   updatedAt: string;
 };
 
-export type PrintQueueJobWithRelationsForCancelPrintQueueJob = {
+export type PrintQueueJobWithRelationsForCancel = {
   accessMethod?: {
     autoConvertToLpr: boolean;
     brand: string | null;
@@ -10486,6 +10486,14 @@ export type OrganizationsGetResponse = {
   updatedAt: string;
 } | null;
 
+export type OrganizationsUsersAddResponse = {
+  id: string;
+  notificationPreferences: unknown;
+  organizationId: string;
+  permissions: string[];
+  userId: string;
+};
+
 export type OrgsListResponse = never[];
 
 export type OrganizationProfileGetResponse = {
@@ -10564,12 +10572,12 @@ export type OrganizationProfileUpdateResponse = {
   website: string | null;
 };
 
-export type OrganizationProfileUploadAssetBody = {
+export type OrganizationProfileAssetsUploadBody = {
   /** Accepted types: image/jpeg, image/png, image/webp, image/svg+xml. */
   file: FileInput | Blob;
 };
 
-export type OrganizationProfileUploadAssetResponse = {
+export type OrganizationProfileAssetsUploadResponse = {
   id: string;
   name: string;
   legalName: string | null;
@@ -10593,7 +10601,7 @@ export type OrganizationProfileUploadAssetResponse = {
   website: string | null;
 };
 
-export type OrganizationProfileRemoveAssetResponse = {
+export type OrganizationProfileAssetsDeleteResponse = {
   id: string;
   name: string;
   legalName: string | null;
@@ -10617,15 +10625,7 @@ export type OrganizationProfileRemoveAssetResponse = {
   website: string | null;
 };
 
-export type OrganizationUsersAssignToResponse = {
-  id: string;
-  notificationPreferences: unknown;
-  organizationId: string;
-  permissions: string[];
-  userId: string;
-};
-
-export type AccountMeResponse = {
+export type AccountGetResponse = {
   session: {
     createdAt: string;
     expiresAt: string;
@@ -10660,7 +10660,7 @@ export type AccountUpdatePhoneBody = {
   phone: string | null;
 };
 
-export type AccountSettingsResponse = {
+export type AccountGetSettingsResponse = {
   showLedgerInProductSelect: boolean;
 };
 
@@ -10679,7 +10679,7 @@ export type AccountGetUserResponse = {
   image: string | null;
 } | null;
 
-export type AccountListSessionsResponse = {
+export type AccountSessionsListResponse = {
   id: string;
   expiresAt: string;
   createdAt: string;
@@ -10710,11 +10710,11 @@ export type AccountListSessionsResponse = {
   } | null;
 }[];
 
-export type AccountRevokeSessionBody = {
+export type AccountSessionsRevokeBody = {
   id: string;
 };
 
-export type AccountRevokeSessionResponse = {
+export type AccountSessionsRevokeResponse = {
   status: true;
 };
 
@@ -10836,7 +10836,15 @@ export type MembersGetMyPermissionsResponse = {
   permissions: string[];
 };
 
-export type MembersListMembershipsQuery = {
+export type MembersGetUsersResponse = {
+  id: string;
+  name: string | null;
+  email: string | null;
+  image: string | null;
+  phone: string | null;
+}[];
+
+export type MembersMembershipsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -10868,7 +10876,7 @@ export type MembersListMembershipsQuery = {
   notificationPreferences?: { [key: string]: unknown };
 };
 
-export type MembersListMembershipsResponse = {
+export type MembersMembershipsListResponse = {
   items: {
     id: string;
     notificationPreferences: unknown;
@@ -10926,7 +10934,7 @@ export type MembersListMembershipsResponse = {
   meta: PaginationMeta;
 };
 
-export type MembersListMembershipsItem = {
+export type MembersMembershipsListItem = {
   id: string;
   notificationPreferences: unknown;
   /** Only in the response when the request has `include=organization`. */
@@ -10981,15 +10989,20 @@ export type MembersListMembershipsItem = {
   userId: string;
 };
 
-export type MembersGetUsersResponse = {
+export type MembersMembershipsDeleteResponse = {
   id: string;
-  name: string | null;
-  email: string | null;
-  image: string | null;
-  phone: string | null;
-}[];
+};
 
-export type MembersListInvitationsResponse = {
+export type MembersMembershipsUpdatePermissionsBody = {
+  permissions?: string[];
+};
+
+export type MembersMembershipsUpdatePermissionsResponse = {
+  id: string;
+  permissions: string[];
+};
+
+export type MembersInvitationsListResponse = {
   createdAt: string;
   email: string;
   id: string;
@@ -11003,30 +11016,17 @@ export type MembersListInvitationsResponse = {
   permissions: string[];
 }[];
 
-export type MembersInviteBody = {
+export type MembersInvitationsCreateBody = {
   email: string;
   permissions?: string[];
 };
 
-export type MembersInviteResponse = {
+export type MembersInvitationsCreateResponse = {
   status: "added" | "invited";
 };
 
-export type MembersDeleteInvitationResponse = {
+export type MembersInvitationsDeleteResponse = {
   id: string;
-};
-
-export type MembersDeleteMembershipResponse = {
-  id: string;
-};
-
-export type MembersUpdateMembershipPermissionsBody = {
-  permissions?: string[];
-};
-
-export type MembersUpdateMembershipPermissionsResponse = {
-  id: string;
-  permissions: string[];
 };
 
 export type TerrainsListQuery = {
@@ -12361,7 +12361,7 @@ export type TerrainsExportMapPdfBody = {
   mapImage: FileInput | Blob;
 };
 
-export type TerrainsImportXlsxBody = {
+export type TerrainsImportBody = {
   /** Accepted types: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, application/octet-stream. */
   file: FileInput | Blob;
 };
@@ -12729,40 +12729,6 @@ export type TerrainTypesUpdateBody = {
   description?: string | null;
   color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
 };
-
-export type TasksListSharesQuery = {
-  viewId?: string;
-};
-
-export type TasksListSharesResponse = TaskShareLink[];
-
-export type TasksCreateShareBody = {
-  viewId?: string;
-  kind: "ICS" | "PAGE";
-  filter?: {
-    match?: "all" | "any";
-    conditions?: {
-      field: "status" | "priority" | "assignee" | "label" | "customer" | "view" | "entity" | "dueDate" | "createdAt" | "text" | "parent" | "blocked";
-      operator: "in" | "notIn" | "isEmpty" | "isNotEmpty" | "contains" | "notContains" | "between" | "relative";
-      values?: string[];
-      value?: string;
-      from?: string;
-      to?: string;
-      preset?: "overdue" | "today" | "tomorrow" | "thisWeek" | "nextWeek" | "thisMonth" | "past" | "future";
-    }[];
-  };
-};
-
-export type TasksListTimeEntriesResponse = TaskTimeEntryWithUser[];
-
-export type TasksCreateTimeEntryBody = {
-  minutes: number;
-  seconds?: number;
-  spentOn: string;
-  note?: string | null;
-};
-
-export type TasksListTimeTrackersResponse = TaskTimeTrackerWithUser[];
 
 export type TasksSyncTimeTrackerBody = {
   taskId: string;
@@ -13254,7 +13220,7 @@ export type TasksCreateBody = {
   productIds?: string[];
 };
 
-export type TasksListOpenEntityQuery = {
+export type TasksListOpenQuery = {
   customerId?: string;
   terrainId?: string;
   meterId?: string;
@@ -13263,7 +13229,7 @@ export type TasksListOpenEntityQuery = {
   productId?: string;
 };
 
-export type TasksListOpenEntityResponse = TaskWithRelations[];
+export type TasksListOpenResponse = TaskWithRelations[];
 
 export type TasksListAssignedQuery = {
   assigneeId?: string;
@@ -13275,10 +13241,6 @@ export type TasksListAssignedQuery = {
 export type TasksListAssignedResponse = TaskWithRelations[];
 
 export type TasksReorderAssignedBody = {
-  orderedIds: string[];
-};
-
-export type TasksReorderSubBody = {
   orderedIds: string[];
 };
 
@@ -13527,8 +13489,46 @@ export type TasksMoveBody = {
 
 export type TasksGetPdfResponse = string;
 
-export type TasksSendPdfToPrinterBody = {
+export type TasksPrintPdfBody = {
   printer: "a4" | "pos";
+};
+
+export type TasksSharesListQuery = {
+  viewId?: string;
+};
+
+export type TasksSharesListResponse = TaskShareLink[];
+
+export type TasksSharesCreateBody = {
+  viewId?: string;
+  kind: "ICS" | "PAGE";
+  filter?: {
+    match?: "all" | "any";
+    conditions?: {
+      field: "status" | "priority" | "assignee" | "label" | "customer" | "view" | "entity" | "dueDate" | "createdAt" | "text" | "parent" | "blocked";
+      operator: "in" | "notIn" | "isEmpty" | "isNotEmpty" | "contains" | "notContains" | "between" | "relative";
+      values?: string[];
+      value?: string;
+      from?: string;
+      to?: string;
+      preset?: "overdue" | "today" | "tomorrow" | "thisWeek" | "nextWeek" | "thisMonth" | "past" | "future";
+    }[];
+  };
+};
+
+export type TasksTimeEntriesListResponse = TaskTimeEntryWithUser[];
+
+export type TasksTimeEntriesCreateBody = {
+  minutes: number;
+  seconds?: number;
+  spentOn: string;
+  note?: string | null;
+};
+
+export type TasksTimeTrackersListResponse = TaskTimeTrackerWithUser[];
+
+export type TasksSubtasksReorderBody = {
+  orderedIds: string[];
 };
 
 export type TaskViewsListFollowedResponse = string[];
@@ -13822,36 +13822,6 @@ export type TaskViewsSetFavoriteResponse = {
   updatedAt: string;
 } | null;
 
-export type TaskViewsReplaceAllTasksViewBody = {
-  definition: {
-    version?: 1;
-    filter?: {
-      match?: "all" | "any";
-      conditions?: {
-        field: "status" | "priority" | "assignee" | "label" | "customer" | "view" | "entity" | "dueDate" | "createdAt" | "text" | "parent" | "blocked";
-        operator: "in" | "notIn" | "isEmpty" | "isNotEmpty" | "contains" | "notContains" | "between" | "relative";
-        values?: string[];
-        value?: string;
-        from?: string;
-        to?: string;
-        preset?: "overdue" | "today" | "tomorrow" | "thisWeek" | "nextWeek" | "thisMonth" | "past" | "future";
-      }[];
-    };
-    groupBy?: "NONE" | "MANUAL" | "STATUS" | "PRIORITY" | "ASSIGNEE" | "LABEL" | "CUSTOMER" | "DUE_DATE";
-    lanes?: {
-      id: string;
-      name: string;
-      color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone" | null;
-    }[];
-    sortBy?: "MANUAL" | "dueDate" | "priority" | "status" | "name" | "createdAt" | "updatedAt";
-    sortDir?: "asc" | "desc";
-    layout?: "TABLE" | "BOARD" | "CALENDAR";
-    columns?: ("name" | "status" | "priority" | "dueDate" | "views" | "assignees" | "links" | "labels")[];
-    showUnassigned?: boolean;
-    showCompleted?: "all" | "none" | "1d" | "7d" | "30d";
-  };
-};
-
 export type TaskViewsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("sharedWith" | "sharedWithGroups" | "owner" | "tasks" | "userStates" | "shares" | "follows" | "eventLogs" | "auditLogs")[];
@@ -13895,7 +13865,45 @@ export type TaskViewsUpdateBody = {
   };
 };
 
-export type TaskViewsListTaskGroupsQuery = {
+export type TaskViewsReorderBody = {
+  orderedIds: string[];
+};
+
+export type TaskViewsDuplicateBody = {
+  name: string;
+};
+
+export type TaskViewsAllTasksUpdateBody = {
+  definition: {
+    version?: 1;
+    filter?: {
+      match?: "all" | "any";
+      conditions?: {
+        field: "status" | "priority" | "assignee" | "label" | "customer" | "view" | "entity" | "dueDate" | "createdAt" | "text" | "parent" | "blocked";
+        operator: "in" | "notIn" | "isEmpty" | "isNotEmpty" | "contains" | "notContains" | "between" | "relative";
+        values?: string[];
+        value?: string;
+        from?: string;
+        to?: string;
+        preset?: "overdue" | "today" | "tomorrow" | "thisWeek" | "nextWeek" | "thisMonth" | "past" | "future";
+      }[];
+    };
+    groupBy?: "NONE" | "MANUAL" | "STATUS" | "PRIORITY" | "ASSIGNEE" | "LABEL" | "CUSTOMER" | "DUE_DATE";
+    lanes?: {
+      id: string;
+      name: string;
+      color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone" | null;
+    }[];
+    sortBy?: "MANUAL" | "dueDate" | "priority" | "status" | "name" | "createdAt" | "updatedAt";
+    sortDir?: "asc" | "desc";
+    layout?: "TABLE" | "BOARD" | "CALENDAR";
+    columns?: ("name" | "status" | "priority" | "dueDate" | "views" | "assignees" | "links" | "labels")[];
+    showUnassigned?: boolean;
+    showCompleted?: "all" | "none" | "1d" | "7d" | "30d";
+  };
+};
+
+export type TaskViewsGroupsListQuery = {
   viewId?: string;
   definition?: {
     version?: 1;
@@ -13935,7 +13943,7 @@ export type TaskViewsListTaskGroupsQuery = {
   dueTo?: string;
 };
 
-export type TaskViewsListTaskGroupsResponse = {
+export type TaskViewsGroupsListResponse = {
   definition: GetAllTasksViewDefinition;
   groups: {
     color: string | null;
@@ -13991,19 +13999,11 @@ export type TaskViewsListTaskGroupsResponse = {
   } | null;
 };
 
-export type TaskViewsReorderBody = {
-  orderedIds: string[];
-};
-
-export type TaskViewsDuplicateBody = {
-  name: string;
-};
-
-export type TaskViewsAddTasksToBody = {
+export type TaskViewsTasksAddBody = {
   taskIds: string[];
 };
 
-export type TaskViewsRemoveTasksFromBody = {
+export type TaskViewsTasksRemoveBody = {
   taskIds: string[];
 };
 
@@ -14413,7 +14413,7 @@ export type TaskActionsChooseBody = {
   note?: string;
 };
 
-export type TaskLabelsListLabelsQuery = {
+export type TaskLabelsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -14497,7 +14497,7 @@ export type TaskLabelsListLabelsQuery = {
   search?: string;
 };
 
-export type TaskLabelsListLabelsResponse = {
+export type TaskLabelsListResponse = {
   items: {
     color: string;
     createdAt: string;
@@ -14510,7 +14510,7 @@ export type TaskLabelsListLabelsResponse = {
   meta: PaginationMeta;
 };
 
-export type TaskLabelsListLabelsItem = {
+export type TaskLabelsListItem = {
   color: string;
   createdAt: string;
   description: string | null;
@@ -14520,14 +14520,14 @@ export type TaskLabelsListLabelsItem = {
   updatedAt: string;
 };
 
-export type TaskLabelsCreateLabelBody = {
+export type TaskLabelsCreateBody = {
   name: string;
   description?: string | null;
   color: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
   targetDays?: number | null;
 };
 
-export type TaskLabelsCreateLabelResponse = {
+export type TaskLabelsCreateResponse = {
   color: string;
   createdAt: string;
   description: string | null;
@@ -14537,7 +14537,7 @@ export type TaskLabelsCreateLabelResponse = {
   updatedAt: string;
 };
 
-export type TaskLabelsGetLabelResponse = {
+export type TaskLabelsGetResponse = {
   color: string;
   createdAt: string;
   description: string | null;
@@ -14547,7 +14547,7 @@ export type TaskLabelsGetLabelResponse = {
   updatedAt: string;
 };
 
-export type TaskLabelsDeleteLabelResponse = {
+export type TaskLabelsDeleteResponse = {
   color: string;
   createdAt: string;
   description: string | null;
@@ -14557,14 +14557,14 @@ export type TaskLabelsDeleteLabelResponse = {
   updatedAt: string;
 };
 
-export type TaskLabelsUpdateLabelBody = {
+export type TaskLabelsUpdateBody = {
   name?: string;
   description?: string | null;
   color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
   targetDays?: number | null;
 };
 
-export type TaskLabelsUpdateLabelResponse = {
+export type TaskLabelsUpdateResponse = {
   color: string;
   createdAt: string;
   description: string | null;
@@ -14716,14 +14716,24 @@ export type StaffGroupsUpdateBody = {
   permissionOverrides?: { [key: string]: "allow" | "deny" };
 };
 
-export type CustomFieldsListDefinitionsQuery = {
+export type CustomFieldsResolveReferencesQuery = {
+  target: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "INVOICE" | "RESERVATION" | "PAYMENT_REPORT" | "VOIP_CALL" | "CONTACT" | "PRODUCT" | "METER_CABINET" | "PAYMENT" | "DOCUMENT" | "NFC_TAG" | "ACCESS_METHOD";
+  ids: string[] | string;
+};
+
+export type CustomFieldsResolveReferencesResponse = {
+  id: string;
+  label: string | null;
+}[];
+
+export type CustomFieldsDefinitionsListQuery = {
   entity?: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD";
   scope?: "visible" | "all";
 };
 
-export type CustomFieldsListDefinitionsResponse = (CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean)[];
+export type CustomFieldsDefinitionsListResponse = (CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean)[];
 
-export type CustomFieldsCreateDefinitionBody = {
+export type CustomFieldsDefinitionsCreateBody = {
   entity: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD";
   definition: {
     key: string;
@@ -15922,13 +15932,13 @@ export type CustomFieldsCreateDefinitionBody = {
   };
 };
 
-export type CustomFieldsCreateDefinitionResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
+export type CustomFieldsDefinitionsCreateResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
 
-export type CustomFieldsDeleteDefinitionResponse = {
+export type CustomFieldsDefinitionsDeleteResponse = {
   id: string;
 };
 
-export type CustomFieldsUpdateDefinitionBody = {
+export type CustomFieldsDefinitionsUpdateBody = {
   definition: {
     key: string;
     label: string;
@@ -17126,9 +17136,9 @@ export type CustomFieldsUpdateDefinitionBody = {
   };
 };
 
-export type CustomFieldsUpdateDefinitionResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
+export type CustomFieldsDefinitionsUpdateResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
 
-export type CustomFieldsPreviewDefinitionTypeConversionQuery = {
+export type CustomFieldsDefinitionsPreviewConversionQuery = {
   memberPath?: string;
   type: "TEXT" | "LONG_TEXT" | "NUMBER" | "CURRENCY" | "BOOLEAN" | "DATE" | "SELECT" | "MULTI_SELECT" | "REFERENCE" | "GROUP" | "LIST" | "FILE" | "JSON";
   enumId?: string;
@@ -17136,7 +17146,7 @@ export type CustomFieldsPreviewDefinitionTypeConversionQuery = {
   createEnumFromValues?: boolean;
 };
 
-export type CustomFieldsPreviewDefinitionTypeConversionResponse = {
+export type CustomFieldsDefinitionsPreviewConversionResponse = {
   converted: number;
   dependents: {
     id: string;
@@ -17156,7 +17166,7 @@ export type CustomFieldsPreviewDefinitionTypeConversionResponse = {
   unchanged: number;
 };
 
-export type CustomFieldsConvertDefinitionTypeBody = {
+export type CustomFieldsDefinitionsConvertBody = {
   memberPath?: string;
   type: "TEXT" | "LONG_TEXT" | "NUMBER" | "CURRENCY" | "BOOLEAN" | "DATE" | "SELECT" | "MULTI_SELECT" | "REFERENCE" | "GROUP" | "LIST" | "FILE" | "JSON";
   enumId?: string;
@@ -17164,28 +17174,18 @@ export type CustomFieldsConvertDefinitionTypeBody = {
   clearUnconvertible?: boolean;
 };
 
-export type CustomFieldsConvertDefinitionTypeResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
+export type CustomFieldsDefinitionsConvertResponse = CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean;
 
-export type CustomFieldsReorderDefinitionsBody = {
+export type CustomFieldsDefinitionsReorderBody = {
   entity: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD";
   ids: string[];
 };
 
-export type CustomFieldsReorderDefinitionsResponse = (CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean)[];
+export type CustomFieldsDefinitionsReorderResponse = (CustomFieldDefinitionFile | CustomFieldDefinitionGroup | CustomFieldDefinitionReference | CustomFieldDefinitionNumber | CustomFieldDefinitionMultiSelect | CustomFieldDefinitionSelect | CustomFieldDefinitionList | CustomFieldDefinitionLongText | CustomFieldDefinitionText | CustomFieldDefinitionCurrency | CustomFieldDefinitionDate | CustomFieldDefinitionJson | CustomFieldDefinitionBoolean)[];
 
-export type CustomFieldsResolveReferencesQuery = {
-  target: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "INVOICE" | "RESERVATION" | "PAYMENT_REPORT" | "VOIP_CALL" | "CONTACT" | "PRODUCT" | "METER_CABINET" | "PAYMENT" | "DOCUMENT" | "NFC_TAG" | "ACCESS_METHOD";
-  ids: string[] | string;
-};
+export type CustomFieldsEnumsListResponse = CustomEnumWithOptions[];
 
-export type CustomFieldsResolveReferencesResponse = {
-  id: string;
-  label: string | null;
-}[];
-
-export type CustomFieldsListCustomEnumsResponse = CustomEnumWithOptions[];
-
-export type CustomFieldsCreateCustomEnumBody = {
+export type CustomFieldsEnumsCreateBody = {
   key: string;
   label: string;
   description?: string | null;
@@ -17196,11 +17196,11 @@ export type CustomFieldsCreateCustomEnumBody = {
   }[];
 };
 
-export type CustomFieldsDeleteCustomEnumResponse = {
+export type CustomFieldsEnumsDeleteResponse = {
   id: string;
 };
 
-export type CustomFieldsUpdateCustomEnumBody = {
+export type CustomFieldsEnumsUpdateBody = {
   label: string;
   description?: string | null;
   options: {
@@ -17266,17 +17266,17 @@ export type ScimSetDirectoryGroupDetailsResponse = {
   updated: number;
 };
 
-export type ScimGetEntraSetupRunResponse = {
+export type ScimSetupGetResponse = {
   apiUrl?: string;
   publicAccessToken: string;
   runId: string;
 } | null;
 
-export type ScimStartEntraSetupBody = {
+export type ScimSetupStartBody = {
   accessToken: string;
 };
 
-export type ScimStartEntraSetupResponse = {
+export type ScimSetupStartResponse = {
   apiUrl?: string;
   publicAccessToken: string;
   runId: string;
@@ -17457,11 +17457,11 @@ export type NfcTagsGetByUidQuery = {
   include?: ("authorizedGroups" | "customer" | "transactions" | "physicalCheckReceipts" | "walletPasses" | "eventLogs" | "auditLogs")[];
 };
 
-export type NfcTagsGetNfcCardKeyBody = {
+export type NfcTagsGetCardKeyBody = {
   uid: string;
 };
 
-export type NfcTagsGetNfcCardKeyResponse = {
+export type NfcTagsGetCardKeyResponse = {
   uid: string;
   keyScheme: "tillor-ulc-v1";
   keyVersion: number;
@@ -17505,7 +17505,7 @@ export type NfcTagsUnprovisionResponse = {
   alreadyUnprovisioned: boolean;
 };
 
-export type NfcTagsReserveNfcTapBody = {
+export type NfcTagsReserveTapBody = {
   transactionId?: string;
   tapId: string;
   tag: string;
@@ -17517,7 +17517,7 @@ export type NfcTagsReserveNfcTapBody = {
   description?: string | null;
 };
 
-export type NfcTagsReportNfcPhysicalCheckBody = {
+export type NfcTagsReportPhysicalCheckBody = {
   checkId: string;
   tag: string;
   physicalBalance: number;
@@ -17528,14 +17528,14 @@ export type NfcTagsReportNfcPhysicalCheckBody = {
   ndefUrl?: string | null;
 };
 
-export type NfcTagsReportNfcPhysicalCheckResponse = {
+export type NfcTagsReportPhysicalCheckResponse = {
   balance: number;
   physicalBalance: number | null;
   physicalCheckedAt: string | null;
   personalUrl: string;
 };
 
-export type NfcTagsConfirmNfcTapBody = {
+export type NfcTagsConfirmTapBody = {
   transactionId?: string;
   tapId?: string;
   tag?: string;
@@ -17551,7 +17551,7 @@ export type NfcTagsSendLowBalanceNotificationResponse = {
   success: boolean;
 };
 
-export type NfcTagsGeneratePersonalUrlResponse = string;
+export type NfcTagsCreatePersonalUrlResponse = string;
 
 export type NfcTagsGetCardLinkResponse = {
   personalUrl: string | null;
@@ -17564,7 +17564,11 @@ export type NfcTagsGetQuery = {
   include?: ("authorizedGroups" | "customer" | "transactions" | "physicalCheckReceipts" | "walletPasses" | "eventLogs" | "auditLogs")[];
 };
 
-export type NfcTagsUnassignFromCustomerResponse = {
+export type NfcTagsAssignToCustomerResponse = {
+  success: boolean;
+};
+
+export type NfcTagsUnassignResponse = {
   success: boolean;
 };
 
@@ -17590,14 +17594,6 @@ export type NfcTagsUpdateAuthorizedGroupsBody = {
 
 export type NfcTagsSetBlockedBody = {
   blocked: boolean;
-};
-
-export type NfcTagsCreatePosTopUpBody = {
-  topupId: string;
-  nfcTagId: string;
-  amount: number;
-  method: "CASH" | "TERMINAL";
-  installationId?: string;
 };
 
 export type NfcTagsCreateTopUpInvoiceBody = {
@@ -17644,10 +17640,62 @@ export type NfcTagsCreateTopUpInvoiceResponse = {
   paymentLink: string;
 };
 
-export type NfcTagsNfcTagSelfServiceSetBlockedBody = {
+export type NfcTagsSetSelfServiceBlockedBody = {
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   blocked?: boolean;
   verificationCode: string;
+};
+
+export type NfcTagsPosTopUpsCreateBody = {
+  topupId: string;
+  nfcTagId: string;
+  amount: number;
+  method: "CASH" | "TERMINAL";
+  installationId?: string;
+};
+
+export type NfcTagsWalletPassGetStatusResponse = {
+  apple: {
+    enabled: boolean;
+  };
+  google: {
+    enabled: boolean;
+  };
+};
+
+export type NfcTagsWalletPassListLinksResponse = {
+  personalUrl: string;
+  appleUrl: string | null;
+  googleUrl: string | null;
+};
+
+export type NfcTagsWalletPassGetActivityResponse = {
+  google: {
+    saved: boolean | null;
+    lastSavedAt: string | null;
+    lastDeletedAt: string | null;
+    saveCount: number;
+    deleteCount: number;
+  } | null;
+  apple: {
+    activeDevices: number;
+    lastRegisteredAt: string | null;
+    lastUnregisteredAt: string | null;
+  } | null;
+  addedFrom: {
+    platform: string | null;
+    osVersion: string | null;
+    brand: string | null;
+    model: string | null;
+    browser: string | null;
+    provider: "APPLE" | "GOOGLE";
+    occurredAt: string;
+  }[];
+  lastTap: {
+    occurredAt: string;
+    amount: number;
+    controllerName: string | null;
+  } | null;
 };
 
 export type CustomerNfcTagsListQuery = {
@@ -17814,10 +17862,6 @@ export type CustomerNfcTagsListQuery = {
   physicalUnchecked?: boolean;
 };
 
-export type NfcTagAssignAssignToCustomerResponse = {
-  success: boolean;
-};
-
 export type NfcTagTransactionsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
@@ -17844,9 +17888,9 @@ export type NfcTagTransactionsListQuery = {
     in?: ("PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED")[];
     notIn?: ("PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED")[];
   };
-  cancelReason?: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[] | {
-    in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[];
-    notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[];
+  cancelReason?: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[] | {
+    in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[];
+    notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[];
   };
   amount?: number | {
     or: {
@@ -18286,15 +18330,6 @@ export type NativeDevicesGetScreenshotResponse = {
   takenAt: string;
 } | null;
 
-export type NativeDevicesUploadSlideBody = {
-  /** Accepted types: image/jpeg, image/png, image/webp. */
-  file: FileInput | Blob;
-};
-
-export type NativeDevicesUploadSlideResponse = {
-  url: string;
-};
-
 export type NativeDevicesApplyConfigToSameKindResponse = NativeDevice[];
 
 export type NativeDevicesSendCommandBody = {
@@ -18304,6 +18339,15 @@ export type NativeDevicesSendCommandBody = {
 
 export type NativeDevicesSendCommandResponse = {
   success: true;
+};
+
+export type NativeDevicesSlidesUploadBody = {
+  /** Accepted types: image/jpeg, image/png, image/webp. */
+  file: FileInput | Blob;
+};
+
+export type NativeDevicesSlidesUploadResponse = {
+  url: string;
 };
 
 export type NativeDeviceSoundsGetResponse = {
@@ -18350,7 +18394,7 @@ export type RealtimeSubscribeQuery = {
   channel?: "events" | "controller-logs" | "controller-io";
 };
 
-export type CallsListVoipQuery = {
+export type CallsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -18469,17 +18513,17 @@ export type CallsListVoipQuery = {
   phoneNumber?: string;
 };
 
-export type CallsListVoipResponse = {
+export type CallsListResponse = {
   items: VoipCallWithRelations[];
   meta: PaginationMeta;
 };
 
-export type CallsInitiateBody = {
+export type CallsCreateBody = {
   from: string;
   to: string;
 };
 
-export type CallsGetVoipQuery = {
+export type CallsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[];
 };
@@ -18514,7 +18558,26 @@ export type InboxGetWebsiteEmbedResponse = {
   snippet: string;
 };
 
-export type InboxListThreadsQuery = {
+export type InboxGetChannelAvailabilityResponse = {
+  WHATSAPP: boolean;
+  MESSENGER: boolean;
+  INSTAGRAM: boolean;
+  WEBSITE: boolean;
+};
+
+export type InboxGetUnreadCountResponse = {
+  count: number;
+};
+
+export type InboxSyncMessengerConversationsResponse = {
+  scheduled: true;
+};
+
+export type InboxGetTranslationSettingsResponse = {
+  languageDetectionAvailable: boolean;
+};
+
+export type InboxThreadsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -18731,7 +18794,7 @@ export type InboxListThreadsQuery = {
   search?: string;
 };
 
-export type InboxListThreadsResponse = {
+export type InboxThreadsListResponse = {
   items: {
     aiAssistantMode: "AUTO" | "DISABLED" | "ENABLED";
     aiAssistantPausedUntil: string | null;
@@ -18791,7 +18854,7 @@ export type InboxListThreadsResponse = {
   meta: PaginationMeta;
 };
 
-export type InboxListThreadsItem = {
+export type InboxThreadsListItem = {
   aiAssistantMode: "AUTO" | "DISABLED" | "ENABLED";
   aiAssistantPausedUntil: string | null;
   channel: "INSTAGRAM" | "MESSENGER" | "WEBSITE" | "WHATSAPP";
@@ -18848,156 +18911,12 @@ export type InboxListThreadsItem = {
   updatedAt: string;
 };
 
-export type InboxListTagsQuery = {
-  page?: number;
-  /** Rows per page; a larger value returns 2500. */
-  limit?: number;
-  sortBy?: "id" | "name" | "color" | "aiCanApply" | "createdAt" | "updatedAt";
-  sortDir?: "asc" | "desc";
-  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("threads" | "eventLogs" | "auditLogs")[];
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  aiCanApply?: boolean;
-  createdAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  updatedAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  name?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  color?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasThreads?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasNoThreads?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasEventLogs?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasNoEventLogs?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasAuditLogs?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  hasNoAuditLogs?: boolean;
-  threadId?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  eventLogId?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  auditLogId?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-};
-
-export type InboxListTagsResponse = {
-  items: {
-    aiCanApply: boolean;
-    /** Only in the response when the request has `include=auditLogs`. */
-    auditLogs?: AuditLog[];
-    color: string;
-    createdAt: string;
-    /** Only in the response when the request has `include=eventLogs`. */
-    eventLogs?: EventLog[];
-    id: string;
-    name: string;
-    /** Only in the response when the request has `include=threads`. */
-    threads?: InboxThread[];
-    updatedAt: string;
-  }[];
-  meta: PaginationMeta;
-};
-
-export type InboxListTagsItem = {
-  aiCanApply: boolean;
-  /** Only in the response when the request has `include=auditLogs`. */
-  auditLogs?: AuditLog[];
-  color: string;
-  createdAt: string;
-  /** Only in the response when the request has `include=eventLogs`. */
-  eventLogs?: EventLog[];
-  id: string;
-  name: string;
-  /** Only in the response when the request has `include=threads`. */
-  threads?: InboxThread[];
-  updatedAt: string;
-};
-
-export type InboxCreateTagBody = {
-  name: string;
-  color: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
-  aiCanApply?: boolean;
-};
-
-export type InboxCreateTagResponse = {
-  aiCanApply: boolean;
-  color: string;
-  createdAt: string;
-  id: string;
-  name: string;
-  updatedAt: string;
-};
-
-export type InboxGetTagQuery = {
-  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("threads" | "eventLogs" | "auditLogs")[];
-};
-
-export type InboxGetTagResponse = {
-  aiCanApply: boolean;
-  color: string;
-  createdAt: string;
-  id: string;
-  name: string;
-  updatedAt: string;
-};
-
-export type InboxUpdateTagBody = {
-  name?: string;
-  color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
-  aiCanApply?: boolean;
-};
-
-export type InboxUpdateTagResponse = {
-  aiCanApply: boolean;
-  color: string;
-  createdAt: string;
-  id: string;
-  name: string;
-  updatedAt: string;
-};
-
-export type InboxGetThreadQuery = {
+export type InboxThreadsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
 };
 
-export type InboxGetThreadResponse = {
+export type InboxThreadsGetResponse = {
   aiAssistantMode: "AUTO" | "DISABLED" | "ENABLED";
   aiAssistantPausedUntil: string | null;
   channel: "INSTAGRAM" | "MESSENGER" | "WEBSITE" | "WHATSAPP";
@@ -19062,23 +18981,113 @@ export type InboxGetThreadResponse = {
   whatsAppOutOfWindowTemplateStatus?: "approved" | "pending" | "unavailable";
 };
 
-export type InboxUpdateThreadBody = {
+export type InboxThreadsUpdateBody = {
   hasUnread?: boolean;
   aiAssistantMode?: "AUTO" | "ENABLED" | "DISABLED";
   tagIds?: string[];
 };
 
-export type InboxGetThreadParticipantProfileQuery = {
+export type InboxThreadsGetParticipantProfileQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
 };
 
-export type InboxGetThreadParticipantProfileResponse = {
+export type InboxThreadsGetParticipantProfileResponse = {
   username: string | null;
   profileUrl: string | null;
 };
 
-export type InboxListThreadMessagesQuery = {
+export type InboxThreadsGetParticipantAvatarQuery = {
+  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+};
+
+export type InboxThreadsMarkAllReadBody = { [key: string]: unknown };
+
+export type InboxThreadsMarkAllReadResponse = {
+  updatedCount: number;
+};
+
+export type InboxThreadsSignalTypingBody = {
+  threadId: string;
+  active: boolean;
+};
+
+export type InboxThreadsSignalTypingResponse = {
+  success: true;
+};
+
+export type InboxThreadsGetTypingQuery = {
+  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+};
+
+export type InboxThreadsGetTypingResponse = {
+  participantTyping: boolean;
+  staffTyping: boolean;
+  staffTypers: {
+    kind: "ai";
+  } | {
+    kind: "user";
+    userId: string;
+    name: string | null;
+    image: string | null;
+  }[];
+};
+
+export type InboxThreadsSyncResponse = {
+  scheduled: true;
+};
+
+export type InboxThreadsArchiveManyBody = {
+  ids: string[];
+};
+
+export type InboxThreadsArchiveManyResponse = {
+  updatedCount: number;
+};
+
+export type InboxThreadsUnarchiveManyBody = {
+  ids: string[];
+};
+
+export type InboxThreadsUnarchiveManyResponse = {
+  updatedCount: number;
+};
+
+export type InboxThreadsGenerateAiDraftReplyResponse = {
+  reply: string | null;
+  reason?: string;
+};
+
+export type InboxThreadsPreviewOutboundTranslationBody = {
+  body: string;
+};
+
+export type InboxThreadsPreviewOutboundTranslationResponse = {
+  needed: boolean;
+  sameLanguage: boolean;
+  sourceLocale: string;
+  targetLocale: string;
+  translatedBody: string | null;
+  sourceLanguageName: string;
+  targetLanguageName: string;
+};
+
+export type InboxThreadsEnsureTranslationsResponse = {
+  translatedCount: number;
+};
+
+export type InboxThreadsDetectLanguageResponse = {
+  translatedCount: number;
+  detectedLocales: string[];
+};
+
+export type InboxThreadsMarkInboundDeliveredResponse = {
+  ok: true;
+};
+
+export type InboxThreadsMessagesListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -19173,7 +19182,7 @@ export type InboxListThreadMessagesQuery = {
   hasNoSentByUser?: boolean;
 };
 
-export type InboxListThreadMessagesResponse = {
+export type InboxThreadsMessagesListResponse = {
   items: {
     /** Only in the response when the request has `include=attachments`. */
     attachments?: {
@@ -19228,7 +19237,7 @@ export type InboxListThreadMessagesResponse = {
   meta: PaginationMeta;
 };
 
-export type InboxListThreadMessagesItem = {
+export type InboxThreadsMessagesListItem = {
   /** Only in the response when the request has `include=attachments`. */
   attachments?: {
     id: string;
@@ -19280,29 +19289,151 @@ export type InboxListThreadMessagesItem = {
   threadId: string;
 };
 
-export type InboxDownloadThreadParticipantAvatarQuery = {
+export type InboxTagsListQuery = {
+  page?: number;
+  /** Rows per page; a larger value returns 2500. */
+  limit?: number;
+  sortBy?: "id" | "name" | "color" | "aiCanApply" | "createdAt" | "updatedAt";
+  sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("threads" | "eventLogs" | "auditLogs")[];
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  aiCanApply?: boolean;
+  createdAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  updatedAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  name?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  color?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasThreads?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasNoThreads?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasEventLogs?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasNoEventLogs?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasAuditLogs?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasNoAuditLogs?: boolean;
+  threadId?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  eventLogId?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  auditLogId?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
 };
 
-export type InboxGetChannelAvailabilityResponse = {
-  WHATSAPP: boolean;
-  MESSENGER: boolean;
-  INSTAGRAM: boolean;
-  WEBSITE: boolean;
+export type InboxTagsListResponse = {
+  items: {
+    aiCanApply: boolean;
+    /** Only in the response when the request has `include=auditLogs`. */
+    auditLogs?: AuditLog[];
+    color: string;
+    createdAt: string;
+    /** Only in the response when the request has `include=eventLogs`. */
+    eventLogs?: EventLog[];
+    id: string;
+    name: string;
+    /** Only in the response when the request has `include=threads`. */
+    threads?: InboxThread[];
+    updatedAt: string;
+  }[];
+  meta: PaginationMeta;
 };
 
-export type InboxGetUnreadCountResponse = {
-  count: number;
+export type InboxTagsListItem = {
+  aiCanApply: boolean;
+  /** Only in the response when the request has `include=auditLogs`. */
+  auditLogs?: AuditLog[];
+  color: string;
+  createdAt: string;
+  /** Only in the response when the request has `include=eventLogs`. */
+  eventLogs?: EventLog[];
+  id: string;
+  name: string;
+  /** Only in the response when the request has `include=threads`. */
+  threads?: InboxThread[];
+  updatedAt: string;
 };
 
-export type InboxMarkAllThreadsReadBody = { [key: string]: unknown };
-
-export type InboxMarkAllThreadsReadResponse = {
-  updatedCount: number;
+export type InboxTagsCreateBody = {
+  name: string;
+  color: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
+  aiCanApply?: boolean;
 };
 
-export type InboxSendMessageBody = {
+export type InboxTagsCreateResponse = {
+  aiCanApply: boolean;
+  color: string;
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+};
+
+export type InboxTagsGetQuery = {
+  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
+  include?: ("threads" | "eventLogs" | "auditLogs")[];
+};
+
+export type InboxTagsGetResponse = {
+  aiCanApply: boolean;
+  color: string;
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+};
+
+export type InboxTagsUpdateBody = {
+  name?: string;
+  color?: "blue" | "sky" | "cyan" | "teal" | "emerald" | "green" | "lime" | "yellow" | "amber" | "orange" | "red" | "rose" | "pink" | "fuchsia" | "purple" | "violet" | "indigo" | "slate" | "gray" | "stone";
+  aiCanApply?: boolean;
+};
+
+export type InboxTagsUpdateResponse = {
+  aiCanApply: boolean;
+  color: string;
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+};
+
+export type InboxMessagesSendBody = {
   threadId: string;
   body?: string;
   attachmentIds?: string[];
@@ -19313,94 +19444,7 @@ export type InboxSendMessageBody = {
   targetLocale?: string;
 };
 
-export type InboxSignalTypingBody = {
-  threadId: string;
-  active: boolean;
-};
-
-export type InboxSignalTypingResponse = {
-  success: true;
-};
-
-export type InboxGetThreadTypingQuery = {
-  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
-};
-
-export type InboxGetThreadTypingResponse = {
-  participantTyping: boolean;
-  staffTyping: boolean;
-  staffTypers: {
-    kind: "ai";
-  } | {
-    kind: "user";
-    userId: string;
-    name: string | null;
-    image: string | null;
-  }[];
-};
-
-export type InboxSyncMessengerConversationsResponse = {
-  scheduled: true;
-};
-
-export type InboxSyncThreadResponse = {
-  scheduled: true;
-};
-
-export type InboxArchiveThreadsBody = {
-  ids: string[];
-};
-
-export type InboxArchiveThreadsResponse = {
-  updatedCount: number;
-};
-
-export type InboxUnarchiveThreadsBody = {
-  ids: string[];
-};
-
-export type InboxUnarchiveThreadsResponse = {
-  updatedCount: number;
-};
-
-export type InboxGenerateAiDraftReplyResponse = {
-  reply: string | null;
-  reason?: string;
-};
-
-export type InboxPreviewOutboundTranslationBody = {
-  body: string;
-};
-
-export type InboxPreviewOutboundTranslationResponse = {
-  needed: boolean;
-  sameLanguage: boolean;
-  sourceLocale: string;
-  targetLocale: string;
-  translatedBody: string | null;
-  sourceLanguageName: string;
-  targetLanguageName: string;
-};
-
-export type InboxEnsureThreadTranslationsResponse = {
-  translatedCount: number;
-};
-
-export type InboxGetTranslationSettingsResponse = {
-  languageDetectionAvailable: boolean;
-};
-
-export type InboxRedetectThreadLanguageResponse = {
-  translatedCount: number;
-  detectedLocales: string[];
-};
-
-export type InboxMarkThreadInboundDeliveredResponse = {
-  ok: true;
-};
-
-export type InboxEditMessageBody = {
+export type InboxMessagesUpdateBody = {
   body?: string;
   attachmentIds?: string[];
   translatedBody?: string;
@@ -20942,11 +20986,9 @@ export type CustomersSendInvoiceOverviewPdfToIpadResponse = {
   success: boolean;
 };
 
-export type CustomersExportResponse = {
+export type CustomersExportToAccountingResponse = {
   success: boolean;
 };
-
-export type CustomersListContactsResponse = Contact[];
 
 export type CustomersListGuardedLedgerBalancesResponse = {
   balance: number;
@@ -20988,7 +21030,7 @@ export type CustomersListLedgerAccountEntriesResponse = {
   total: number;
 };
 
-export type CustomersGetOustandingBalanceResponse = number;
+export type CustomersGetOutstandingBalanceResponse = number;
 
 export type CustomersGetProductsResponse = Product[];
 
@@ -21019,19 +21061,6 @@ export type CustomersListExtendOccupationCreditSourcesResponse = {
     startMonth: number;
   } | null;
 }[];
-
-export type CustomersListLedgerOpeningBalancesResponse = CustomerLedgerOpeningBalance[];
-
-export type CustomersCreateLedgerOpeningBalanceBody = {
-  ledger: number;
-  amount: number;
-  asOfDate: string;
-  reference: string;
-  note?: string | null;
-  ledgerBalanceOverride?: {
-    motivation: string;
-  };
-};
 
 export type CustomersListOutstandingConsumptionQuery = {
   page?: number;
@@ -21118,6 +21147,46 @@ export type CustomersInvoiceBookSendAndPrintResponse = {
   displayId: string;
   id: string;
 };
+
+export type CustomersContactsListResponse = Contact[];
+
+export type CustomersLedgerOpeningBalancesListResponse = CustomerLedgerOpeningBalance[];
+
+export type CustomersLedgerOpeningBalancesCreateBody = {
+  ledger: number;
+  amount: number;
+  asOfDate: string;
+  reference: string;
+  note?: string | null;
+  ledgerBalanceOverride?: {
+    motivation: string;
+  };
+};
+
+export type CustomersMetersGetOpenBatchResponse = {
+  closed: boolean;
+  consumption: number | null;
+  createdAt: string;
+  customerId: string;
+  endReading: {
+    createdAt: string;
+    createdById: string | null;
+    id: string;
+    metadata: unknown;
+    meterId: string;
+    readingAt: string;
+    updatedAt: string;
+    value: number;
+  } | null;
+  endReadingId: string | null;
+  id: string;
+  invoiceId: string | null;
+  invoiced: boolean;
+  meterId: string;
+  startReading: MeterReading;
+  startReadingId: string;
+  updatedAt: string;
+} | null;
 
 export type ContactsListQuery = {
   search?: string;
@@ -22076,7 +22145,7 @@ export type InvoicesGetResponse = {
   updatedAt: string;
 };
 
-export type InvoicesReplaceBody = {
+export type InvoicesUpdateBody = {
   note: string | null;
   items: {
     id?: string | null;
@@ -22101,11 +22170,11 @@ export type InvoicesReplaceBody = {
 
 export type InvoicesGetPdfResponse = string;
 
-export type InvoicesGeneratePersonalUrlBody = {
+export type InvoicesCreatePersonalUrlBody = {
   amount?: number;
 };
 
-export type InvoicesGeneratePersonalUrlResponse = string;
+export type InvoicesCreatePersonalUrlResponse = string;
 
 export type InvoicesUpdateMandateBody = {
   mandateId: string | null;
@@ -22236,7 +22305,7 @@ export type InvoicesGetNavigationResponse = {
   totalInvoices: number;
 };
 
-export type InvoicesSendPdfToPrinterBody = {
+export type InvoicesPrintPdfBody = {
   printer: "a4" | "pos";
 };
 
@@ -22253,7 +22322,7 @@ export type InvoicesGetPaymentInformationResponse = {
   payments: Payment[];
 };
 
-export type InvoicesSendNewNotificationBody = {
+export type InvoicesSendNotificationBody = {
   sendEmail?: boolean;
   sendSms?: boolean;
   sendWhatsApp?: boolean;
@@ -22261,11 +22330,11 @@ export type InvoicesSendNewNotificationBody = {
   sendPostRegisteredWithReceipt?: boolean;
 };
 
-export type InvoicesSendNewNotificationResponse = {
+export type InvoicesSendNotificationResponse = {
   success: boolean;
 };
 
-export type InvoicesSendReminderNotificationBody = {
+export type InvoicesSendReminderBody = {
   sendEmail?: boolean;
   sendSms?: boolean;
   sendWhatsApp?: boolean;
@@ -22273,7 +22342,7 @@ export type InvoicesSendReminderNotificationBody = {
   sendPostRegisteredWithReceipt?: boolean;
 };
 
-export type InvoicesSendReminderNotificationResponse = {
+export type InvoicesSendReminderResponse = {
   success: boolean;
 };
 
@@ -22299,7 +22368,7 @@ export type InvoicesMoveToCustomerResponse = {
   invoiceId: string;
 };
 
-export type InvoicesExportResponse = {
+export type InvoicesExportToAccountingResponse = {
   success: boolean;
 };
 
@@ -23716,11 +23785,11 @@ export type MetersListExternalResponse = {
 
 export type MetersGetExternalNameResponse = string;
 
-export type MetersSynchronizeBody = {
+export type MetersSyncBody = {
   requestDevice?: boolean;
 };
 
-export type MetersImportXlsxBody = {
+export type MetersImportBody = {
   /** Accepted types: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, application/octet-stream. */
   file: FileInput | Blob;
 };
@@ -23739,44 +23808,7 @@ export type MetersSetCurrentAmperageBody = {
 
 export type MetersSetCurrentAmperageResponse = boolean;
 
-export type MetersResetAmperageWarningNotificationCountResponse = boolean;
-
-export type MetersGetReadingsQuery = {
-  start?: string;
-  end?: string;
-  targetDate?: string;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  includeClosestFallback?: boolean;
-  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
-  raw?: boolean;
-};
-
-export type MetersGetReadingsResponse = {
-  attachments: {
-    id: string;
-    mimeType: string | null;
-    name: string;
-    size: number | null;
-  }[];
-  createdAt: string;
-  createdById: string | null;
-  id: string;
-  invoiced: boolean;
-  metadata: unknown;
-  meterId: string;
-  readingAt: string;
-  updatedAt: string;
-  value: number;
-}[];
-
-export type MetersAddReadingBody = {
-  reading: {
-    readingAt: string;
-    value: number;
-    metadata?: { [key: string]: unknown };
-    attachmentIds?: string[];
-  };
-};
+export type MetersResetAmperageWarningsResponse = boolean;
 
 export type MetersGetConsumptionTrendsQuery = {
   start?: string;
@@ -23849,18 +23881,7 @@ export type MetersGetParkConsumptionTrendsResponse = {
   }[];
 };
 
-export type MetersGetLastReadingResponse = {
-  createdAt: string;
-  createdById: string | null;
-  id: string;
-  metadata: unknown;
-  meterId: string;
-  readingAt: string;
-  updatedAt: string;
-  value: number;
-} | null;
-
-export type MetersGetBatchesByResponse = {
+export type MetersListBatchesResponse = {
   closed: boolean;
   consumption: number | null;
   createdAt: string;
@@ -23893,6 +23914,54 @@ export type MetersGetBatchesByResponse = {
   startReadingId: string;
   updatedAt: string;
 }[];
+
+export type MetersReadingsListQuery = {
+  start?: string;
+  end?: string;
+  targetDate?: string;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  includeClosestFallback?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  raw?: boolean;
+};
+
+export type MetersReadingsListResponse = {
+  attachments: {
+    id: string;
+    mimeType: string | null;
+    name: string;
+    size: number | null;
+  }[];
+  createdAt: string;
+  createdById: string | null;
+  id: string;
+  invoiced: boolean;
+  metadata: unknown;
+  meterId: string;
+  readingAt: string;
+  updatedAt: string;
+  value: number;
+}[];
+
+export type MetersReadingsCreateBody = {
+  reading: {
+    readingAt: string;
+    value: number;
+    metadata?: { [key: string]: unknown };
+    attachmentIds?: string[];
+  };
+};
+
+export type MetersReadingsGetLastResponse = {
+  createdAt: string;
+  createdById: string | null;
+  id: string;
+  metadata: unknown;
+  meterId: string;
+  readingAt: string;
+  updatedAt: string;
+  value: number;
+} | null;
 
 export type IntegrationAlarmsListQuery = {
   page?: number;
@@ -23950,38 +24019,13 @@ export type IntegrationAlarmsGetQuery = {
   include?: ("meter" | "icyController")[];
 };
 
-export type ConsumptionMarkBatchAsInvoicedResponse = {
+export type ConsumptionBatchesMarkInvoicedResponse = {
   success: boolean;
 };
 
-export type ConsumptionMarkBatchAsNotInvoicedResponse = {
+export type ConsumptionBatchesMarkNotInvoicedResponse = {
   success: boolean;
 };
-
-export type CustomerMetersGetOpenBatchResponse = {
-  closed: boolean;
-  consumption: number | null;
-  createdAt: string;
-  customerId: string;
-  endReading: {
-    createdAt: string;
-    createdById: string | null;
-    id: string;
-    metadata: unknown;
-    meterId: string;
-    readingAt: string;
-    updatedAt: string;
-    value: number;
-  } | null;
-  endReadingId: string | null;
-  id: string;
-  invoiceId: string | null;
-  invoiced: boolean;
-  meterId: string;
-  startReading: MeterReading;
-  startReadingId: string;
-  updatedAt: string;
-} | null;
 
 export type OccupationsListQuery = {
   page?: number;
@@ -24963,7 +25007,7 @@ export type OccupationsUpdateBody = {
   customFields?: { [key: string]: unknown };
 };
 
-export type OccupationsGetByTerrainIdResponse = {
+export type OccupationsGetByTerrainResponse = {
   createdAt: string;
   customFields: { [key: string]: unknown } | null;
   customer: {
@@ -25637,7 +25681,7 @@ export type ControllerStartsListResponse = {
       id: string;
       name: string;
     } | null;
-    refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | null;
+    refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
     source: "NFC" | "QR";
     status: "FAILED" | "REFUSED" | "STARTED" | "UNPAID" | "WAITING";
   }[];
@@ -25676,7 +25720,7 @@ export type ControllerStartsListItem = {
     id: string;
     name: string;
   } | null;
-  refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | null;
+  refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   source: "NFC" | "QR";
   status: "FAILED" | "REFUSED" | "STARTED" | "UNPAID" | "WAITING";
 };
@@ -26214,211 +26258,7 @@ export type ThermostatsUpdateBody = {
   terrainId?: string | null;
 };
 
-export type ThermostatCommandsListQuery = {
-  page?: number;
-  /** Rows per page; a larger value returns 2500. */
-  limit?: number;
-  sortBy?: "id" | "thermostatId" | "kind" | "settingKey" | "type" | "parameters" | "payload" | "status" | "attempts" | "nextAttemptAt" | "firstSentAt" | "lastSentAt" | "lastError" | "evidence" | "createdById" | "createdAt" | "finishedAt";
-  sortDir?: "asc" | "desc";
-  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: "thermostat"[];
-  createdById?: string | string[] | null;
-  kind?: "SETTING" | "ACTION" | ("SETTING" | "ACTION")[] | {
-    in?: ("SETTING" | "ACTION")[];
-    notIn?: ("SETTING" | "ACTION")[];
-  };
-  status?: "PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED" | ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[] | {
-    in?: ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[];
-    notIn?: ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[];
-  };
-  evidence?: "ACK" | "RESPONSE" | "REPORT" | ("ACK" | "RESPONSE" | "REPORT")[] | {
-    in?: ("ACK" | "RESPONSE" | "REPORT")[];
-    notIn?: ("ACK" | "RESPONSE" | "REPORT")[];
-  };
-  attempts?: number | {
-    or: {
-      min?: number;
-      max?: number;
-      eq?: number;
-    }[];
-  } | {
-    min?: number;
-    max?: number;
-    eq?: number;
-  };
-  nextAttemptAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  firstSentAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  lastSentAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  createdAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  finishedAt?: {
-    from?: string;
-    to?: string;
-  } | null;
-  settingKey?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  type?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  payload?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  lastError?: string | string[] | {
-    in?: string[];
-    contains?: string;
-    startsWith?: string;
-    endsWith?: string;
-    mode?: "default" | "insensitive";
-  };
-  parameters?: { [key: string]: unknown };
-};
-
-export type ThermostatCommandsListResponse = {
-  items: {
-    attempts: number;
-    createdAt: string;
-    createdById: string | null;
-    evidence: "ACK" | "REPORT" | "RESPONSE" | null;
-    finishedAt: string | null;
-    firstSentAt: string | null;
-    id: string;
-    kind: "ACTION" | "SETTING";
-    lastError: string | null;
-    lastSentAt: string | null;
-    nextAttemptAt: string | null;
-    parameters: unknown;
-    payload: string;
-    settingKey: string | null;
-    status: "APPLIED" | "CANCELED" | "FAILED" | "PENDING" | "REJECTED" | "SENT" | "SUPERSEDED" | "UNCONFIRMED";
-    /** Only in the response when the request has `include=thermostat`. */
-    thermostat?: {
-      controlStatus: "COOL_STAGE_1" | "COOL_STAGE_2" | "EM_HEAT" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "STANDBY" | null;
-      createdAt: string;
-      devEui: string;
-      downlinkSettledAt: string | null;
-      fanMode: "AUTO" | "CIRCULATE" | "DISABLED" | "ON" | null;
-      fanStatus: "HIGH_SPEED" | "LOW_SPEED" | "ON" | "STANDBY" | null;
-      firmwareVersion: string | null;
-      hardwareVersion: string | null;
-      heardDownlinkFrame: number | null;
-      heardDownlinkFrameAt: string | null;
-      humidity: number | null;
-      humiditySensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
-      id: string;
-      lastDownlinkAt: string | null;
-      lastSeenAt: string | null;
-      loraApplicationId: string | null;
-      lorawanClass: "A" | "B" | "C" | "C_TO_B" | null;
-      mode: "AUTO" | "COOL" | "EM_HEAT" | "HEAT" | null;
-      name: string;
-      planEvent: "AWAY" | "HOME" | "NOT_EXECUTED" | "SLEEP" | "WAKE" | null;
-      relays: unknown;
-      rssi: number | null;
-      serialNumber: string | null;
-      sf: number | null;
-      signalQuality: number | null;
-      snr: number | null;
-      supported: unknown;
-      systemOn: boolean | null;
-      targetTemperature: number | null;
-      temperature: number | null;
-      temperatureAlarm: "AUXILIARY_HEATING_TIMEOUT" | "EMERGENCY_HEATING_TIMEOUT" | "FREEZE_PROTECTION" | "PERSISTENT_HIGH_TEMPERATURE" | "PERSISTENT_LOW_TEMPERATURE" | "THRESHOLD" | null;
-      temperatureAlarmAt: string | null;
-      temperatureSensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
-      terrainId: string | null;
-      updatedAt: string;
-      wiring: unknown;
-    } | null;
-    thermostatId: string;
-    type: string;
-  }[];
-  meta: PaginationMeta;
-};
-
-export type ThermostatCommandsListItem = {
-  attempts: number;
-  createdAt: string;
-  createdById: string | null;
-  evidence: "ACK" | "REPORT" | "RESPONSE" | null;
-  finishedAt: string | null;
-  firstSentAt: string | null;
-  id: string;
-  kind: "ACTION" | "SETTING";
-  lastError: string | null;
-  lastSentAt: string | null;
-  nextAttemptAt: string | null;
-  parameters: unknown;
-  payload: string;
-  settingKey: string | null;
-  status: "APPLIED" | "CANCELED" | "FAILED" | "PENDING" | "REJECTED" | "SENT" | "SUPERSEDED" | "UNCONFIRMED";
-  /** Only in the response when the request has `include=thermostat`. */
-  thermostat?: {
-    controlStatus: "COOL_STAGE_1" | "COOL_STAGE_2" | "EM_HEAT" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "STANDBY" | null;
-    createdAt: string;
-    devEui: string;
-    downlinkSettledAt: string | null;
-    fanMode: "AUTO" | "CIRCULATE" | "DISABLED" | "ON" | null;
-    fanStatus: "HIGH_SPEED" | "LOW_SPEED" | "ON" | "STANDBY" | null;
-    firmwareVersion: string | null;
-    hardwareVersion: string | null;
-    heardDownlinkFrame: number | null;
-    heardDownlinkFrameAt: string | null;
-    humidity: number | null;
-    humiditySensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
-    id: string;
-    lastDownlinkAt: string | null;
-    lastSeenAt: string | null;
-    loraApplicationId: string | null;
-    lorawanClass: "A" | "B" | "C" | "C_TO_B" | null;
-    mode: "AUTO" | "COOL" | "EM_HEAT" | "HEAT" | null;
-    name: string;
-    planEvent: "AWAY" | "HOME" | "NOT_EXECUTED" | "SLEEP" | "WAKE" | null;
-    relays: unknown;
-    rssi: number | null;
-    serialNumber: string | null;
-    sf: number | null;
-    signalQuality: number | null;
-    snr: number | null;
-    supported: unknown;
-    systemOn: boolean | null;
-    targetTemperature: number | null;
-    temperature: number | null;
-    temperatureAlarm: "AUXILIARY_HEATING_TIMEOUT" | "EMERGENCY_HEATING_TIMEOUT" | "FREEZE_PROTECTION" | "PERSISTENT_HIGH_TEMPERATURE" | "PERSISTENT_LOW_TEMPERATURE" | "THRESHOLD" | null;
-    temperatureAlarmAt: string | null;
-    temperatureSensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
-    terrainId: string | null;
-    updatedAt: string;
-    wiring: unknown;
-  } | null;
-  thermostatId: string;
-  type: string;
-};
-
-export type ThermostatCommandsSendBody = {
+export type ThermostatsSendCommandBody = {
   command: {
     type: "reboot";
   } | {
@@ -26665,7 +26505,211 @@ export type ThermostatCommandsSendBody = {
   };
 };
 
-export type ThermostatCommandsSendResponse = ThermostatCommand[];
+export type ThermostatsSendCommandResponse = ThermostatCommand[];
+
+export type ThermostatCommandsListQuery = {
+  page?: number;
+  /** Rows per page; a larger value returns 2500. */
+  limit?: number;
+  sortBy?: "id" | "thermostatId" | "kind" | "settingKey" | "type" | "parameters" | "payload" | "status" | "attempts" | "nextAttemptAt" | "firstSentAt" | "lastSentAt" | "lastError" | "evidence" | "createdById" | "createdAt" | "finishedAt";
+  sortDir?: "asc" | "desc";
+  /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
+  include?: "thermostat"[];
+  createdById?: string | string[] | null;
+  kind?: "SETTING" | "ACTION" | ("SETTING" | "ACTION")[] | {
+    in?: ("SETTING" | "ACTION")[];
+    notIn?: ("SETTING" | "ACTION")[];
+  };
+  status?: "PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED" | ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[] | {
+    in?: ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[];
+    notIn?: ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[];
+  };
+  evidence?: "ACK" | "RESPONSE" | "REPORT" | ("ACK" | "RESPONSE" | "REPORT")[] | {
+    in?: ("ACK" | "RESPONSE" | "REPORT")[];
+    notIn?: ("ACK" | "RESPONSE" | "REPORT")[];
+  };
+  attempts?: number | {
+    or: {
+      min?: number;
+      max?: number;
+      eq?: number;
+    }[];
+  } | {
+    min?: number;
+    max?: number;
+    eq?: number;
+  };
+  nextAttemptAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  firstSentAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  lastSentAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  createdAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  finishedAt?: {
+    from?: string;
+    to?: string;
+  } | null;
+  settingKey?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  type?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  payload?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  lastError?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  parameters?: { [key: string]: unknown };
+};
+
+export type ThermostatCommandsListResponse = {
+  items: {
+    attempts: number;
+    createdAt: string;
+    createdById: string | null;
+    evidence: "ACK" | "REPORT" | "RESPONSE" | null;
+    finishedAt: string | null;
+    firstSentAt: string | null;
+    id: string;
+    kind: "ACTION" | "SETTING";
+    lastError: string | null;
+    lastSentAt: string | null;
+    nextAttemptAt: string | null;
+    parameters: unknown;
+    payload: string;
+    settingKey: string | null;
+    status: "APPLIED" | "CANCELED" | "FAILED" | "PENDING" | "REJECTED" | "SENT" | "SUPERSEDED" | "UNCONFIRMED";
+    /** Only in the response when the request has `include=thermostat`. */
+    thermostat?: {
+      controlStatus: "COOL_STAGE_1" | "COOL_STAGE_2" | "EM_HEAT" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "STANDBY" | null;
+      createdAt: string;
+      devEui: string;
+      downlinkSettledAt: string | null;
+      fanMode: "AUTO" | "CIRCULATE" | "DISABLED" | "ON" | null;
+      fanStatus: "HIGH_SPEED" | "LOW_SPEED" | "ON" | "STANDBY" | null;
+      firmwareVersion: string | null;
+      hardwareVersion: string | null;
+      heardDownlinkFrame: number | null;
+      heardDownlinkFrameAt: string | null;
+      humidity: number | null;
+      humiditySensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
+      id: string;
+      lastDownlinkAt: string | null;
+      lastSeenAt: string | null;
+      loraApplicationId: string | null;
+      lorawanClass: "A" | "B" | "C" | "C_TO_B" | null;
+      mode: "AUTO" | "COOL" | "EM_HEAT" | "HEAT" | null;
+      name: string;
+      planEvent: "AWAY" | "HOME" | "NOT_EXECUTED" | "SLEEP" | "WAKE" | null;
+      relays: unknown;
+      rssi: number | null;
+      serialNumber: string | null;
+      sf: number | null;
+      signalQuality: number | null;
+      snr: number | null;
+      supported: unknown;
+      systemOn: boolean | null;
+      targetTemperature: number | null;
+      temperature: number | null;
+      temperatureAlarm: "AUXILIARY_HEATING_TIMEOUT" | "EMERGENCY_HEATING_TIMEOUT" | "FREEZE_PROTECTION" | "PERSISTENT_HIGH_TEMPERATURE" | "PERSISTENT_LOW_TEMPERATURE" | "THRESHOLD" | null;
+      temperatureAlarmAt: string | null;
+      temperatureSensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
+      terrainId: string | null;
+      updatedAt: string;
+      wiring: unknown;
+    } | null;
+    thermostatId: string;
+    type: string;
+  }[];
+  meta: PaginationMeta;
+};
+
+export type ThermostatCommandsListItem = {
+  attempts: number;
+  createdAt: string;
+  createdById: string | null;
+  evidence: "ACK" | "REPORT" | "RESPONSE" | null;
+  finishedAt: string | null;
+  firstSentAt: string | null;
+  id: string;
+  kind: "ACTION" | "SETTING";
+  lastError: string | null;
+  lastSentAt: string | null;
+  nextAttemptAt: string | null;
+  parameters: unknown;
+  payload: string;
+  settingKey: string | null;
+  status: "APPLIED" | "CANCELED" | "FAILED" | "PENDING" | "REJECTED" | "SENT" | "SUPERSEDED" | "UNCONFIRMED";
+  /** Only in the response when the request has `include=thermostat`. */
+  thermostat?: {
+    controlStatus: "COOL_STAGE_1" | "COOL_STAGE_2" | "EM_HEAT" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "STANDBY" | null;
+    createdAt: string;
+    devEui: string;
+    downlinkSettledAt: string | null;
+    fanMode: "AUTO" | "CIRCULATE" | "DISABLED" | "ON" | null;
+    fanStatus: "HIGH_SPEED" | "LOW_SPEED" | "ON" | "STANDBY" | null;
+    firmwareVersion: string | null;
+    hardwareVersion: string | null;
+    heardDownlinkFrame: number | null;
+    heardDownlinkFrameAt: string | null;
+    humidity: number | null;
+    humiditySensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
+    id: string;
+    lastDownlinkAt: string | null;
+    lastSeenAt: string | null;
+    loraApplicationId: string | null;
+    lorawanClass: "A" | "B" | "C" | "C_TO_B" | null;
+    mode: "AUTO" | "COOL" | "EM_HEAT" | "HEAT" | null;
+    name: string;
+    planEvent: "AWAY" | "HOME" | "NOT_EXECUTED" | "SLEEP" | "WAKE" | null;
+    relays: unknown;
+    rssi: number | null;
+    serialNumber: string | null;
+    sf: number | null;
+    signalQuality: number | null;
+    snr: number | null;
+    supported: unknown;
+    systemOn: boolean | null;
+    targetTemperature: number | null;
+    temperature: number | null;
+    temperatureAlarm: "AUXILIARY_HEATING_TIMEOUT" | "EMERGENCY_HEATING_TIMEOUT" | "FREEZE_PROTECTION" | "PERSISTENT_HIGH_TEMPERATURE" | "PERSISTENT_LOW_TEMPERATURE" | "THRESHOLD" | null;
+    temperatureAlarmAt: string | null;
+    temperatureSensorError: "OUT_OF_RANGE" | "READ_FAILED" | null;
+    terrainId: string | null;
+    updatedAt: string;
+    wiring: unknown;
+  } | null;
+  thermostatId: string;
+  type: string;
+};
 
 export type MeterCabinetsListQuery = {
   page?: number;
@@ -27117,7 +27161,7 @@ export type ReservationsGetQuery = {
   include?: ("customer" | "preferredTerrain" | "occupations" | "guestSegments" | "extras" | "accessMethods" | "invoiceItems" | "promoCodeRedemption" | "reservationGroup" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "invoice")[];
 };
 
-export type ReservationsReplaceBody = {
+export type ReservationsUpdateBody = {
   checkIn: string;
   checkOut?: string | null;
   guestSegments?: {
@@ -27146,7 +27190,7 @@ export type ReservationsReplaceBody = {
   customFields?: { [key: string]: unknown };
 };
 
-export type ReservationsGetGroupForResponse = {
+export type ReservationsGetGroupResponse = {
   createdAt: string;
   displayId: string;
   id: string;
@@ -27520,7 +27564,7 @@ export type ReservationGroupsListCandidatesResponse = {
   updatedAt: string;
 }[];
 
-export type ReservationGroupStaysAddBody = {
+export type ReservationGroupsStaysAddBody = {
   customerId?: string;
   checkIn: string;
   checkOut: string;
@@ -27533,7 +27577,7 @@ export type ReservationGroupStaysAddBody = {
   numberOfAnimals?: number;
 };
 
-export type ReservationGroupStaysRemoveResponse = {
+export type ReservationGroupsStaysRemoveResponse = {
   createdAt: string;
   displayId: string;
   id: string;
@@ -27662,7 +27706,7 @@ export type BookingGetCatalogResponse = {
   }[];
 };
 
-export type BookingUpdateTerrainTypeSettingsBody = {
+export type BookingAccommodationsUpdateBody = {
   bookableOnline: boolean;
   publicDescription: string | null;
   maxPersons: number | null;
@@ -27679,7 +27723,7 @@ export type BookingUpdateTerrainTypeSettingsBody = {
   sortOrder: number;
 };
 
-export type BookingCreateRateBody = {
+export type BookingRatesCreateBody = {
   terrainTypeId: string;
   name: string;
   validFrom: string;
@@ -27690,7 +27734,7 @@ export type BookingCreateRateBody = {
   arrivalDays?: number[];
 };
 
-export type BookingUpdateRateBody = {
+export type BookingRatesUpdateBody = {
   terrainTypeId: string;
   name: string;
   validFrom: string;
@@ -27701,7 +27745,7 @@ export type BookingUpdateRateBody = {
   arrivalDays?: number[];
 };
 
-export type BookingCreateExtraBody = {
+export type BookingExtrasCreateBody = {
   name: string;
   description?: string | null;
   price: number;
@@ -27714,7 +27758,7 @@ export type BookingCreateExtraBody = {
   terrainTypeIds?: string[];
 };
 
-export type BookingUpdateExtraBody = {
+export type BookingExtrasUpdateBody = {
   name: string;
   description?: string | null;
   price: number;
@@ -27727,7 +27771,7 @@ export type BookingUpdateExtraBody = {
   terrainTypeIds?: string[];
 };
 
-export type BookingCreatePromoCodeBody = {
+export type BookingPromoCodesCreateBody = {
   code: string;
   description?: string | null;
   percentage?: number | null;
@@ -27748,7 +27792,7 @@ export type BookingCreatePromoCodeBody = {
   enabled?: boolean;
 };
 
-export type BookingUpdatePromoCodeBody = {
+export type BookingPromoCodesUpdateBody = {
   code: string;
   description?: string | null;
   percentage?: number | null;
@@ -27769,14 +27813,27 @@ export type BookingUpdatePromoCodeBody = {
   enabled?: boolean;
 };
 
-export type BookingCreateClosureBody = {
+export type BookingPromoCodesRedemptionsListResponse = {
+  id: string;
+  reservationId: string;
+  reservationDisplayId: string;
+  bookingReference: string | null;
+  reservationStatus: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED";
+  checkIn: string;
+  customerId: string;
+  customerName: string;
+  discount: number;
+  createdAt: string;
+}[];
+
+export type BookingClosuresCreateBody = {
   terrainTypeId?: string | null;
   name: string;
   startDate: string;
   endDate: string;
 };
 
-export type BookingCreateClosureResponse = {
+export type BookingClosuresCreateResponse = {
   endDate: string;
   id: string;
   name: string;
@@ -27784,14 +27841,14 @@ export type BookingCreateClosureResponse = {
   terrainTypeId: string | null;
 };
 
-export type BookingUpdateClosureBody = {
+export type BookingClosuresUpdateBody = {
   terrainTypeId?: string | null;
   name: string;
   startDate: string;
   endDate: string;
 };
 
-export type BookingUpdateClosureResponse = {
+export type BookingClosuresUpdateResponse = {
   endDate: string;
   id: string;
   name: string;
@@ -27799,7 +27856,7 @@ export type BookingUpdateClosureResponse = {
   terrainTypeId: string | null;
 };
 
-export type BookingDeleteClosureResponse = {
+export type BookingClosuresDeleteResponse = {
   endDate: string;
   id: string;
   name: string;
@@ -27807,12 +27864,12 @@ export type BookingDeleteClosureResponse = {
   terrainTypeId: string | null;
 };
 
-export type BookingListRequestsQuery = {
+export type BookingRequestsListQuery = {
   status?: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED";
   limit?: number;
 };
 
-export type BookingListRequestsResponse = {
+export type BookingRequestsListResponse = {
   items: {
     allowOnlinePayments: boolean;
     arrivalReminderSentAt: string | null;
@@ -27878,7 +27935,15 @@ export type BookingListRequestsResponse = {
   meta: PaginationMeta;
 };
 
-export type BookingGetReservationQuoteResponse = {
+export type BookingRequestsDeclineBody = {
+  message?: string;
+};
+
+export type BookingRequestsDeclineCancellationBody = {
+  message?: string;
+};
+
+export type BookingReservationsGetQuoteResponse = {
   reservationId: string;
   terrainTypeId: string | null;
   accommodationName: string | null;
@@ -27966,11 +28031,11 @@ export type BookingGetReservationQuoteResponse = {
   } | null;
 };
 
-export type BookingApplyReservationPromoCodeBody = {
+export type BookingReservationsApplyPromoCodeBody = {
   code: string;
 };
 
-export type BookingApplyReservationPromoCodeResponse = {
+export type BookingReservationsApplyPromoCodeResponse = {
   reservationId: string;
   terrainTypeId: string | null;
   accommodationName: string | null;
@@ -28058,7 +28123,7 @@ export type BookingApplyReservationPromoCodeResponse = {
   } | null;
 };
 
-export type BookingRemoveReservationPromoCodeResponse = {
+export type BookingReservationsRemovePromoCodeResponse = {
   reservationId: string;
   terrainTypeId: string | null;
   accommodationName: string | null;
@@ -28146,38 +28211,17 @@ export type BookingRemoveReservationPromoCodeResponse = {
   } | null;
 };
 
-export type BookingListPromoCodeRedemptionsResponse = {
-  id: string;
-  reservationId: string;
-  reservationDisplayId: string;
-  bookingReference: string | null;
-  reservationStatus: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED";
-  checkIn: string;
-  customerId: string;
-  customerName: string;
-  discount: number;
-  createdAt: string;
-}[];
-
-export type BookingCreateReservationInvoiceBody = {
+export type BookingReservationsCreateInvoiceBody = {
   scope?: "stay" | "group";
 };
 
-export type BookingCreateReservationInvoiceResponse = {
+export type BookingReservationsCreateInvoiceResponse = {
   invoiceId: string;
 };
 
-export type BookingCreateReservationInvoiceAdjustmentResponse = {
+export type BookingReservationsCreateInvoiceAdjustmentResponse = {
   invoiceId: string;
   action: "debit" | "credit" | "updateDraft";
-};
-
-export type BookingDeclineRequestBody = {
-  message?: string;
-};
-
-export type BookingDeclineCancellationRequestBody = {
-  message?: string;
 };
 
 export type WeatherListDailyQuery = {
@@ -28789,7 +28833,7 @@ export type SignatureRequestsGetQuery = {
   include?: ("customer" | "sourceDocument" | "signedDocument" | "signers" | "fields" | "eventLogs" | "auditLogs")[];
 };
 
-export type SignatureRequestsUpdateDraftBody = {
+export type SignatureRequestsUpdateBody = {
   title: string;
   message: string | null;
   expiresAt: string;
@@ -28832,11 +28876,11 @@ export type SignatureRequestsUpdateDraftBody = {
   }[];
 };
 
-export type SignatureRequestsSendSignerToTabletBody = {
+export type SignatureRequestsSignersSendToTabletBody = {
   skipVerification?: boolean;
 };
 
-export type SignatureRequestsStartTabletSigningSessionResponse = {
+export type SignatureRequestsSignersStartTabletSessionResponse = {
   url: string;
   signerName: string;
   signerRole: string | null;
@@ -29702,7 +29746,7 @@ export type CustomerMandatesCreateResponse = {
   authorizationUrl?: null;
 };
 
-export type MandatesSupportedMethodsResponse = ("ACH" | "ALMA" | "AMERICAN_EXPRESS" | "APPLE_PAY" | "BACS" | "BANCOMATPAY" | "BANCONTACT" | "BANK_TRANSFER" | "BILLIE" | "BILLINK" | "BIZUM" | "BLIK" | "CARTA_SI" | "CARTES_BANCAIRES" | "CARTE_BLEUE" | "CASH" | "CREDITCARD" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "ENABLE_BANKING_BANK_TRANSFER" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "INTERNAL_TRANSFER" | "JCB" | "KLARNA" | "KLARNA_SLICE_IT" | "LASER" | "MASTERCARD" | "MBWAY" | "MEASTRO" | "MOBILEPAY" | "MULTIBANCO" | "OTHERS" | "PAYCONIQ" | "PAYPAL" | "PAYSAFECARD" | "PAY_BY_BANK" | "POINT_OF_SALE" | "PONTO_BANK_TRANSFER" | "PRZELEWY24" | "RIVERTY" | "SATISPAY" | "SEPA" | "SOFORT" | "SWIFT" | "SWISH" | "TRUSTLY" | "TWINT" | "UNIONPAY" | "UNKNOWN" | "VIPPS" | "VISA" | "VOUCHER" | "VPAY" | "WERO")[];
+export type MandatesListSupportedMethodsResponse = ("ACH" | "ALMA" | "AMERICAN_EXPRESS" | "APPLE_PAY" | "BACS" | "BANCOMATPAY" | "BANCONTACT" | "BANK_TRANSFER" | "BILLIE" | "BILLINK" | "BIZUM" | "BLIK" | "CARTA_SI" | "CARTES_BANCAIRES" | "CARTE_BLEUE" | "CASH" | "CREDITCARD" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "ENABLE_BANKING_BANK_TRANSFER" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "INTERNAL_TRANSFER" | "JCB" | "KLARNA" | "KLARNA_SLICE_IT" | "LASER" | "MASTERCARD" | "MBWAY" | "MEASTRO" | "MOBILEPAY" | "MULTIBANCO" | "OTHERS" | "PAYCONIQ" | "PAYPAL" | "PAYSAFECARD" | "PAY_BY_BANK" | "POINT_OF_SALE" | "PONTO_BANK_TRANSFER" | "PRZELEWY24" | "RIVERTY" | "SATISPAY" | "SEPA" | "SOFORT" | "SWIFT" | "SWISH" | "TRUSTLY" | "TWINT" | "UNIONPAY" | "UNKNOWN" | "VIPPS" | "VISA" | "VOUCHER" | "VPAY" | "WERO")[];
 
 export type MandatesExecutePaymentBody = {
   amount: number;
@@ -29894,7 +29938,7 @@ export type MandateAgreementsGetSignedDocumentUrlResponse = {
   url: string | null;
 };
 
-export type MandateAgreementsSigningDeviceAvailableResponse = {
+export type MandateAgreementsGetSigningDeviceAvailabilityResponse = {
   available: boolean;
 };
 
@@ -29982,7 +30026,7 @@ export type MandateAgreementsGetDeviceCheckoutStateResponse = {
   state: "open" | "pending" | "settled" | "failed";
 };
 
-export type BankTransactionsListBankAccountTransactionsQuery = {
+export type BankTransactionsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -30069,27 +30113,27 @@ export type BankTransactionsListBankAccountTransactionsQuery = {
   hasNoPayment?: boolean;
 };
 
-export type BankTransactionsListBankAccountTransactionsResponse = {
+export type BankTransactionsListResponse = {
   items: BankAccountTransactionWithPaymentAndPaymentReportAndTasks[];
   meta: PaginationMeta;
 };
 
-export type BankTransactionsGetBankAccountTransactionQuery = {
+export type BankTransactionsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("paymentReport" | "payment" | "tasks")[];
 };
 
-export type BankTransactionsSyncBankAccountTransactionsResponse = {
+export type BankTransactionsSyncResponse = {
   apiUrl?: string;
   publicAccessToken: string;
   runId: string;
 };
 
-export type BankTransactionsAssignBankAccountTransactionToInvoiceBody = {
+export type BankTransactionsAssignToInvoiceBody = {
   invoiceId: string;
 };
 
-export type BankTransactionsAssignBankAccountTransactionToInvoiceResponse = {
+export type BankTransactionsAssignToInvoiceResponse = {
   paymentId: string;
 };
 
@@ -30119,12 +30163,12 @@ export type BankAccountsListResponse = {
   transactionCount: number;
 }[];
 
-export type MqttGetCredentialsBody = {
+export type MqttCreateCredentialsBody = {
   clientId?: string;
   expiresInSeconds?: number;
 };
 
-export type MqttGetCredentialsResponse = {
+export type MqttCreateCredentialsResponse = {
   brokerUrl?: string;
   clientId: string;
   expiresAt: number;
@@ -30132,7 +30176,7 @@ export type MqttGetCredentialsResponse = {
   topicPrefix: string;
 };
 
-export type MqttListStaticCredentialsResponse = {
+export type MqttStaticCredentialsListResponse = {
   clientId: string;
   id: string;
   name: string;
@@ -30140,12 +30184,12 @@ export type MqttListStaticCredentialsResponse = {
   userName: string;
 }[];
 
-export type MqttCreateStaticCredentialsBody = {
+export type MqttStaticCredentialsCreateBody = {
   name?: string;
   topicPrefix?: string;
 };
 
-export type MqttCreateStaticCredentialsResponse = {
+export type MqttStaticCredentialsCreateResponse = {
   brokerUrl?: string;
   clientId: string;
   id: string;
@@ -30155,7 +30199,7 @@ export type MqttCreateStaticCredentialsResponse = {
   userName: string;
 };
 
-export type MqttDeleteStaticCredentialsResponse = {
+export type MqttStaticCredentialsDeleteResponse = {
   success: boolean;
 };
 
@@ -30187,9 +30231,9 @@ export type ConnectorRequestPendingPushResponse = {
   published: true;
 };
 
-export type ConnectorRequestResetCacheBody = { [key: string]: unknown };
+export type ConnectorResetCacheBody = { [key: string]: unknown };
 
-export type ConnectorRequestResetCacheResponse = {
+export type ConnectorResetCacheResponse = {
   published: true;
 };
 
@@ -30286,17 +30330,17 @@ export type IdentityDocumentScansGetQuery = {
   include?: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[];
 };
 
-export type IdentityDocumentScansDownloadFilesQuery = {
+export type IdentityDocumentScansDownloadQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[];
 };
 
-export type IdentityDocumentScansDownloadPdfQuery = {
+export type IdentityDocumentScansGetPdfQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[];
 };
 
-export type IdentityDocumentScansSendPdfToPrinterResponse = {
+export type IdentityDocumentScansPrintPdfResponse = {
   success: boolean;
 };
 
@@ -30337,7 +30381,7 @@ export type IdentityDocumentScansAssignToContactResponse = {
   id: string;
 };
 
-export type IdentityDocumentScansCreateContactFromBody = {
+export type IdentityDocumentScansCreateContactBody = {
   customerId: string;
 };
 
@@ -30360,19 +30404,19 @@ export type IdentityDocumentReaderGetConnectionResponse = {
   } | null;
 };
 
-export type IdentityDocumentReaderIssueCertificateBody = {
-  label: string;
-};
-
-export type IdentityDocumentReaderIssueWebCertificateBody = {
-  hosts: string[];
-};
-
 export type IdentityDocumentReaderReplaceAuthorityResponse = {
   fingerprint: string;
 };
 
-export type AccessLogsListEntriesQuery = {
+export type IdentityDocumentReaderCertificatesCreateBody = {
+  label: string;
+};
+
+export type IdentityDocumentReaderWebCertificatesCreateBody = {
+  hosts: string[];
+};
+
+export type AccessLogsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -30465,22 +30509,22 @@ export type AccessLogsListEntriesQuery = {
   search?: string;
 };
 
-export type AccessLogsListEntriesResponse = {
+export type AccessLogsListResponse = {
   items: AccessLogEntryWithRelations[];
   meta: PaginationMeta;
 };
 
-export type AccessLogsGetEntryQuery = {
+export type AccessLogsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "accessMethod" | "lastForAccessMethod" | "accessPoint" | "matchedLprEntry" | "matchedByEntries")[];
 };
 
-export type AccessLogsGetEntryCameraSnapshotQuery = {
+export type AccessLogsGetCameraSnapshotQuery = {
   offsetSeconds?: number;
   exact?: boolean | "true" | "false";
 };
 
-export type AccessLogsGetEntryCameraSnapshotResponse = {
+export type AccessLogsGetCameraSnapshotResponse = {
   imageDataUrl: string;
   offsetSeconds: number;
   status: "ok";
@@ -30499,11 +30543,11 @@ export type AccessLogsGetEntryCameraSnapshotResponse = {
   status: "connectorUnavailable" | "loginFailed" | "noCamera" | "notConfigured" | "notFound";
 };
 
-export type AccessLogsReadEntryPlateFromRecordingResponse = {
+export type AccessLogsReadPlateFromRecordingResponse = {
   queued: true;
 };
 
-export type AccessLogsGetEntrySecondReadingResponse = {
+export type AccessLogsGetSecondReadingResponse = {
   details: {
     box: {
       x1: number;
@@ -30541,7 +30585,7 @@ export type AccessLogsGetEntrySecondReadingResponse = {
   readAt: string;
 } | null;
 
-export type AccessLogsGenerateXlsxExportBody = { [key: string]: unknown };
+export type AccessLogsExportBody = { [key: string]: unknown };
 
 export type AccessPointsOpenResponse = {
   success: boolean;
@@ -30721,11 +30765,11 @@ export type AccessPointsUpdateBody = {
   } } | null;
 };
 
-export type AccessControllersClearApbListOnBody = {
+export type AccessControllersClearApbListBody = {
   accessMethodType: "NFC" | "QR_CODE";
 };
 
-export type AccessControllersClearApbListOnResponse = {
+export type AccessControllersClearApbListResponse = {
   accessMethodType: "NFC" | "QR_CODE";
   controllerCount: number;
   enqueuedOperationCount: number;
@@ -31023,7 +31067,7 @@ export type AccessMethodsListResponse = {
   meta: PaginationMeta;
 };
 
-export type AccessMethodsAddBody = {
+export type AccessMethodsCreateBody = {
   type?: "NFC" | "QR_CODE" | "LPR" | "PIN_CODE";
   value?: string;
   customerId: string;
@@ -31042,7 +31086,7 @@ export type AccessMethodsAddBody = {
   customFields?: { [key: string]: unknown };
 };
 
-export type AccessMethodsAddResponse = {
+export type AccessMethodsCreateResponse = {
   items: AccessMethod[];
 };
 
@@ -31076,11 +31120,11 @@ export type AccessMethodsListUnusedNfcTagsResponse = {
   }[];
 };
 
-export type AccessMethodsDeleteAccessMethodsBody = {
+export type AccessMethodsDeleteManyBody = {
   ids: string[];
 };
 
-export type AccessMethodsDeleteAccessMethodsResponse = {
+export type AccessMethodsDeleteManyResponse = {
   deletedCount: number;
 };
 
@@ -31089,7 +31133,7 @@ export type AccessMethodsGetQrCodeImageResponse = {
   value: string;
 };
 
-export type AccessMethodsSendQrNotificationBody = {
+export type AccessMethodsSendNotificationBody = {
   sendEmail?: boolean;
   sendSms?: boolean;
   sendWhatsApp?: boolean;
@@ -31097,7 +31141,7 @@ export type AccessMethodsSendQrNotificationBody = {
   sendPostRegisteredWithReceipt?: boolean;
 };
 
-export type AccessMethodsSendQrNotificationResponse = {
+export type AccessMethodsSendNotificationResponse = {
   success: boolean;
 };
 
@@ -31105,7 +31149,7 @@ export type AccessMethodsPrintQrCodeLabelResponse = {
   success: boolean;
 };
 
-export type AccessMethodsSyncWithConnectorResponse = {
+export type AccessMethodsSyncResponse = {
   queuedControllerOperations: number;
 };
 
@@ -31125,6 +31169,13 @@ export type AccessMethodsImportFromAccessExportResponse = {
   skipped: number;
   success: boolean;
   updated: number;
+};
+
+export type AccessMethodsCreatePersonalUrlResponse = string;
+
+export type AccessMethodsWalletPassSyncResponse = {
+  deviceCount: number;
+  googleObjectCount: number;
 };
 
 export type AccessPointStateEventsListQuery = {
@@ -31238,82 +31289,31 @@ export type WalletPassGetStatusResponse = {
   };
 };
 
-export type WalletPassForceSyncAccessMethodResponse = {
-  deviceCount: number;
-  googleObjectCount: number;
-};
-
-export type WalletPassGenerateAccessMethodPersonalUrlResponse = string;
-
-export type WalletPassGetPublicAccessMethodInstalledQuery = {
+export type WalletPassGuestGetAccessMethodInstalledQuery = {
   v: string;
 };
 
-export type WalletPassGetPublicAccessMethodInstalledResponse = {
+export type WalletPassGuestGetAccessMethodInstalledResponse = {
   installed: boolean;
 };
 
-export type WalletPassDownloadAccessMethodPublicQuery = {
+export type WalletPassGuestGetAccessMethodQuery = {
   v: string;
 };
 
-export type WalletPassDownloadAccessMethodGooglePublicQuery = {
+export type WalletPassGuestGetAccessMethodGoogleUrlQuery = {
   v: string;
 };
 
-export type WalletPassGetNfcTagStatusResponse = {
-  apple: {
-    enabled: boolean;
-  };
-  google: {
-    enabled: boolean;
-  };
-};
-
-export type WalletPassGetNfcTagLinksResponse = {
-  personalUrl: string;
-  appleUrl: string | null;
-  googleUrl: string | null;
-};
-
-export type WalletPassGetNfcTagWalletActivityResponse = {
-  google: {
-    saved: boolean | null;
-    lastSavedAt: string | null;
-    lastDeletedAt: string | null;
-    saveCount: number;
-    deleteCount: number;
-  } | null;
-  apple: {
-    activeDevices: number;
-    lastRegisteredAt: string | null;
-    lastUnregisteredAt: string | null;
-  } | null;
-  addedFrom: {
-    platform: string | null;
-    osVersion: string | null;
-    brand: string | null;
-    model: string | null;
-    browser: string | null;
-    provider: "APPLE" | "GOOGLE";
-    occurredAt: string;
-  }[];
-  lastTap: {
-    occurredAt: string;
-    amount: number;
-    controllerName: string | null;
-  } | null;
-};
-
-export type WalletPassDownloadNfcTagPublicQuery = {
+export type WalletPassGuestGetNfcTagQuery = {
   v: string;
 };
 
-export type WalletPassSaveNfcTagGooglePublicQuery = {
+export type WalletPassGuestGetNfcTagGoogleUrlQuery = {
   v: string;
 };
 
-export type AccessOperationsListAccessMethodOperationsQuery = {
+export type AccessOperationsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -31401,12 +31401,12 @@ export type AccessOperationsListAccessMethodOperationsQuery = {
   search?: string;
 };
 
-export type AccessOperationsListAccessMethodOperationsResponse = {
+export type AccessOperationsListResponse = {
   items: AccessMethodOperationWithRelations[];
   meta: PaginationMeta;
 };
 
-export type AccessOperationsGetAccessMethodOperationQuery = {
+export type AccessOperationsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("accessController" | "accessMethod" | "targetCustomer" | "triggeredBy")[];
 };
@@ -31686,7 +31686,7 @@ export type VehiclePresencesGetTrendsResponse = {
   };
 };
 
-export type AuditListLogsQuery = {
+export type AuditListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -32012,13 +32012,13 @@ export type AuditListLogsQuery = {
   hasNoNfcTagDisplayName?: boolean;
 };
 
-export type AuditExportLogsQuery = {
+export type AuditExportQuery = {
   from: string;
   to: string;
   format?: "csv" | "jsonl";
 };
 
-export type AuditGetLogIntegrityResponse = {
+export type AuditGetIntegrityResponse = {
   broken: {
     reason: "checkpointAheadOfChain" | "checkpointCopyMismatch" | "checkpointMismatch" | "checkpointTampered" | "contentChanged" | "headMismatch" | "linkBroken" | "missingRow";
     sequence: number;
@@ -32038,7 +32038,7 @@ export type AuditGetLogIntegrityResponse = {
   pending: number;
 };
 
-export type AuditGetLogEntryIntegrityResponse = {
+export type AuditGetEntryIntegrityResponse = {
   chainHash: string | null;
   checkpoint: {
     sequence: number;
@@ -32053,12 +32053,12 @@ export type AuditGetLogEntryIntegrityResponse = {
   verified: boolean;
 };
 
-export type AuditGetLogQuery = {
+export type AuditGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[];
 };
 
-export type CustomerEventsListAuditLogsQuery = {
+export type CustomerEventsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -32516,14 +32516,14 @@ export type AttachmentsUploadResponse = {
   size: number | null;
 };
 
-export type AttachmentsAddLinkBody = {
+export type AttachmentsCreateLinkBody = {
   url: string;
   name?: string;
   purpose: "comment" | "task";
   taskId?: string;
 };
 
-export type AttachmentsAddLinkResponse = {
+export type AttachmentsCreateLinkResponse = {
   id: string;
   linkUrl: string | null;
   mimeType: string | null;
@@ -33000,7 +33000,7 @@ export type CommentsListAsTreeResponse = {
   updatedAt: string;
 }[];
 
-export type CommentsExportPdfQuery = {
+export type CommentsGetPdfQuery = {
   customerId?: string | string[] | null;
   invoiceId?: string | string[] | null;
   reservationId?: string | string[] | null;
@@ -33177,17 +33177,17 @@ export type PaymentReportsGetNavigationResponse = {
 
 export type PaymentReportsGetPdfResponse = string;
 
-export type PaymentReportsSendToPrinterResponse = {
+export type PaymentReportsPrintResponse = {
   success: boolean;
 };
 
-export type PaymentReportsExportResponse = {
+export type PaymentReportsExportToAccountingResponse = {
   apiUrl?: string;
   publicAccessToken: string;
   runId: string;
 };
 
-export type PaymentReportsDownloadMonthlyExportQuery = {
+export type PaymentReportsGetMonthlyExportQuery = {
   year: number;
   month?: number;
   period?: number;
@@ -33318,15 +33318,7 @@ export type PaymentGroupsUpdateBody = {
   metadata?: { [key: string]: unknown } | null;
 };
 
-export type PaymentGroupsAddPaymentsToGroupBody = {
-  paymentIds: string[];
-};
-
-export type PaymentGroupsRemovePaymentsFromGroupBody = {
-  paymentIds: string[];
-};
-
-export type PaymentGroupsAssignGroupToInvoiceBody = {
+export type PaymentGroupsAssignToInvoiceBody = {
   invoiceId: string;
 };
 
@@ -33337,6 +33329,14 @@ export type PaymentGroupsSyncPaymentsResponse = {
     paymentId: string;
     message: string;
   }[];
+};
+
+export type PaymentGroupsPaymentsAddBody = {
+  paymentIds: string[];
+};
+
+export type PaymentGroupsPaymentsRemoveBody = {
+  paymentIds: string[];
 };
 
 export type WebhooksListQuery = {
@@ -33792,13 +33792,13 @@ export type AutomationsRequestStepBody = {
   message: string;
 };
 
-export type AutomationsSearchTestRecordsQuery = {
+export type AutomationsListTestRecordsQuery = {
   eventKey: string;
   root: string;
   query?: string;
 };
 
-export type AutomationsSearchTestRecordsResponse = {
+export type AutomationsListTestRecordsResponse = {
   id: string;
   label: string;
 }[];
@@ -34197,7 +34197,7 @@ export type PrinterPrintPdfResponse = {
   success: boolean;
 };
 
-export type PrintQueueListJobsQuery = {
+export type PrintQueueListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -34297,7 +34297,7 @@ export type PrintQueueListJobsQuery = {
   hasNoDocument?: boolean;
 };
 
-export type PrintQueueListJobsResponse = {
+export type PrintQueueListResponse = {
   items: PrintQueueJobWithRelations[];
   meta: PaginationMeta;
 };
@@ -34314,7 +34314,7 @@ export type PrintQueueSetPausedResponse = {
   pausedUntil: string | null;
 };
 
-export type PrintQueueGetJobQuery = {
+export type PrintQueueGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[];
 };
@@ -34489,7 +34489,7 @@ export type OrganizationSettingsUpdateBody = {
   lprExitGraceDays?: number;
 };
 
-export type OrganizationSettingsGetOrganizationFeatureFlagsResponse = {
+export type OrganizationSettingsGetFeatureFlagsResponse = {
   lprAccessMethods?: boolean;
   nfcAccessMethods?: boolean;
   qrCodeAccessMethods?: boolean;
@@ -34616,18 +34616,18 @@ export type OrganizationSettingsGetOpeningHoursOverviewResponse = {
   }[];
 };
 
-export type OrganizationSettingsGetWalletPassBackgroundStatusResponse = {
+export type OrganizationSettingsWalletPassBackgroundGetResponse = {
   configured: boolean;
 };
 
-export type OrganizationSettingsUploadWalletPassBackgroundBody = {
+export type OrganizationSettingsWalletPassBackgroundUploadBody = {
   /** Accepted types: image/jpeg, image/png, image/webp. */
   file: FileInput | Blob;
 };
 
-export type OrganizationSettingsRemoveWalletPassBackgroundBody = { [key: string]: unknown };
+export type OrganizationSettingsWalletPassBackgroundDeleteBody = { [key: string]: unknown };
 
-export type AdmisolCustOpenDocsResponse = {
+export type AdmisolListCustomerOpenDocumentsResponse = {
   "?xml": string;
   ADMISOL: {
     DOC: {
@@ -34648,7 +34648,7 @@ export type AdmisolCustOpenDocsResponse = {
   };
 };
 
-export type NotificationsListDeliveriesQuery = {
+export type NotificationsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -34801,12 +34801,12 @@ export type NotificationsListDeliveriesQuery = {
   search?: string;
 };
 
-export type NotificationsListDeliveriesResponse = {
+export type NotificationsListResponse = {
   items: NotificationDeliveryWithRelations[];
   meta: PaginationMeta;
 };
 
-export type NotificationsGetDeliveryQuery = {
+export type NotificationsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[];
 };
@@ -34867,7 +34867,7 @@ export type NotificationsUpdateExternalBody = {
   errorMessage?: string | null;
 };
 
-export type NotificationInboxListItemsQuery = {
+export type NotificationInboxListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
@@ -35009,7 +35009,7 @@ export type NotificationInboxListItemsQuery = {
   unread?: boolean;
 };
 
-export type NotificationInboxListItemsResponse = {
+export type NotificationInboxListResponse = {
   items: {
     body: string | null;
     createdAt: string;
@@ -35030,7 +35030,7 @@ export type NotificationInboxListItemsResponse = {
   };
 };
 
-export type NotificationInboxListItemsItem = {
+export type NotificationInboxListItem = {
   body: string | null;
   createdAt: string;
   hasEmail: boolean;
@@ -35046,7 +35046,7 @@ export type NotificationInboxGetUnreadCountResponse = {
   count: number;
 };
 
-export type NotificationInboxGetItemResponse = {
+export type NotificationInboxGetResponse = {
   body: string | null;
   createdAt: string;
   email: {
@@ -35066,21 +35066,21 @@ export type NotificationInboxGetItemResponse = {
   url: string | null;
 };
 
-export type NotificationInboxMarkItemsReadBody = {
+export type NotificationInboxMarkReadBody = {
   /** Items to mark read; null marks every unread item of the caller. */
   ids: string[] | null;
 };
 
-export type NotificationInboxMarkItemsReadResponse = {
+export type NotificationInboxMarkReadResponse = {
   count: number;
 };
 
-export type NotificationInboxMarkItemsUnreadBody = {
+export type NotificationInboxMarkUnreadBody = {
   /** Items to mark unread. */
   ids: string[];
 };
 
-export type NotificationInboxMarkItemsUnreadResponse = {
+export type NotificationInboxMarkUnreadResponse = {
   count: number;
 };
 
@@ -35140,7 +35140,7 @@ export type EmailNotificationDeliveriesGetQuery = {
   include?: "notificationDelivery"[];
 };
 
-export type EmailNotificationDeliveryAttachmentsGetUrlResponse = {
+export type EmailNotificationDeliveriesGetAttachmentUrlResponse = {
   url: string;
 };
 

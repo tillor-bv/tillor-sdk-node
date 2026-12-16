@@ -7,21 +7,21 @@ import type * as T from "./types.js";
 const OPS: readonly OperationMeta[] = [
   { key: "organizations.list", method: "GET", path: "/organizations", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizations.get", method: "GET", path: "/organizations/{id}", orgScoped: false, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "organizations.users.add", method: "POST", path: "/organizations/{organizationId}/users/{userId}", orgScoped: false, pathParams: ["organizationId","userId"], query: [], body: null, response: "json", idempotent: false },
   { key: "orgs.list", method: "GET", path: "/orgs", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationProfile.get", method: "GET", path: "/orgs/{organizationId}", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationProfile.getProfile", method: "GET", path: "/orgs/{organizationId}/organization/profile", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationProfile.update", method: "PATCH", path: "/orgs/{organizationId}/organization", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "organizationProfile.uploadAsset", method: "POST", path: "/orgs/{organizationId}/organization/assets/{kind}", orgScoped: true, pathParams: ["kind"], query: [], body: "multipart", response: "json", idempotent: false },
-  { key: "organizationProfile.removeAsset", method: "DELETE", path: "/orgs/{organizationId}/organization/assets/{kind}", orgScoped: true, pathParams: ["kind"], query: [], body: null, response: "json", idempotent: true },
-  { key: "organizationUsers.assignTo", method: "POST", path: "/organizations/{organizationId}/users/{userId}", orgScoped: false, pathParams: ["organizationId","userId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "account.me", method: "GET", path: "/account/me", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "organizationProfile.assets.upload", method: "POST", path: "/orgs/{organizationId}/organization/assets/{kind}", orgScoped: true, pathParams: ["kind"], query: [], body: "multipart", response: "json", idempotent: false },
+  { key: "organizationProfile.assets.delete", method: "DELETE", path: "/orgs/{organizationId}/organization/assets/{kind}", orgScoped: true, pathParams: ["kind"], query: [], body: null, response: "json", idempotent: true },
+  { key: "account.get", method: "GET", path: "/account/me", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "account.updateLocale", method: "POST", path: "/account/update-locale", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "account.updatePhone", method: "POST", path: "/account/update-phone", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "account.settings", method: "GET", path: "/account/settings", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "account.getSettings", method: "GET", path: "/account/settings", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "account.updateSettings", method: "POST", path: "/account/settings", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "account.getUser", method: "GET", path: "/account/user/{id}", orgScoped: false, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "account.listSessions", method: "GET", path: "/account/sessions", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "account.revokeSession", method: "POST", path: "/account/revoke-session", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "account.sessions.list", method: "GET", path: "/account/sessions", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "account.sessions.revoke", method: "POST", path: "/account/revoke-session", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "storage.getPreview", method: "GET", path: "/storage/preview/{token}", orgScoped: false, pathParams: ["token"], query: [], body: null, response: "binary", idempotent: true },
   { key: "apiKeys.list", method: "GET", path: "/api-keys", orgScoped: false, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "apiKeys.create", method: "POST", path: "/api-keys", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
@@ -38,13 +38,13 @@ const OPS: readonly OperationMeta[] = [
   { key: "landing.submitContactForm", method: "POST", path: "/landing/contact", orgScoped: false, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "translations.get", method: "GET", path: "/translations", orgScoped: false, pathParams: [], query: ["locale","path"], body: null, response: "json", idempotent: true },
   { key: "members.getMyPermissions", method: "GET", path: "/orgs/{organizationId}/organization/permissions", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "members.listMemberships", method: "GET", path: "/orgs/{organizationId}/organization/memberships", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","userId","organizationId","permissions","notificationPreferences"], body: null, response: "json", idempotent: true },
   { key: "members.getUsers", method: "GET", path: "/orgs/{organizationId}/organization/users", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "members.listInvitations", method: "GET", path: "/orgs/{organizationId}/organization/invitations", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "members.invite", method: "POST", path: "/orgs/{organizationId}/organization/invitations", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "members.deleteInvitation", method: "DELETE", path: "/orgs/{organizationId}/organization/invitations/{invitationId}", orgScoped: true, pathParams: ["invitationId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "members.deleteMembership", method: "DELETE", path: "/orgs/{organizationId}/organization/memberships/{membershipId}", orgScoped: true, pathParams: ["membershipId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "members.updateMembershipPermissions", method: "PATCH", path: "/orgs/{organizationId}/organization/memberships/{membershipId}/permissions", orgScoped: true, pathParams: ["membershipId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "members.memberships.list", method: "GET", path: "/orgs/{organizationId}/organization/memberships", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","userId","organizationId","permissions","notificationPreferences"], body: null, response: "json", idempotent: true },
+  { key: "members.memberships.delete", method: "DELETE", path: "/orgs/{organizationId}/organization/memberships/{membershipId}", orgScoped: true, pathParams: ["membershipId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "members.memberships.updatePermissions", method: "PATCH", path: "/orgs/{organizationId}/organization/memberships/{membershipId}/permissions", orgScoped: true, pathParams: ["membershipId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "members.invitations.list", method: "GET", path: "/orgs/{organizationId}/organization/invitations", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "members.invitations.create", method: "POST", path: "/orgs/{organizationId}/organization/invitations", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "members.invitations.delete", method: "DELETE", path: "/orgs/{organizationId}/organization/invitations/{invitationId}", orgScoped: true, pathParams: ["invitationId"], query: [], body: null, response: "json", idempotent: true },
   { key: "terrains.list", method: "GET", path: "/orgs/{organizationId}/terrains", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","terrainTypeId","bookable","surfaceArea","createdAt","updatedAt","name","description","geoJson","metadata","customFields","calculatedTariff","hasReservations","hasNoReservations","hasMeters","hasNoMeters","hasMeterCabinets","hasNoMeterCabinets","hasThermostats","hasNoThermostats","hasOccupations","hasNoOccupations","hasComments","hasNoComments","hasTasks","hasNoTasks","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","reservationId","meterId","meterCabinetId","thermostatId","occupationId","commentId","taskId","eventLogId","auditLogId","hasTerrainType","hasNoTerrainType","search"], body: null, response: "json", idempotent: true },
   { key: "terrains.create", method: "POST", path: "/orgs/{organizationId}/terrains", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "terrains.listAvailable", method: "GET", path: "/orgs/{organizationId}/terrains/available", orgScoped: true, pathParams: [], query: ["checkIn","checkOut","excludeReservationId","includeOccupied","includeReserved","bookable"], body: null, response: "json", idempotent: true },
@@ -52,36 +52,36 @@ const OPS: readonly OperationMeta[] = [
   { key: "terrains.replace", method: "PUT", path: "/orgs/{organizationId}/terrains/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "terrains.delete", method: "DELETE", path: "/orgs/{organizationId}/terrains/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "terrains.update", method: "PATCH", path: "/orgs/{organizationId}/terrains/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "terrains.generateXlsxExport", method: "POST", path: "/orgs/{organizationId}/terrains/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
+  { key: "terrains.export", method: "POST", path: "/orgs/{organizationId}/terrains/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
   { key: "terrains.exportMapPdf", method: "POST", path: "/orgs/{organizationId}/terrains/map-pdf", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "binary", idempotent: false },
-  { key: "terrains.importXlsx", method: "POST", path: "/orgs/{organizationId}/terrains/import", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
+  { key: "terrains.import", method: "POST", path: "/orgs/{organizationId}/terrains/import", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
   { key: "terrainTypes.list", method: "GET", path: "/orgs/{organizationId}/terrain-types", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","bookableOnline","maxPersons","includedPersons","basePricePerNight","pricePerAdultPerNight","pricePerChildPerNight","pricePerAnimalPerNight","minNights","maxNights","taxPercentage","sortOrder","createdAt","updatedAt","name","description","color","publicDescription","imageUrls","amenities","hasTerrains","hasNoTerrains","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","hasBookingRates","hasNoBookingRates","hasBookingClosures","hasNoBookingClosures","hasBookingPromoCodes","hasNoBookingPromoCodes","hasBookingExtras","hasNoBookingExtras","terrainId","eventLogId","auditLogId","bookingRateId","bookingClosureId","bookingPromoCodeId","bookingExtraId","search"], body: null, response: "json", idempotent: true },
   { key: "terrainTypes.create", method: "POST", path: "/orgs/{organizationId}/terrain-types", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "terrainTypes.get", method: "GET", path: "/orgs/{organizationId}/terrain-types/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "terrainTypes.update", method: "PUT", path: "/orgs/{organizationId}/terrain-types/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "terrainTypes.delete", method: "DELETE", path: "/orgs/{organizationId}/terrain-types/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "tasks.listShares", method: "GET", path: "/orgs/{organizationId}/tasks/shares", orgScoped: true, pathParams: [], query: ["viewId"], body: null, response: "json", idempotent: true },
-  { key: "tasks.createShare", method: "POST", path: "/orgs/{organizationId}/tasks/shares", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "tasks.revokeShare", method: "POST", path: "/orgs/{organizationId}/tasks/shares/{id}/revoke", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "tasks.listTimeEntries", method: "GET", path: "/orgs/{organizationId}/tasks/{taskId}/time-entries", orgScoped: true, pathParams: ["taskId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "tasks.createTimeEntry", method: "POST", path: "/orgs/{organizationId}/tasks/{taskId}/time-entries", orgScoped: true, pathParams: ["taskId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "tasks.deleteTimeEntry", method: "DELETE", path: "/orgs/{organizationId}/tasks/time-entries/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "tasks.listTimeTrackers", method: "GET", path: "/orgs/{organizationId}/tasks/{taskId}/time-trackers", orgScoped: true, pathParams: ["taskId"], query: [], body: null, response: "json", idempotent: true },
   { key: "tasks.syncTimeTracker", method: "PUT", path: "/orgs/{organizationId}/tasks/time-tracker", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
   { key: "tasks.clearTimeTracker", method: "DELETE", path: "/orgs/{organizationId}/tasks/time-tracker", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "tasks.list", method: "GET", path: "/orgs/{organizationId}/tasks", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","commentId","parentId","chosenActionId","actionChosenById","createdById","status","priority","remindByEmail","remindByPush","completionLocked","sortOrder","createdAt","updatedAt","completedAt","dueDate","remindAt","reminderSentAt","deadlineNotifiedAt","actionChosenAt","name","description","remindRrule","actionNote","metadata","customFields","hasActions","hasNoActions","hasCustomers","hasNoCustomers","hasInboxThreads","hasNoInboxThreads","hasTerrains","hasNoTerrains","hasInvoices","hasNoInvoices","hasReservations","hasNoReservations","hasMeters","hasNoMeters","hasVoipCalls","hasNoVoipCalls","hasBankAccountTransactions","hasNoBankAccountTransactions","hasProducts","hasNoProducts","hasSubtasks","hasNoSubtasks","hasBlockedBy","hasNoBlockedBy","hasBlocking","hasNoBlocking","hasAssignees","hasNoAssignees","hasAssigneeGroups","hasNoAssigneeGroups","hasAssigneeOrders","hasNoAssigneeOrders","hasViewMemberships","hasNoViewMemberships","hasLabels","hasNoLabels","hasComments","hasNoComments","hasThreadComments","hasNoThreadComments","hasAttachments","hasNoAttachments","hasTimeEntries","hasNoTimeEntries","hasTimeTrackers","hasNoTimeTrackers","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","hasPrintQueueJobs","hasNoPrintQueueJobs","actionId","customerId","inboxThreadId","terrainId","invoiceId","reservationId","meterId","voipCallId","bankAccountTransactionId","productId","subtaskId","blockedById","blockingId","assigneeId","assigneeGroupId","assigneeOrderId","viewMembershipId","labelId","threadCommentId","attachmentId","timeEntryId","timeTrackerId","eventLogId","auditLogId","printQueueJobId","hasComment","hasNoComment","hasParent","hasNoParent","hasChosenAction","hasNoChosenAction","hasActionChosenBy","hasNoActionChosenBy","hasCreatedBy","hasNoCreatedBy","search","filter"], body: null, response: "json", idempotent: true },
   { key: "tasks.create", method: "POST", path: "/orgs/{organizationId}/tasks", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "tasks.listOpenEntity", method: "GET", path: "/orgs/{organizationId}/tasks/open", orgScoped: true, pathParams: [], query: ["customerId","terrainId","meterId","invoiceId","reservationId","productId"], body: null, response: "json", idempotent: true },
+  { key: "tasks.listOpen", method: "GET", path: "/orgs/{organizationId}/tasks/open", orgScoped: true, pathParams: [], query: ["customerId","terrainId","meterId","invoiceId","reservationId","productId"], body: null, response: "json", idempotent: true },
   { key: "tasks.listAssigned", method: "GET", path: "/orgs/{organizationId}/tasks/assigned", orgScoped: true, pathParams: [], query: ["assigneeId","openOnly","limit"], body: null, response: "json", idempotent: true },
   { key: "tasks.reorderAssigned", method: "POST", path: "/orgs/{organizationId}/tasks/assigned/reorder", orgScoped: true, pathParams: [], query: [], body: "json", response: "none", idempotent: false },
-  { key: "tasks.reorderSub", method: "POST", path: "/orgs/{organizationId}/tasks/{parentId}/subtasks/reorder", orgScoped: true, pathParams: ["parentId"], query: [], body: "json", response: "none", idempotent: false },
   { key: "tasks.get", method: "GET", path: "/orgs/{organizationId}/tasks/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "tasks.delete", method: "DELETE", path: "/orgs/{organizationId}/tasks/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "tasks.update", method: "PATCH", path: "/orgs/{organizationId}/tasks/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "tasks.getCard", method: "GET", path: "/orgs/{organizationId}/tasks/{id}/card", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "tasks.move", method: "POST", path: "/orgs/{organizationId}/tasks/{id}/move", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "tasks.getPdf", method: "GET", path: "/orgs/{organizationId}/tasks/{id}/pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "tasks.sendPdfToPrinter", method: "POST", path: "/orgs/{organizationId}/tasks/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: false },
+  { key: "tasks.printPdf", method: "POST", path: "/orgs/{organizationId}/tasks/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: false },
+  { key: "tasks.shares.list", method: "GET", path: "/orgs/{organizationId}/tasks/shares", orgScoped: true, pathParams: [], query: ["viewId"], body: null, response: "json", idempotent: true },
+  { key: "tasks.shares.create", method: "POST", path: "/orgs/{organizationId}/tasks/shares", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "tasks.shares.revoke", method: "POST", path: "/orgs/{organizationId}/tasks/shares/{id}/revoke", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "tasks.timeEntries.list", method: "GET", path: "/orgs/{organizationId}/tasks/{taskId}/time-entries", orgScoped: true, pathParams: ["taskId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "tasks.timeEntries.create", method: "POST", path: "/orgs/{organizationId}/tasks/{taskId}/time-entries", orgScoped: true, pathParams: ["taskId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "tasks.timeEntries.delete", method: "DELETE", path: "/orgs/{organizationId}/tasks/time-entries/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "tasks.timeTrackers.list", method: "GET", path: "/orgs/{organizationId}/tasks/{taskId}/time-trackers", orgScoped: true, pathParams: ["taskId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "tasks.subtasks.reorder", method: "POST", path: "/orgs/{organizationId}/tasks/{parentId}/subtasks/reorder", orgScoped: true, pathParams: ["parentId"], query: [], body: "json", response: "none", idempotent: false },
   { key: "taskViews.listFollowed", method: "GET", path: "/orgs/{organizationId}/task-views/followed", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "taskViews.follow", method: "PUT", path: "/orgs/{organizationId}/task-views/{viewId}/follow", orgScoped: true, pathParams: ["viewId"], query: [], body: null, response: "none", idempotent: true },
   { key: "taskViews.unfollow", method: "DELETE", path: "/orgs/{organizationId}/task-views/{viewId}/follow", orgScoped: true, pathParams: ["viewId"], query: [], body: null, response: "none", idempotent: true },
@@ -89,71 +89,74 @@ const OPS: readonly OperationMeta[] = [
   { key: "taskViews.create", method: "POST", path: "/orgs/{organizationId}/task-views", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "taskViews.getFavorite", method: "GET", path: "/orgs/{organizationId}/task-views/favorite", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "taskViews.setFavorite", method: "PUT", path: "/orgs/{organizationId}/task-views/favorite", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
-  { key: "taskViews.getAllTasksView", method: "GET", path: "/orgs/{organizationId}/task-views/all", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "taskViews.replaceAllTasksView", method: "PUT", path: "/orgs/{organizationId}/task-views/all", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
   { key: "taskViews.get", method: "GET", path: "/orgs/{organizationId}/task-views/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "taskViews.delete", method: "DELETE", path: "/orgs/{organizationId}/task-views/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "taskViews.update", method: "PATCH", path: "/orgs/{organizationId}/task-views/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "taskViews.listTaskGroups", method: "GET", path: "/orgs/{organizationId}/task-views/groups", orgScoped: true, pathParams: [], query: ["viewId","definition","search","poolSearch","limit","page","groupKey","includeTaskPool","dueFrom","dueTo"], body: null, response: "json", idempotent: true },
   { key: "taskViews.reorder", method: "POST", path: "/orgs/{organizationId}/task-views/reorder", orgScoped: true, pathParams: [], query: [], body: "json", response: "none", idempotent: false },
   { key: "taskViews.duplicate", method: "POST", path: "/orgs/{organizationId}/task-views/{id}/duplicate", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "taskViews.addTasksTo", method: "POST", path: "/orgs/{organizationId}/task-views/{viewId}/tasks", orgScoped: true, pathParams: ["viewId"], query: [], body: "json", response: "none", idempotent: false },
-  { key: "taskViews.removeTasksFrom", method: "DELETE", path: "/orgs/{organizationId}/task-views/{viewId}/tasks", orgScoped: true, pathParams: ["viewId"], query: [], body: "json", response: "none", idempotent: true },
+  { key: "taskViews.allTasks.get", method: "GET", path: "/orgs/{organizationId}/task-views/all", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "taskViews.allTasks.update", method: "PUT", path: "/orgs/{organizationId}/task-views/all", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
+  { key: "taskViews.groups.list", method: "GET", path: "/orgs/{organizationId}/task-views/groups", orgScoped: true, pathParams: [], query: ["viewId","definition","search","poolSearch","limit","page","groupKey","includeTaskPool","dueFrom","dueTo"], body: null, response: "json", idempotent: true },
+  { key: "taskViews.tasks.add", method: "POST", path: "/orgs/{organizationId}/task-views/{viewId}/tasks", orgScoped: true, pathParams: ["viewId"], query: [], body: "json", response: "none", idempotent: false },
+  { key: "taskViews.tasks.remove", method: "DELETE", path: "/orgs/{organizationId}/task-views/{viewId}/tasks", orgScoped: true, pathParams: ["viewId"], query: [], body: "json", response: "none", idempotent: true },
   { key: "customerTasks.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/tasks", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","commentId","parentId","chosenActionId","actionChosenById","createdById","status","priority","remindByEmail","remindByPush","completionLocked","sortOrder","createdAt","updatedAt","completedAt","dueDate","remindAt","reminderSentAt","deadlineNotifiedAt","actionChosenAt","name","description","remindRrule","actionNote","metadata","customFields","hasActions","hasNoActions","hasCustomers","hasNoCustomers","hasInboxThreads","hasNoInboxThreads","hasTerrains","hasNoTerrains","hasInvoices","hasNoInvoices","hasReservations","hasNoReservations","hasMeters","hasNoMeters","hasVoipCalls","hasNoVoipCalls","hasBankAccountTransactions","hasNoBankAccountTransactions","hasProducts","hasNoProducts","hasSubtasks","hasNoSubtasks","hasBlockedBy","hasNoBlockedBy","hasBlocking","hasNoBlocking","hasAssignees","hasNoAssignees","hasAssigneeGroups","hasNoAssigneeGroups","hasAssigneeOrders","hasNoAssigneeOrders","hasViewMemberships","hasNoViewMemberships","hasLabels","hasNoLabels","hasComments","hasNoComments","hasThreadComments","hasNoThreadComments","hasAttachments","hasNoAttachments","hasTimeEntries","hasNoTimeEntries","hasTimeTrackers","hasNoTimeTrackers","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","hasPrintQueueJobs","hasNoPrintQueueJobs","actionId","inboxThreadId","terrainId","invoiceId","reservationId","meterId","voipCallId","bankAccountTransactionId","productId","subtaskId","blockedById","blockingId","assigneeId","assigneeGroupId","assigneeOrderId","viewMembershipId","labelId","threadCommentId","attachmentId","timeEntryId","timeTrackerId","eventLogId","auditLogId","printQueueJobId","hasComment","hasNoComment","hasParent","hasNoParent","hasChosenAction","hasNoChosenAction","hasActionChosenBy","hasNoActionChosenBy","hasCreatedBy","hasNoCreatedBy","search"], body: null, response: "json", idempotent: true },
   { key: "taskLinks.getCustomer", method: "GET", path: "/orgs/{organizationId}/task-links/{kind}/{id}/customer", orgScoped: true, pathParams: ["kind","id"], query: [], body: null, response: "json", idempotent: true },
   { key: "taskActions.choose", method: "POST", path: "/orgs/{organizationId}/tasks/{id}/actions/{actionId}/choose", orgScoped: true, pathParams: ["id","actionId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "taskLabels.listLabels", method: "GET", path: "/orgs/{organizationId}/task-labels", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","targetDays","createdAt","updatedAt","name","description","color","hasTasks","hasNoTasks","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","taskId","eventLogId","auditLogId","search"], body: null, response: "json", idempotent: true },
-  { key: "taskLabels.createLabel", method: "POST", path: "/orgs/{organizationId}/task-labels", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "taskLabels.getLabel", method: "GET", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "taskLabels.deleteLabel", method: "DELETE", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "taskLabels.updateLabel", method: "PATCH", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "taskLabels.list", method: "GET", path: "/orgs/{organizationId}/task-labels", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","targetDays","createdAt","updatedAt","name","description","color","hasTasks","hasNoTasks","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","taskId","eventLogId","auditLogId","search"], body: null, response: "json", idempotent: true },
+  { key: "taskLabels.create", method: "POST", path: "/orgs/{organizationId}/task-labels", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "taskLabels.get", method: "GET", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "taskLabels.delete", method: "DELETE", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "taskLabels.update", method: "PATCH", path: "/orgs/{organizationId}/task-labels/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "staffGroups.list", method: "GET", path: "/orgs/{organizationId}/staff-groups", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","createdAt","updatedAt","name","permissionOverrides","hasMembers","hasNoMembers","hasTasks","hasNoTasks","hasSharedTaskViews","hasNoSharedTaskViews","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","memberId","taskId","sharedTaskViewId","eventLogId","auditLogId","search"], body: null, response: "json", idempotent: true },
   { key: "staffGroups.create", method: "POST", path: "/orgs/{organizationId}/staff-groups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "staffGroups.delete", method: "DELETE", path: "/orgs/{organizationId}/staff-groups/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "staffGroups.update", method: "PATCH", path: "/orgs/{organizationId}/staff-groups/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "customFields.listDefinitions", method: "GET", path: "/orgs/{organizationId}/custom-fields/definitions", orgScoped: true, pathParams: [], query: ["entity","scope"], body: null, response: "json", idempotent: true },
-  { key: "customFields.createDefinition", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "customFields.deleteDefinition", method: "DELETE", path: "/orgs/{organizationId}/custom-fields/definitions/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "customFields.updateDefinition", method: "PATCH", path: "/orgs/{organizationId}/custom-fields/definitions/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "customFields.previewDefinitionTypeConversion", method: "GET", path: "/orgs/{organizationId}/custom-fields/definitions/{id}/convert/preview", orgScoped: true, pathParams: ["id"], query: ["memberPath","type","enumId","createEnumFromValues"], body: null, response: "json", idempotent: true },
-  { key: "customFields.convertDefinitionType", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions/{id}/convert", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "customFields.reorderDefinitions", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions/reorder", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "customFields.resolveReferences", method: "GET", path: "/orgs/{organizationId}/custom-fields/references", orgScoped: true, pathParams: [], query: ["target","ids"], body: null, response: "json", idempotent: true },
-  { key: "customFields.listCustomEnums", method: "GET", path: "/orgs/{organizationId}/custom-fields/enums", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "customFields.createCustomEnum", method: "POST", path: "/orgs/{organizationId}/custom-fields/enums", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "customFields.deleteCustomEnum", method: "DELETE", path: "/orgs/{organizationId}/custom-fields/enums/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "customFields.updateCustomEnum", method: "PATCH", path: "/orgs/{organizationId}/custom-fields/enums/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.definitions.list", method: "GET", path: "/orgs/{organizationId}/custom-fields/definitions", orgScoped: true, pathParams: [], query: ["entity","scope"], body: null, response: "json", idempotent: true },
+  { key: "customFields.definitions.create", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.definitions.delete", method: "DELETE", path: "/orgs/{organizationId}/custom-fields/definitions/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customFields.definitions.update", method: "PATCH", path: "/orgs/{organizationId}/custom-fields/definitions/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.definitions.previewConversion", method: "GET", path: "/orgs/{organizationId}/custom-fields/definitions/{id}/convert/preview", orgScoped: true, pathParams: ["id"], query: ["memberPath","type","enumId","createEnumFromValues"], body: null, response: "json", idempotent: true },
+  { key: "customFields.definitions.convert", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions/{id}/convert", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.definitions.reorder", method: "POST", path: "/orgs/{organizationId}/custom-fields/definitions/reorder", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.enums.list", method: "GET", path: "/orgs/{organizationId}/custom-fields/enums", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "customFields.enums.create", method: "POST", path: "/orgs/{organizationId}/custom-fields/enums", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customFields.enums.delete", method: "DELETE", path: "/orgs/{organizationId}/custom-fields/enums/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customFields.enums.update", method: "PATCH", path: "/orgs/{organizationId}/custom-fields/enums/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "scim.getProvisioning", method: "GET", path: "/orgs/{organizationId}/scim", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "scim.rotateToken", method: "POST", path: "/orgs/{organizationId}/scim/token", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: false },
   { key: "scim.setDirectoryGroupMapping", method: "PATCH", path: "/orgs/{organizationId}/scim/groups/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "scim.setDirectoryGroupDetails", method: "POST", path: "/orgs/{organizationId}/scim/groups/details", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "scim.getEntraSetupRun", method: "GET", path: "/orgs/{organizationId}/scim/setup", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "scim.startEntraSetup", method: "POST", path: "/orgs/{organizationId}/scim/setup", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "scim.setup.get", method: "GET", path: "/orgs/{organizationId}/scim/setup", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "scim.setup.start", method: "POST", path: "/orgs/{organizationId}/scim/setup", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.list", method: "GET", path: "/orgs/{organizationId}/nfc-tags", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","type","balance","physicalBalance","createdAt","updatedAt","blockedAt","activatedFrom","activatedUntil","physicalCheckedAt","ndefUrlSeenAt","uid","ndefUrl","displayName","hasAuthorizedGroups","hasNoAuthorizedGroups","hasTransactions","hasNoTransactions","hasPhysicalCheckReceipts","hasNoPhysicalCheckReceipts","hasWalletPasses","hasNoWalletPasses","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","authorizedGroupId","transactionId","physicalCheckReceiptId","walletPassId","eventLogId","auditLogId","hasCustomer","hasNoCustomer","search","status","physicalChecked","physicalUnchecked"], body: null, response: "json", idempotent: true },
   { key: "nfcTags.createVirtual", method: "POST", path: "/orgs/{organizationId}/nfc-tags/virtual", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.getByUid", method: "GET", path: "/orgs/{organizationId}/nfc-tags/by-uid/{uid}", orgScoped: true, pathParams: ["uid"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "nfcTags.getNfcCardKey", method: "POST", path: "/orgs/{organizationId}/nfc-tags/card-key", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTags.getCardKey", method: "POST", path: "/orgs/{organizationId}/nfc-tags/card-key", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.registerProvisioned", method: "POST", path: "/orgs/{organizationId}/nfc-tags/register-provision", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.unprovision", method: "POST", path: "/orgs/{organizationId}/nfc-tags/unprovision", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "nfcTags.reserveNfcTap", method: "POST", path: "/orgs/{organizationId}/nfc-tags/tap", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "nfcTags.reportNfcPhysicalCheck", method: "POST", path: "/orgs/{organizationId}/nfc-tags/physical-check", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "nfcTags.confirmNfcTap", method: "POST", path: "/orgs/{organizationId}/nfc-tags/tap/confirm", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTags.reserveTap", method: "POST", path: "/orgs/{organizationId}/nfc-tags/tap", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTags.reportPhysicalCheck", method: "POST", path: "/orgs/{organizationId}/nfc-tags/physical-check", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTags.confirmTap", method: "POST", path: "/orgs/{organizationId}/nfc-tags/tap/confirm", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.sendLowBalanceNotification", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/notify-low-balance", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "nfcTags.generatePersonalUrl", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "nfcTags.createPersonalUrl", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "nfcTags.getCardLink", method: "GET", path: "/orgs/{organizationId}/nfc-tags/{id}/card-link", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "nfcTags.get", method: "GET", path: "/orgs/{organizationId}/nfc-tags/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "nfcTags.unassignFromCustomer", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/unassign", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "nfcTags.assignToCustomer", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/assign/{customerId}", orgScoped: true, pathParams: ["id","customerId"], query: [], body: null, response: "json", idempotent: false },
+  { key: "nfcTags.unassign", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/unassign", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "nfcTags.topUp", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/balance/add", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "nfcTags.setBalance", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/balance", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "nfcTags.updateAuthorizedGroups", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/authorized-groups", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: true },
   { key: "nfcTags.setBlocked", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{id}/blocked", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "nfcTags.createPosTopUp", method: "POST", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "nfcTags.getPosTopUp", method: "GET", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}", orgScoped: true, pathParams: ["topupId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "nfcTags.cancelPosTopUp", method: "DELETE", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}", orgScoped: true, pathParams: ["topupId"], query: [], body: null, response: "json", idempotent: true },
   { key: "nfcTags.createTopUpInvoice", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/top-up", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "nfcTags.nfcTagSelfServiceSetBlocked", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/self-service/blocked", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "nfcTags.setSelfServiceBlocked", method: "PUT", path: "/orgs/{organizationId}/nfc-tags/{nfcTagId}/self-service/blocked", orgScoped: true, pathParams: ["nfcTagId"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "nfcTags.posTopUps.create", method: "POST", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nfcTags.posTopUps.get", method: "GET", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}", orgScoped: true, pathParams: ["topupId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "nfcTags.posTopUps.cancel", method: "DELETE", path: "/orgs/{organizationId}/nfc-tags/pos-top-ups/{topupId}", orgScoped: true, pathParams: ["topupId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "nfcTags.walletPass.getStatus", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/status", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "nfcTags.walletPass.listLinks", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/links", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "nfcTags.walletPass.getActivity", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/activity", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "customerNfcTags.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/nfc-tags", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","type","balance","physicalBalance","createdAt","updatedAt","blockedAt","activatedFrom","activatedUntil","physicalCheckedAt","ndefUrlSeenAt","uid","ndefUrl","displayName","hasAuthorizedGroups","hasNoAuthorizedGroups","hasTransactions","hasNoTransactions","hasPhysicalCheckReceipts","hasNoPhysicalCheckReceipts","hasWalletPasses","hasNoWalletPasses","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","authorizedGroupId","transactionId","physicalCheckReceiptId","walletPassId","eventLogId","auditLogId","hasCustomer","hasNoCustomer","search","status","physicalChecked","physicalUnchecked"], body: null, response: "json", idempotent: true },
-  { key: "nfcTagAssign.assignToCustomer", method: "POST", path: "/orgs/{organizationId}/nfc-tags/{id}/assign/{customerId}", orgScoped: true, pathParams: ["id","customerId"], query: [], body: null, response: "json", idempotent: false },
   { key: "nfcTagTransactions.list", method: "GET", path: "/orgs/{organizationId}/nfc-tag-transactions", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","controllerId","tapId","actorType","origin","medium","status","cancelReason","amount","projectedBalance","cardBalanceBefore","cardBalanceAfter","controllerSequence","occurredAt","syncedAt","confirmedAt","expiresAt","createdAt","updatedAt","transactionId","nfcTagId","actorId","reasonTranslationKey","description","reasonTranslationData","hasController","hasNoController"], body: null, response: "json", idempotent: true },
   { key: "nfcTagTransactions.get", method: "GET", path: "/orgs/{organizationId}/nfc-tag-transactions/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "nativeDevices.list", method: "GET", path: "/orgs/{organizationId}/native-devices", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
@@ -161,58 +164,58 @@ const OPS: readonly OperationMeta[] = [
   { key: "nativeDevices.delete", method: "DELETE", path: "/orgs/{organizationId}/native-devices/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "nativeDevices.update", method: "PATCH", path: "/orgs/{organizationId}/native-devices/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "nativeDevices.getScreenshot", method: "GET", path: "/orgs/{organizationId}/native-devices/{id}/screenshot", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "nativeDevices.uploadSlide", method: "POST", path: "/orgs/{organizationId}/native-devices/slides", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
   { key: "nativeDevices.applyConfigToSameKind", method: "POST", path: "/orgs/{organizationId}/native-devices/{id}/apply-to-same-kind", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "nativeDevices.sendCommand", method: "POST", path: "/orgs/{organizationId}/native-devices/{id}/command", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "nativeDevices.slides.upload", method: "POST", path: "/orgs/{organizationId}/native-devices/slides", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
   { key: "nativeDeviceSounds.get", method: "GET", path: "/orgs/{organizationId}/native-device-sounds", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "nativeDeviceSounds.update", method: "PUT", path: "/orgs/{organizationId}/native-device-sounds", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
   { key: "nativeDeviceSounds.upload", method: "POST", path: "/orgs/{organizationId}/native-device-sounds/upload", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
-  { key: "nativeDeviceSounds.getFile", method: "GET", path: "/orgs/{organizationId}/native-device-sounds/{file}", orgScoped: true, pathParams: ["file"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "nativeDeviceSounds.files.get", method: "GET", path: "/orgs/{organizationId}/native-device-sounds/{file}", orgScoped: true, pathParams: ["file"], query: [], body: null, response: "binary", idempotent: true },
   { key: "realtime.subscribe", method: "GET", path: "/orgs/{organizationId}/realtime/subscribe", orgScoped: true, pathParams: [], query: ["events","channel"], body: null, response: "binary", idempotent: true },
-  { key: "calls.listVoip", method: "GET", path: "/orgs/{organizationId}/calls", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","contactId","currentTranscriptionId","state","direction","recordingStatus","duration","createdAt","updatedAt","externalId","to","from","maybeCallerName","hasLogs","hasNoLogs","hasTasks","hasNoTasks","hasTranscriptions","hasNoTranscriptions","logId","taskId","transcriptionId","hasCustomer","hasNoCustomer","hasContact","hasNoContact","hasCurrentTranscription","hasNoCurrentTranscription","search","phoneNumber"], body: null, response: "json", idempotent: true },
-  { key: "calls.initiate", method: "POST", path: "/orgs/{organizationId}/calls", orgScoped: true, pathParams: [], query: [], body: "json", response: "none", idempotent: false },
-  { key: "calls.getVoip", method: "GET", path: "/orgs/{organizationId}/calls/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "calls.list", method: "GET", path: "/orgs/{organizationId}/calls", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","contactId","currentTranscriptionId","state","direction","recordingStatus","duration","createdAt","updatedAt","externalId","to","from","maybeCallerName","hasLogs","hasNoLogs","hasTasks","hasNoTasks","hasTranscriptions","hasNoTranscriptions","logId","taskId","transcriptionId","hasCustomer","hasNoCustomer","hasContact","hasNoContact","hasCurrentTranscription","hasNoCurrentTranscription","search","phoneNumber"], body: null, response: "json", idempotent: true },
+  { key: "calls.create", method: "POST", path: "/orgs/{organizationId}/calls", orgScoped: true, pathParams: [], query: [], body: "json", response: "none", idempotent: false },
+  { key: "calls.get", method: "GET", path: "/orgs/{organizationId}/calls/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "calls.retranscribe", method: "POST", path: "/orgs/{organizationId}/calls/{callId}/retranscribe", orgScoped: true, pathParams: ["callId"], query: [], body: null, response: "json", idempotent: false },
   { key: "calls.resummarize", method: "POST", path: "/orgs/{organizationId}/calls/{callId}/resummarize", orgScoped: true, pathParams: ["callId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "calls.downloadRecording", method: "GET", path: "/orgs/{organizationId}/calls/{callId}/recording", orgScoped: true, pathParams: ["callId"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "calls.getRecording", method: "GET", path: "/orgs/{organizationId}/calls/{callId}/recording", orgScoped: true, pathParams: ["callId"], query: [], body: null, response: "binary", idempotent: true },
   { key: "calls.sendOrganizationDetails", method: "POST", path: "/orgs/{organizationId}/calls/{callId}/send-organization-details", orgScoped: true, pathParams: ["callId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "integrations.listAccounts", method: "GET", path: "/orgs/{organizationId}/integrations/voys/accounts", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "integrations.getPhonebook", method: "GET", path: "/orgs/{organizationId}/integrations/voys/phonebook", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
   { key: "inbox.getWebsiteEmbed", method: "GET", path: "/orgs/{organizationId}/inbox/website/embed", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "inbox.listThreads", method: "GET", path: "/orgs/{organizationId}/inbox", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalThreadId","customerId","contactId","channel","status","lastMessageDirection","aiAssistantMode","hasUnread","participantLastSeenAt","lastMessageAt","staffTypingExpiresAt","participantTypingExpiresAt","participantUnreadFollowupEmailSentAt","pinnedAt","aiAssistantPausedUntil","createdAt","updatedAt","participantExternalId","participantPhone","participantEmail","participantDisplayName","participantAvatarS3Folder","participantAvatarS3Key","participantUserAgent","participantIpAddress","participantLocale","participantCurrentPageUrl","lastMessagePreview","participantCustomFields","participantTracingData","hasEmailReplyTokens","hasNoEmailReplyTokens","hasMessages","hasNoMessages","hasEvents","hasNoEvents","hasAiHandoffs","hasNoAiHandoffs","hasTags","hasNoTags","hasTasks","hasNoTasks","emailReplyTokenId","messageId","eventId","aiHandoffId","tagId","taskId","hasCustomer","hasNoCustomer","hasContact","hasNoContact","search"], body: null, response: "json", idempotent: true },
-  { key: "inbox.listTags", method: "GET", path: "/orgs/{organizationId}/inbox/tags", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","aiCanApply","createdAt","updatedAt","name","color","hasThreads","hasNoThreads","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","threadId","eventLogId","auditLogId"], body: null, response: "json", idempotent: true },
-  { key: "inbox.createTag", method: "POST", path: "/orgs/{organizationId}/inbox/tags", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.getTag", method: "GET", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "inbox.deleteTag", method: "DELETE", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
-  { key: "inbox.updateTag", method: "PATCH", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.getThread", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "inbox.updateThread", method: "PATCH", path: "/orgs/{organizationId}/inbox/threads/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.getThreadParticipantProfile", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/participant-profile", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "inbox.listThreadMessages", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{threadId}/messages", orgScoped: true, pathParams: ["threadId"], query: ["page","limit","sortBy","sortDir","include","externalMessageId","replyToMessageId","sentByUserId","direction","outboundSenderType","sentAt","deliveredAt","readAt","failedAt","editedAt","deletedAt","createdAt","body","deliveryErrorMessage","reactions","metadata","hasReplies","hasNoReplies","hasAttachments","hasNoAttachments","replyId","attachmentId","hasReplyToMessage","hasNoReplyToMessage","hasSentByUser","hasNoSentByUser"], body: null, response: "json", idempotent: true },
-  { key: "inbox.downloadThreadParticipantAvatar", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/participant-avatar", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
   { key: "inbox.getChannelAvailability", method: "GET", path: "/orgs/{organizationId}/inbox/channel-availability", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "inbox.getUnreadCount", method: "GET", path: "/orgs/{organizationId}/inbox/unread-count", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "inbox.markAllThreadsRead", method: "POST", path: "/orgs/{organizationId}/inbox/threads/mark-all-read", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.sendMessage", method: "POST", path: "/orgs/{organizationId}/inbox/messages", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.signalTyping", method: "POST", path: "/orgs/{organizationId}/inbox/threads/typing", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.getThreadTyping", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/typing", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "inbox.syncMessengerConversations", method: "POST", path: "/orgs/{organizationId}/inbox/sync-messenger-conversations", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.syncThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/sync", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.exportThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/export", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: false },
-  { key: "inbox.archiveThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/archive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.unarchiveThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/unarchive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.archiveThreads", method: "POST", path: "/orgs/{organizationId}/inbox/threads/bulk-archive", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.unarchiveThreads", method: "POST", path: "/orgs/{organizationId}/inbox/threads/bulk-unarchive", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.generateAiDraftReply", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/generate-ai-draft-reply", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.previewOutboundTranslation", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{threadId}/preview-outbound-translation", orgScoped: true, pathParams: ["threadId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "inbox.ensureThreadTranslations", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/ensure-translations", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "inbox.getTranslationSettings", method: "GET", path: "/orgs/{organizationId}/inbox/translation-settings", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "inbox.redetectThreadLanguage", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/detect-language", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.markThreadInboundDelivered", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/mark-inbound-delivered", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.pinThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/pin", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.unpinThread", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/unpin", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.deleteMessage", method: "POST", path: "/orgs/{organizationId}/inbox/messages/{id}/delete", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "inbox.editMessage", method: "PATCH", path: "/orgs/{organizationId}/inbox/messages/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.list", method: "GET", path: "/orgs/{organizationId}/inbox", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalThreadId","customerId","contactId","channel","status","lastMessageDirection","aiAssistantMode","hasUnread","participantLastSeenAt","lastMessageAt","staffTypingExpiresAt","participantTypingExpiresAt","participantUnreadFollowupEmailSentAt","pinnedAt","aiAssistantPausedUntil","createdAt","updatedAt","participantExternalId","participantPhone","participantEmail","participantDisplayName","participantAvatarS3Folder","participantAvatarS3Key","participantUserAgent","participantIpAddress","participantLocale","participantCurrentPageUrl","lastMessagePreview","participantCustomFields","participantTracingData","hasEmailReplyTokens","hasNoEmailReplyTokens","hasMessages","hasNoMessages","hasEvents","hasNoEvents","hasAiHandoffs","hasNoAiHandoffs","hasTags","hasNoTags","hasTasks","hasNoTasks","emailReplyTokenId","messageId","eventId","aiHandoffId","tagId","taskId","hasCustomer","hasNoCustomer","hasContact","hasNoContact","search"], body: null, response: "json", idempotent: true },
+  { key: "inbox.threads.get", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "inbox.threads.update", method: "PATCH", path: "/orgs/{organizationId}/inbox/threads/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.getParticipantProfile", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/participant-profile", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "inbox.threads.getParticipantAvatar", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/participant-avatar", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
+  { key: "inbox.threads.markAllRead", method: "POST", path: "/orgs/{organizationId}/inbox/threads/mark-all-read", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.signalTyping", method: "POST", path: "/orgs/{organizationId}/inbox/threads/typing", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.getTyping", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{id}/typing", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "inbox.threads.sync", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/sync", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.export", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/export", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: false },
+  { key: "inbox.threads.archive", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/archive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.unarchive", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/unarchive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.archiveMany", method: "POST", path: "/orgs/{organizationId}/inbox/threads/bulk-archive", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.unarchiveMany", method: "POST", path: "/orgs/{organizationId}/inbox/threads/bulk-unarchive", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.generateAiDraftReply", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/generate-ai-draft-reply", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.previewOutboundTranslation", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{threadId}/preview-outbound-translation", orgScoped: true, pathParams: ["threadId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.threads.ensureTranslations", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/ensure-translations", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.detectLanguage", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/detect-language", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.markInboundDelivered", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/mark-inbound-delivered", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.pin", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/pin", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.unpin", method: "POST", path: "/orgs/{organizationId}/inbox/threads/{id}/unpin", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.threads.messages.list", method: "GET", path: "/orgs/{organizationId}/inbox/threads/{threadId}/messages", orgScoped: true, pathParams: ["threadId"], query: ["page","limit","sortBy","sortDir","include","externalMessageId","replyToMessageId","sentByUserId","direction","outboundSenderType","sentAt","deliveredAt","readAt","failedAt","editedAt","deletedAt","createdAt","body","deliveryErrorMessage","reactions","metadata","hasReplies","hasNoReplies","hasAttachments","hasNoAttachments","replyId","attachmentId","hasReplyToMessage","hasNoReplyToMessage","hasSentByUser","hasNoSentByUser"], body: null, response: "json", idempotent: true },
+  { key: "inbox.tags.list", method: "GET", path: "/orgs/{organizationId}/inbox/tags", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","aiCanApply","createdAt","updatedAt","name","color","hasThreads","hasNoThreads","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","threadId","eventLogId","auditLogId"], body: null, response: "json", idempotent: true },
+  { key: "inbox.tags.create", method: "POST", path: "/orgs/{organizationId}/inbox/tags", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.tags.get", method: "GET", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "inbox.tags.delete", method: "DELETE", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
+  { key: "inbox.tags.update", method: "PATCH", path: "/orgs/{organizationId}/inbox/tags/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.messages.send", method: "POST", path: "/orgs/{organizationId}/inbox/messages", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "inbox.messages.delete", method: "POST", path: "/orgs/{organizationId}/inbox/messages/{id}/delete", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "inbox.messages.update", method: "PATCH", path: "/orgs/{organizationId}/inbox/messages/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "search.search", method: "GET", path: "/orgs/{organizationId}/search", orgScoped: true, pathParams: [], query: ["indexes","query","skip","limit","limits","data"], body: null, response: "json", idempotent: true },
   { key: "customers.list", method: "GET", path: "/orgs/{organizationId}/customers", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerType","status","consentToCommunications","consentToMarketing","displayId","birthday","createdAt","updatedAt","firstName","lastName","email","phone","address","city","state","zipCode","country","vatNumber","notes","locale","metadata","customFields","hasMeterConsumptionBatches","hasNoMeterConsumptionBatches","hasInvoices","hasNoInvoices","hasReservations","hasNoReservations","hasBookingPromoCodeRedemptions","hasNoBookingPromoCodeRedemptions","hasReservationGroups","hasNoReservationGroups","hasVoipCalls","hasNoVoipCalls","hasOccupations","hasNoOccupations","hasPayments","hasNoPayments","hasMandates","hasNoMandates","hasMandateAgreements","hasNoMandateAgreements","hasSignatureRequests","hasNoSignatureRequests","hasNfcTags","hasNoNfcTags","hasTasks","hasNoTasks","hasPeppolRecipients","hasNoPeppolRecipients","hasDocuments","hasNoDocuments","hasAccessMethods","hasNoAccessMethods","hasAccessMethodOperationTargets","hasNoAccessMethodOperationTargets","hasAccessLogEntries","hasNoAccessLogEntries","hasNotificationDeliveries","hasNoNotificationDeliveries","hasComments","hasNoComments","hasContacts","hasNoContacts","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","hasIdentityDocumentScans","hasNoIdentityDocumentScans","hasIdentityDocumentScanMatchSuggestions","hasNoIdentityDocumentScanMatchSuggestions","hasInboxThreads","hasNoInboxThreads","hasVehiclePresences","hasNoVehiclePresences","hasLedgerOpeningBalances","hasNoLedgerOpeningBalances","hasPortalSessions","hasNoPortalSessions","meterConsumptionBatchId","invoiceId","reservationId","bookingPromoCodeRedemptionId","reservationGroupId","voipCallId","occupationId","paymentId","mandateId","mandateAgreementId","signatureRequestId","nfcTagId","taskId","peppolRecipientId","documentId","accessMethodId","accessMethodOperationTargetId","accessLogEntryId","notificationDeliveryId","commentId","contactId","eventLogId","auditLogId","identityDocumentScanId","identityDocumentScanMatchSuggestionId","inboxThreadId","vehiclePresenceId","ledgerOpeningBalanceId","portalSessionId","search"], body: null, response: "json", idempotent: true },
   { key: "customers.create", method: "POST", path: "/orgs/{organizationId}/customers", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
@@ -228,24 +231,25 @@ const OPS: readonly OperationMeta[] = [
   { key: "customers.getCallCard", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/call-card", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.getKeyInfo", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/key-info", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.getFacePortrait", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/face-portrait", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "customers.generateXlsxExport", method: "POST", path: "/orgs/{organizationId}/customers/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
+  { key: "customers.export", method: "POST", path: "/orgs/{organizationId}/customers/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
   { key: "customers.getInvoiceOverviewPdf", method: "GET", path: "/orgs/{organizationId}/customers/{id}/invoice-overview-pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
   { key: "customers.getInvoiceOverviewXlsx", method: "GET", path: "/orgs/{organizationId}/customers/{id}/invoice-overview-xlsx", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
   { key: "customers.sendInvoiceOverviewPdfToIpad", method: "POST", path: "/orgs/{organizationId}/customers/{id}/send-invoice-overview-pdf-to-ipad", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "customers.export", method: "POST", path: "/orgs/{organizationId}/customers/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "customers.listContacts", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/contacts", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customers.exportToAccounting", method: "POST", path: "/orgs/{organizationId}/customers/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "customers.listGuardedLedgerBalances", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/guarded-ledger-balances", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.listLedgerAccounts", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/ledger-accounts", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.listLedgerAccountEntries", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/ledger-accounts/{ledger}/entries", orgScoped: true, pathParams: ["customerId","ledger"], query: [], body: null, response: "json", idempotent: true },
-  { key: "customers.getOustandingBalance", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/balance", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customers.getOutstandingBalance", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/balance", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.getProducts", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/products", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.listExtendOccupationCreditSources", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/invoices/extend-occupation-credit-sources", orgScoped: true, pathParams: ["customerId"], query: ["terrainId","excludeInvoiceId"], body: null, response: "json", idempotent: true },
-  { key: "customers.listLedgerOpeningBalances", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/ledger-opening-balances", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "customers.createLedgerOpeningBalance", method: "POST", path: "/orgs/{organizationId}/customers/{customerId}/ledger-opening-balances", orgScoped: true, pathParams: ["customerId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "customers.listOutstandingConsumption", method: "GET", path: "/orgs/{organizationId}/customers/outstanding-consumption", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","hasWaterOutstanding","hasElectricityOutstanding","hasGasOutstanding","customerType","lastUtilityInvoiceMinDaysAgo","autoBillEnabled"], body: null, response: "json", idempotent: true },
   { key: "customers.getConsumptionSummary", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/consumption", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customers.invoiceAllConsumption", method: "POST", path: "/orgs/{organizationId}/customers/{customerId}/consumption/invoice", orgScoped: true, pathParams: ["customerId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "customers.invoiceBookSendAndPrint", method: "POST", path: "/orgs/{organizationId}/customers/{customerId}/consumption/invoice-book-send-print", orgScoped: true, pathParams: ["customerId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customers.contacts.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/contacts", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customers.ledgerOpeningBalances.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/ledger-opening-balances", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "customers.ledgerOpeningBalances.create", method: "POST", path: "/orgs/{organizationId}/customers/{customerId}/ledger-opening-balances", orgScoped: true, pathParams: ["customerId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "customers.meters.getOpenBatch", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/meters/{meterId}/batch", orgScoped: true, pathParams: ["customerId","meterId"], query: [], body: null, response: "json", idempotent: true },
   { key: "contacts.list", method: "GET", path: "/orgs/{organizationId}/contacts", orgScoped: true, pathParams: [], query: ["search","limit"], body: null, response: "json", idempotent: true },
   { key: "contacts.create", method: "POST", path: "/orgs/{organizationId}/contacts", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "contacts.get", method: "GET", path: "/orgs/{organizationId}/contacts/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
@@ -255,26 +259,26 @@ const OPS: readonly OperationMeta[] = [
   { key: "invoices.create", method: "POST", path: "/orgs/{organizationId}/invoices", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.getDashboardStats", method: "GET", path: "/orgs/{organizationId}/invoices/dashboard-stats", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "invoices.get", method: "GET", path: "/orgs/{organizationId}/invoices/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "invoices.replace", method: "PUT", path: "/orgs/{organizationId}/invoices/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "invoices.update", method: "PUT", path: "/orgs/{organizationId}/invoices/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "invoices.delete", method: "DELETE", path: "/orgs/{organizationId}/invoices/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "invoices.getPdf", method: "GET", path: "/orgs/{organizationId}/invoices/{id}/pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "invoices.generatePersonalUrl", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "invoices.createPersonalUrl", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.updateMandate", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/mandate", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.updateAutomatedReminders", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/automated-reminders", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.previewBundleLines", method: "POST", path: "/orgs/{organizationId}/invoices/preview-bundle-lines", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.book", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/book", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.getNavigation", method: "GET", path: "/orgs/{organizationId}/invoices/{id}/navigation", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "invoices.sendPdfToPrinter", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: false },
+  { key: "invoices.printPdf", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "none", idempotent: false },
   { key: "invoices.getPaymentInformation", method: "GET", path: "/orgs/{organizationId}/invoices/{id}/payment-info", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "invoices.sendNewNotification", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-notification", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "invoices.sendReminderNotification", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-reminder", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "invoices.sendNotification", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-notification", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "invoices.sendReminder", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-reminder", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.copy", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/copy", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "invoices.reverse", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/reverse", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "invoices.recalculate", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/recalculate", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "invoices.revertToDraft", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/revert-to-draft", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.restoreVersion", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/restore-version", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "invoices.moveToCustomer", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/move-to-customer", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "invoices.export", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "invoices.exportToAccounting", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "invoices.sendPdfToIpad", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-pdf-to-ipad", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "invoices.sendOverPeppol", method: "POST", path: "/orgs/{organizationId}/invoices/{id}/send-over-peppol", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: false },
   { key: "invoices.listPayments", method: "GET", path: "/orgs/{organizationId}/invoices/{invoiceId}/terminal-payments", orgScoped: true, pathParams: ["invoiceId"], query: [], body: null, response: "json", idempotent: true },
@@ -295,34 +299,33 @@ const OPS: readonly OperationMeta[] = [
   { key: "meters.getCapabilities", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/capabilities", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
   { key: "meters.listExternal", method: "GET", path: "/orgs/{organizationId}/meters/external", orgScoped: true, pathParams: [], query: ["provider","excludeExisting","includeSerials"], body: null, response: "json", idempotent: true },
   { key: "meters.getExternalName", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/external-name", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "meters.synchronize", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/sync", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "meters.generateXlsxExport", method: "POST", path: "/orgs/{organizationId}/meters/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
-  { key: "meters.importXlsx", method: "POST", path: "/orgs/{organizationId}/meters/import", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
+  { key: "meters.sync", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/sync", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "meters.export", method: "POST", path: "/orgs/{organizationId}/meters/export", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: false },
+  { key: "meters.import", method: "POST", path: "/orgs/{organizationId}/meters/import", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
   { key: "meters.setSwitchState", method: "PUT", path: "/orgs/{organizationId}/meters/{meterId}/switch", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: true },
   { key: "meters.listAmperageOptions", method: "GET", path: "/orgs/{organizationId}/meters/amperage-options", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "meters.setCurrentAmperage", method: "PUT", path: "/orgs/{organizationId}/meters/{meterId}/amperage", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "meters.assignToTerrain", method: "PUT", path: "/orgs/{organizationId}/meters/{meterId}/assign/{terrainId}", orgScoped: true, pathParams: ["meterId","terrainId"], query: [], body: null, response: "json", idempotent: true },
   { key: "meters.unassign", method: "PUT", path: "/orgs/{organizationId}/meters/{meterId}/unassign", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
   { key: "meters.clearAlarms", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/alarms/clear", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "none", idempotent: false },
-  { key: "meters.resetAmperageWarningNotificationCount", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/amperage-warnings/reset", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "meters.getReadings", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/readings", orgScoped: true, pathParams: ["meterId"], query: ["start","end","targetDate","includeClosestFallback","raw"], body: null, response: "json", idempotent: true },
-  { key: "meters.addReading", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/readings", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "meters.resetAmperageWarnings", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/amperage-warnings/reset", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: false },
   { key: "meters.getConsumptionTrends", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/consumption-trends", orgScoped: true, pathParams: ["meterId"], query: ["start","end","granularity"], body: null, response: "json", idempotent: true },
   { key: "meters.getParkConsumptionTrends", method: "GET", path: "/orgs/{organizationId}/meters/consumption-trends", orgScoped: true, pathParams: [], query: ["start","end","types","providers","granularity"], body: null, response: "json", idempotent: true },
-  { key: "meters.deleteReading", method: "DELETE", path: "/orgs/{organizationId}/meters/readings/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "meters.getLastReading", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/readings/last", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "meters.getBatchesBy", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/batches", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "meterAssign.assign", method: "PUT", path: "/orgs/{organizationId}/meters/{meterId}/assign/{terrainId}", orgScoped: true, pathParams: ["meterId","terrainId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "meters.listBatches", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/batches", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "meters.readings.list", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/readings", orgScoped: true, pathParams: ["meterId"], query: ["start","end","targetDate","includeClosestFallback","raw"], body: null, response: "json", idempotent: true },
+  { key: "meters.readings.create", method: "POST", path: "/orgs/{organizationId}/meters/{meterId}/readings", orgScoped: true, pathParams: ["meterId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "meters.readings.delete", method: "DELETE", path: "/orgs/{organizationId}/meters/readings/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "meters.readings.getLast", method: "GET", path: "/orgs/{organizationId}/meters/{meterId}/readings/last", orgScoped: true, pathParams: ["meterId"], query: [], body: null, response: "json", idempotent: true },
   { key: "integrationAlarms.list", method: "GET", path: "/orgs/{organizationId}/integration-alarms", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalId","meterId","icyControllerId","startedAt","resolvedAt","createdAt","updatedAt","message","metadata","hasMeter","hasNoMeter","hasIcyController","hasNoIcyController","search"], body: null, response: "json", idempotent: true },
   { key: "integrationAlarms.get", method: "GET", path: "/orgs/{organizationId}/integration-alarms/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "consumption.markBatchAsInvoiced", method: "POST", path: "/orgs/{organizationId}/consumption/batches/{batchId}/mark-invoiced", orgScoped: true, pathParams: ["batchId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "consumption.markBatchAsNotInvoiced", method: "POST", path: "/orgs/{organizationId}/consumption/batches/{batchId}/mark-not-invoiced", orgScoped: true, pathParams: ["batchId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "customerMeters.getOpenBatch", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/meters/{meterId}/batch", orgScoped: true, pathParams: ["customerId","meterId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "consumption.batches.markInvoiced", method: "POST", path: "/orgs/{organizationId}/consumption/batches/{batchId}/mark-invoiced", orgScoped: true, pathParams: ["batchId"], query: [], body: null, response: "json", idempotent: false },
+  { key: "consumption.batches.markNotInvoiced", method: "POST", path: "/orgs/{organizationId}/consumption/batches/{batchId}/mark-not-invoiced", orgScoped: true, pathParams: ["batchId"], query: [], body: null, response: "json", idempotent: false },
   { key: "occupations.list", method: "GET", path: "/orgs/{organizationId}/occupations", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","reservationId","extendProductId","occupationType","price","paidUntil","invoicedUntil","createdAt","updatedAt","description","customerId","terrainId","rentPeriod","customFields","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","eventLogId","auditLogId","hasReservation","hasNoReservation","hasExtendProduct","hasNoExtendProduct","search"], body: null, response: "json", idempotent: true },
   { key: "occupations.create", method: "POST", path: "/orgs/{organizationId}/occupations", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "occupations.get", method: "GET", path: "/orgs/{organizationId}/occupations/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "occupations.delete", method: "DELETE", path: "/orgs/{organizationId}/occupations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "occupations.update", method: "PATCH", path: "/orgs/{organizationId}/occupations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "occupations.getByTerrainId", method: "GET", path: "/orgs/{organizationId}/occupations/terrains/{terrainId}", orgScoped: true, pathParams: ["terrainId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "occupations.getByTerrain", method: "GET", path: "/orgs/{organizationId}/occupations/terrains/{terrainId}", orgScoped: true, pathParams: ["terrainId"], query: [], body: null, response: "json", idempotent: true },
   { key: "occupations.createExtendDraftInvoices", method: "POST", path: "/orgs/{organizationId}/occupations/extend-draft-invoices", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "controllers.list", method: "GET", path: "/orgs/{organizationId}/controllers", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","controllerGroupId","tariffPlanId","paymentPointId","type","createdAt","updatedAt","lastSeenAt","lastSyncAt","name","efuseId","publicKeyPem","model","version","shortCode","controllerSettingsId","metadata","commandManifest","hasNfcTagTransactions","hasNoNfcTagTransactions","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","nfcTagTransactionId","eventLogId","auditLogId","hasControllerGroup","hasNoControllerGroup","hasTariffPlan","hasNoTariffPlan","hasPaymentPoint","hasNoPaymentPoint"], body: null, response: "json", idempotent: true },
   { key: "controllers.get", method: "GET", path: "/orgs/{organizationId}/controllers/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
@@ -358,9 +361,9 @@ const OPS: readonly OperationMeta[] = [
   { key: "thermostats.get", method: "GET", path: "/orgs/{organizationId}/thermostats/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "thermostats.delete", method: "DELETE", path: "/orgs/{organizationId}/thermostats/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "thermostats.update", method: "PATCH", path: "/orgs/{organizationId}/thermostats/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "thermostats.sendCommand", method: "POST", path: "/orgs/{organizationId}/thermostats/{id}/commands", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "thermostats.cancelCommand", method: "POST", path: "/orgs/{organizationId}/thermostats/{id}/commands/{commandId}/cancel", orgScoped: true, pathParams: ["id","commandId"], query: [], body: null, response: "json", idempotent: false },
   { key: "thermostatCommands.list", method: "GET", path: "/orgs/{organizationId}/thermostats/{id}/commands", orgScoped: true, pathParams: ["id"], query: ["page","limit","sortBy","sortDir","include","createdById","kind","status","evidence","attempts","nextAttemptAt","firstSentAt","lastSentAt","createdAt","finishedAt","settingKey","type","payload","lastError","parameters"], body: null, response: "json", idempotent: true },
-  { key: "thermostatCommands.send", method: "POST", path: "/orgs/{organizationId}/thermostats/{id}/commands", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "thermostatCommands.cancel", method: "POST", path: "/orgs/{organizationId}/thermostats/{id}/commands/{commandId}/cancel", orgScoped: true, pathParams: ["id","commandId"], query: [], body: null, response: "json", idempotent: false },
   { key: "meterCabinets.list", method: "GET", path: "/orgs/{organizationId}/meter-cabinets", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","terrainId","createdAt","updatedAt","name","description","hasMeters","hasNoMeters","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","meterId","eventLogId","auditLogId","hasTerrain","hasNoTerrain","search"], body: null, response: "json", idempotent: true },
   { key: "meterCabinets.create", method: "POST", path: "/orgs/{organizationId}/meter-cabinets", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "meterCabinets.get", method: "GET", path: "/orgs/{organizationId}/meter-cabinets/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
@@ -369,14 +372,14 @@ const OPS: readonly OperationMeta[] = [
   { key: "reservations.list", method: "GET", path: "/orgs/{organizationId}/reservations", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","preferredTerrainId","reservationGroupId","invoiceId","status","source","allowOnlinePayments","sendConfirmationEmails","numberOfToddlers","numberOfChildren","numberOfAdults","numberOfAnimals","checkIn","checkOut","checkedInAt","checkedOutAt","canceledAt","paidUntil","createdAt","updatedAt","holdExpiresAt","pendingPaymentMailSentAt","balanceReminderSentAt","arrivalReminderSentAt","checkoutFollowUpSentAt","displayId","note","customerId","licensePlates","bookingReference","customFields","bookingSnapshot","hasOccupations","hasNoOccupations","hasGuestSegments","hasNoGuestSegments","hasExtras","hasNoExtras","hasAccessMethods","hasNoAccessMethods","hasInvoiceItems","hasNoInvoiceItems","hasComments","hasNoComments","hasTasks","hasNoTasks","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","occupationId","guestSegmentId","extraId","accessMethodId","invoiceItemId","commentId","taskId","eventLogId","auditLogId","hasPreferredTerrain","hasNoPreferredTerrain","hasReservationGroup","hasNoReservationGroup","hasInvoice","hasNoInvoice","mapViewOn","mapUpcomingHorizonDays"], body: null, response: "json", idempotent: true },
   { key: "reservations.create", method: "POST", path: "/orgs/{organizationId}/reservations", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "reservations.get", method: "GET", path: "/orgs/{organizationId}/reservations/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "reservations.replace", method: "PUT", path: "/orgs/{organizationId}/reservations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "reservations.update", method: "PUT", path: "/orgs/{organizationId}/reservations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "reservations.checkIn", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/check-in", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "reservations.checkOut", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/check-out", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "reservations.revertCheckOut", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/revert-check-out", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "reservations.revertCheckIn", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/revert-check-in", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "reservations.cancel", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/cancel", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "reservations.revertCancel", method: "POST", path: "/orgs/{organizationId}/reservations/{id}/revert-cancel", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "reservations.getGroupFor", method: "GET", path: "/orgs/{organizationId}/reservations/{id}/group", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "reservations.getGroup", method: "GET", path: "/orgs/{organizationId}/reservations/{id}/group", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "customerReservations.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/reservations", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","preferredTerrainId","reservationGroupId","invoiceId","status","source","allowOnlinePayments","sendConfirmationEmails","numberOfToddlers","numberOfChildren","numberOfAdults","numberOfAnimals","checkIn","checkOut","checkedInAt","checkedOutAt","canceledAt","paidUntil","createdAt","updatedAt","holdExpiresAt","pendingPaymentMailSentAt","balanceReminderSentAt","arrivalReminderSentAt","checkoutFollowUpSentAt","displayId","note","licensePlates","bookingReference","customFields","bookingSnapshot","hasOccupations","hasNoOccupations","hasGuestSegments","hasNoGuestSegments","hasExtras","hasNoExtras","hasAccessMethods","hasNoAccessMethods","hasInvoiceItems","hasNoInvoiceItems","hasComments","hasNoComments","hasTasks","hasNoTasks","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","occupationId","guestSegmentId","extraId","accessMethodId","invoiceItemId","commentId","taskId","eventLogId","auditLogId","hasPreferredTerrain","hasNoPreferredTerrain","hasReservationGroup","hasNoReservationGroup","hasInvoice","hasNoInvoice","mapViewOn","mapUpcomingHorizonDays"], body: null, response: "json", idempotent: true },
   { key: "reservationGuestSegments.list", method: "GET", path: "/orgs/{organizationId}/reservations/{reservationId}/guest-segments", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: true },
   { key: "reservationGuestSegments.upsert", method: "POST", path: "/orgs/{organizationId}/reservations/{reservationId}/guest-segments", orgScoped: true, pathParams: ["reservationId"], query: [], body: "json", response: "json", idempotent: false },
@@ -388,35 +391,35 @@ const OPS: readonly OperationMeta[] = [
   { key: "reservationGroups.update", method: "PATCH", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}", orgScoped: true, pathParams: ["reservationGroupId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "reservationGroups.create", method: "POST", path: "/orgs/{organizationId}/reservation-groups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "reservationGroups.listCandidates", method: "GET", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/candidates", orgScoped: true, pathParams: ["reservationGroupId"], query: ["search"], body: null, response: "json", idempotent: true },
-  { key: "reservationGroupStays.add", method: "POST", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays", orgScoped: true, pathParams: ["reservationGroupId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "reservationGroupStays.link", method: "POST", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays/{reservationId}/link", orgScoped: true, pathParams: ["reservationGroupId","reservationId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "reservationGroupStays.remove", method: "DELETE", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays/{reservationId}", orgScoped: true, pathParams: ["reservationGroupId","reservationId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "reservationGroups.stays.add", method: "POST", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays", orgScoped: true, pathParams: ["reservationGroupId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "reservationGroups.stays.link", method: "POST", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays/{reservationId}/link", orgScoped: true, pathParams: ["reservationGroupId","reservationId"], query: [], body: null, response: "json", idempotent: false },
+  { key: "reservationGroups.stays.remove", method: "DELETE", path: "/orgs/{organizationId}/reservation-groups/{reservationGroupId}/stays/{reservationId}", orgScoped: true, pathParams: ["reservationGroupId","reservationId"], query: [], body: null, response: "json", idempotent: true },
   { key: "holidays.list", method: "GET", path: "/orgs/{organizationId}/holidays", orgScoped: true, pathParams: [], query: ["validFrom","validTo","kind","countryIsoCode","languageIsoCode","subdivisionCode","groupCode"], body: null, response: "json", idempotent: true },
   { key: "booking.getEmbed", method: "GET", path: "/orgs/{organizationId}/booking/embed", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "booking.getCatalog", method: "GET", path: "/orgs/{organizationId}/booking/catalog", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.updateTerrainTypeSettings", method: "PUT", path: "/orgs/{organizationId}/booking/accommodations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "booking.createRate", method: "POST", path: "/orgs/{organizationId}/booking/rates", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.updateRate", method: "PUT", path: "/orgs/{organizationId}/booking/rates/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "booking.deleteRate", method: "DELETE", path: "/orgs/{organizationId}/booking/rates/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.createExtra", method: "POST", path: "/orgs/{organizationId}/booking/extras", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.updateExtra", method: "PUT", path: "/orgs/{organizationId}/booking/extras/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "booking.deleteExtra", method: "DELETE", path: "/orgs/{organizationId}/booking/extras/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.createPromoCode", method: "POST", path: "/orgs/{organizationId}/booking/promo-codes", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.updatePromoCode", method: "PUT", path: "/orgs/{organizationId}/booking/promo-codes/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "booking.deletePromoCode", method: "DELETE", path: "/orgs/{organizationId}/booking/promo-codes/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.createClosure", method: "POST", path: "/orgs/{organizationId}/booking/closures", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.updateClosure", method: "PUT", path: "/orgs/{organizationId}/booking/closures/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "booking.deleteClosure", method: "DELETE", path: "/orgs/{organizationId}/booking/closures/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.listRequests", method: "GET", path: "/orgs/{organizationId}/booking/requests", orgScoped: true, pathParams: [], query: ["status","limit"], body: null, response: "json", idempotent: true },
-  { key: "booking.getReservationQuote", method: "GET", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/quote", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.applyReservationPromoCode", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/promo-code", orgScoped: true, pathParams: ["reservationId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.removeReservationPromoCode", method: "DELETE", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/promo-code", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.listPromoCodeRedemptions", method: "GET", path: "/orgs/{organizationId}/booking/promo-codes/{id}/redemptions", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "booking.createReservationInvoice", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/invoice", orgScoped: true, pathParams: ["reservationId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.createReservationInvoiceAdjustment", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/invoice-adjustment", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "booking.confirmRequest", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/confirm", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "booking.declineRequest", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/decline", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "booking.declineCancellationRequest", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/cancellation-request/decline", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.accommodations.update", method: "PUT", path: "/orgs/{organizationId}/booking/accommodations/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "booking.rates.create", method: "POST", path: "/orgs/{organizationId}/booking/rates", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.rates.update", method: "PUT", path: "/orgs/{organizationId}/booking/rates/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "booking.rates.delete", method: "DELETE", path: "/orgs/{organizationId}/booking/rates/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.extras.create", method: "POST", path: "/orgs/{organizationId}/booking/extras", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.extras.update", method: "PUT", path: "/orgs/{organizationId}/booking/extras/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "booking.extras.delete", method: "DELETE", path: "/orgs/{organizationId}/booking/extras/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.promoCodes.create", method: "POST", path: "/orgs/{organizationId}/booking/promo-codes", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.promoCodes.update", method: "PUT", path: "/orgs/{organizationId}/booking/promo-codes/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "booking.promoCodes.delete", method: "DELETE", path: "/orgs/{organizationId}/booking/promo-codes/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.promoCodes.redemptions.list", method: "GET", path: "/orgs/{organizationId}/booking/promo-codes/{id}/redemptions", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.closures.create", method: "POST", path: "/orgs/{organizationId}/booking/closures", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.closures.update", method: "PUT", path: "/orgs/{organizationId}/booking/closures/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "booking.closures.delete", method: "DELETE", path: "/orgs/{organizationId}/booking/closures/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.requests.list", method: "GET", path: "/orgs/{organizationId}/booking/requests", orgScoped: true, pathParams: [], query: ["status","limit"], body: null, response: "json", idempotent: true },
+  { key: "booking.requests.confirm", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/confirm", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "booking.requests.decline", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/decline", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.requests.declineCancellation", method: "POST", path: "/orgs/{organizationId}/booking/requests/{id}/cancellation-request/decline", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.reservations.getQuote", method: "GET", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/quote", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.reservations.applyPromoCode", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/promo-code", orgScoped: true, pathParams: ["reservationId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.reservations.removePromoCode", method: "DELETE", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/promo-code", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "booking.reservations.createInvoice", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/invoice", orgScoped: true, pathParams: ["reservationId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "booking.reservations.createInvoiceAdjustment", method: "POST", path: "/orgs/{organizationId}/booking/reservations/{reservationId}/invoice-adjustment", orgScoped: true, pathParams: ["reservationId"], query: [], body: null, response: "json", idempotent: false },
   { key: "weather.listDaily", method: "GET", path: "/orgs/{organizationId}/weather", orgScoped: true, pathParams: [], query: ["from","to"], body: null, response: "json", idempotent: true },
   { key: "addresses.listSuggestions", method: "GET", path: "/orgs/{organizationId}/addresses/suggestions", orgScoped: true, pathParams: [], query: ["query","zipCode","city","countryCode","limit","mode"], body: null, response: "json", idempotent: true },
   { key: "documents.list", method: "GET", path: "/orgs/{organizationId}/documents", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","externalId","versionId","status","createdAt","updatedAt","name","source","key","previewKey","storageClass","contentType","size","etag","sha256","filename","extension","userMetadata","customFields","metadata","hasSignatureRequestSources","hasNoSignatureRequestSources","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","hasPrintQueueJobs","hasNoPrintQueueJobs","signatureRequestSourceId","eventLogId","auditLogId","printQueueJobId","hasCustomer","hasNoCustomer"], body: null, response: "json", idempotent: true },
@@ -424,7 +427,7 @@ const OPS: readonly OperationMeta[] = [
   { key: "documents.update", method: "PUT", path: "/orgs/{organizationId}/documents/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "documents.delete", method: "DELETE", path: "/orgs/{organizationId}/documents/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
   { key: "documents.getPdf", method: "GET", path: "/orgs/{organizationId}/documents/{documentId}/pdf", orgScoped: true, pathParams: ["documentId"], query: ["iframe"], body: null, response: "binary", idempotent: true },
-  { key: "documents.getDownload", method: "GET", path: "/orgs/{organizationId}/documents/{documentId}/download", orgScoped: true, pathParams: ["documentId"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "documents.download", method: "GET", path: "/orgs/{organizationId}/documents/{documentId}/download", orgScoped: true, pathParams: ["documentId"], query: [], body: null, response: "binary", idempotent: true },
   { key: "documents.ensurePreview", method: "POST", path: "/orgs/{organizationId}/documents/{documentId}/preview", orgScoped: true, pathParams: ["documentId"], query: [], body: null, response: "json", idempotent: false },
   { key: "documents.archive", method: "POST", path: "/orgs/{organizationId}/documents/{id}/archive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "documents.unarchive", method: "POST", path: "/orgs/{organizationId}/documents/{id}/unarchive", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
@@ -434,14 +437,14 @@ const OPS: readonly OperationMeta[] = [
   { key: "signatureRequests.list", method: "GET", path: "/orgs/{organizationId}/signature-requests", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","signedDocumentId","createdById","status","pageCount","reminderAfterDays","timestampedAt","expiresAt","sentAt","completedAt","createdAt","updatedAt","title","message","customerId","sourceDocumentId","sourceKey","sourceSha256","signedSha256","stampedSha256","sealFingerprint","timestampAuthority","hasSigners","hasNoSigners","hasFields","hasNoFields","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","signerId","fieldId","eventLogId","auditLogId","hasSignedDocument","hasNoSignedDocument","search"], body: null, response: "json", idempotent: true },
   { key: "signatureRequests.create", method: "POST", path: "/orgs/{organizationId}/signature-requests", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
   { key: "signatureRequests.get", method: "GET", path: "/orgs/{organizationId}/signature-requests/{requestId}", orgScoped: true, pathParams: ["requestId"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "signatureRequests.deleteDraft", method: "DELETE", path: "/orgs/{organizationId}/signature-requests/{requestId}", orgScoped: true, pathParams: ["requestId"], query: [], body: null, response: "none", idempotent: true },
-  { key: "signatureRequests.updateDraft", method: "PATCH", path: "/orgs/{organizationId}/signature-requests/{requestId}", orgScoped: true, pathParams: ["requestId"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "signatureRequests.delete", method: "DELETE", path: "/orgs/{organizationId}/signature-requests/{requestId}", orgScoped: true, pathParams: ["requestId"], query: [], body: null, response: "none", idempotent: true },
+  { key: "signatureRequests.update", method: "PATCH", path: "/orgs/{organizationId}/signature-requests/{requestId}", orgScoped: true, pathParams: ["requestId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "signatureRequests.send", method: "POST", path: "/orgs/{organizationId}/signature-requests/{requestId}/send", orgScoped: true, pathParams: ["requestId"], query: [], body: null, response: "json", idempotent: false },
   { key: "signatureRequests.revertToDraft", method: "POST", path: "/orgs/{organizationId}/signature-requests/{requestId}/revert-to-draft", orgScoped: true, pathParams: ["requestId"], query: [], body: null, response: "json", idempotent: false },
   { key: "signatureRequests.cancel", method: "POST", path: "/orgs/{organizationId}/signature-requests/{requestId}/cancel", orgScoped: true, pathParams: ["requestId"], query: [], body: null, response: "json", idempotent: false },
-  { key: "signatureRequests.remindSigner", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/remind", orgScoped: true, pathParams: ["signerId"], query: [], body: null, response: "none", idempotent: false },
-  { key: "signatureRequests.sendSignerToTablet", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/send-to-tablet", orgScoped: true, pathParams: ["signerId"], query: [], body: "json", response: "none", idempotent: false },
-  { key: "signatureRequests.startTabletSigningSession", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/tablet-session", orgScoped: true, pathParams: ["signerId"], query: [], body: null, response: "json", idempotent: false },
+  { key: "signatureRequests.signers.remind", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/remind", orgScoped: true, pathParams: ["signerId"], query: [], body: null, response: "none", idempotent: false },
+  { key: "signatureRequests.signers.sendToTablet", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/send-to-tablet", orgScoped: true, pathParams: ["signerId"], query: [], body: "json", response: "none", idempotent: false },
+  { key: "signatureRequests.signers.startTabletSession", method: "POST", path: "/orgs/{organizationId}/signature-requests/signers/{signerId}/tablet-session", orgScoped: true, pathParams: ["signerId"], query: [], body: null, response: "json", idempotent: false },
   { key: "vies.validateVatNumber", method: "POST", path: "/orgs/{organizationId}/vies/validate", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "payments.listMethodStatuses", method: "GET", path: "/orgs/{organizationId}/payments/method-statuses", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "payments.getPdf", method: "GET", path: "/orgs/{organizationId}/payments/{id}/pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
@@ -460,11 +463,11 @@ const OPS: readonly OperationMeta[] = [
   { key: "payments.skipDelay", method: "POST", path: "/orgs/{organizationId}/payments/{paymentId}/skip-delay", orgScoped: true, pathParams: ["paymentId"], query: [], body: null, response: "json", idempotent: false },
   { key: "terminals.list", method: "GET", path: "/orgs/{organizationId}/terminals", orgScoped: true, pathParams: [], query: ["activeOnly"], body: null, response: "json", idempotent: true },
   { key: "terminals.executePayment", method: "POST", path: "/orgs/{organizationId}/terminals/{terminalId}/payments", orgScoped: true, pathParams: ["terminalId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "terminals.cancelPayment", method: "DELETE", path: "/orgs/{organizationId}/terminals/payments/{paymentId}", orgScoped: true, pathParams: ["paymentId"], query: [], body: null, response: "json", idempotent: true },
   { key: "terminals.setPaymentFollowUps", method: "PUT", path: "/orgs/{organizationId}/terminals/payments/{paymentId}/follow-ups", orgScoped: true, pathParams: ["paymentId"], query: [], body: "json", response: "json", idempotent: true },
+  { key: "terminals.payments.cancel", method: "DELETE", path: "/orgs/{organizationId}/terminals/payments/{paymentId}", orgScoped: true, pathParams: ["paymentId"], query: [], body: null, response: "json", idempotent: true },
   { key: "customerMandates.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/mandates", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","setupPaymentId","status","provider","paymentMethod","maximumAmount","createdAt","updatedAt","lastUsedAt","expiresAt","mandateId","currency","providerInfo","hasPayments","hasNoPayments","hasCustomerInvoicingSettings","hasNoCustomerInvoicingSettings","hasInvoices","hasNoInvoices","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","paymentId","customerInvoicingSettingId","invoiceId","eventLogId","auditLogId","hasSetupPayment","hasNoSetupPayment"], body: null, response: "json", idempotent: true },
   { key: "customerMandates.create", method: "POST", path: "/orgs/{organizationId}/customers/{customerId}/mandates", orgScoped: true, pathParams: ["customerId"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "mandates.supportedMethods", method: "GET", path: "/orgs/{organizationId}/mandates/supported-methods", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "mandates.listSupportedMethods", method: "GET", path: "/orgs/{organizationId}/mandates/supported-methods", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "mandates.get", method: "GET", path: "/orgs/{organizationId}/mandates/{mandateId}", orgScoped: true, pathParams: ["mandateId"], query: [], body: null, response: "json", idempotent: true },
   { key: "mandates.delete", method: "DELETE", path: "/orgs/{organizationId}/mandates/{mandateId}", orgScoped: true, pathParams: ["mandateId"], query: [], body: null, response: "none", idempotent: true },
   { key: "mandates.executePayment", method: "POST", path: "/orgs/{organizationId}/mandates/{mandateId}/payments", orgScoped: true, pathParams: ["mandateId"], query: [], body: "json", response: "json", idempotent: false },
@@ -476,50 +479,50 @@ const OPS: readonly OperationMeta[] = [
   { key: "mandateAgreements.cancel", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/cancel", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "json", idempotent: false },
   { key: "mandateAgreements.revoke", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/revoke", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "json", idempotent: false },
   { key: "mandateAgreements.getSignedDocumentUrl", method: "GET", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/signed-document-url", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "mandateAgreements.signingDeviceAvailable", method: "GET", path: "/orgs/{organizationId}/mandate-agreements/signing-device", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "mandateAgreements.getSigningDeviceAvailability", method: "GET", path: "/orgs/{organizationId}/mandate-agreements/signing-device", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "mandateAgreements.sendToDevice", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/send-to-device", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "none", idempotent: false },
   { key: "mandateAgreements.getForDevice", method: "GET", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/device", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "json", idempotent: true },
   { key: "mandateAgreements.sendDeviceVerificationCode", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/device/verification-code", orgScoped: true, pathParams: ["agreementId"], query: [], body: null, response: "json", idempotent: false },
   { key: "mandateAgreements.signOnDevice", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/device/sign", orgScoped: true, pathParams: ["agreementId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "mandateAgreements.startDeviceCheckout", method: "POST", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/device/checkout", orgScoped: true, pathParams: ["agreementId"], query: [], body: "json", response: "json", idempotent: false },
   { key: "mandateAgreements.getDeviceCheckoutState", method: "GET", path: "/orgs/{organizationId}/mandate-agreements/{agreementId}/device/checkout/{paymentId}", orgScoped: true, pathParams: ["agreementId","paymentId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "bankTransactions.listBankAccountTransactions", method: "GET", path: "/orgs/{organizationId}/bank-transactions", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalId","creditorId","endToEndId","mandateId","paymentReportId","paymentId","amount","fee","executionDate","createdAt","updatedAt","valueDate","accountId","currency","hasTasks","hasNoTasks","taskId","hasPaymentReport","hasNoPaymentReport","hasPayment","hasNoPayment"], body: null, response: "json", idempotent: true },
-  { key: "bankTransactions.getBankAccountTransaction", method: "GET", path: "/orgs/{organizationId}/bank-transactions/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "bankTransactions.syncBankAccountTransactions", method: "POST", path: "/orgs/{organizationId}/bank-transactions/sync", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: false },
-  { key: "bankTransactions.assignBankAccountTransactionToInvoice", method: "POST", path: "/orgs/{organizationId}/bank-transactions/{id}/assign-invoice", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "bankTransactions.list", method: "GET", path: "/orgs/{organizationId}/bank-transactions", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalId","creditorId","endToEndId","mandateId","paymentReportId","paymentId","amount","fee","executionDate","createdAt","updatedAt","valueDate","accountId","currency","hasTasks","hasNoTasks","taskId","hasPaymentReport","hasNoPaymentReport","hasPayment","hasNoPayment"], body: null, response: "json", idempotent: true },
+  { key: "bankTransactions.get", method: "GET", path: "/orgs/{organizationId}/bank-transactions/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "bankTransactions.sync", method: "POST", path: "/orgs/{organizationId}/bank-transactions/sync", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: false },
+  { key: "bankTransactions.assignToInvoice", method: "POST", path: "/orgs/{organizationId}/bank-transactions/{id}/assign-invoice", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "bankAccounts.list", method: "GET", path: "/orgs/{organizationId}/bank-accounts", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "mqtt.getCredentials", method: "POST", path: "/orgs/{organizationId}/mqtt/credentials", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "mqtt.listStaticCredentials", method: "GET", path: "/orgs/{organizationId}/mqtt/static-credentials", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "mqtt.createStaticCredentials", method: "POST", path: "/orgs/{organizationId}/mqtt/static-credentials", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "mqtt.deleteStaticCredentials", method: "DELETE", path: "/orgs/{organizationId}/mqtt/static-credentials/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "mqtt.createCredentials", method: "POST", path: "/orgs/{organizationId}/mqtt/credentials", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "mqtt.staticCredentials.list", method: "GET", path: "/orgs/{organizationId}/mqtt/static-credentials", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "mqtt.staticCredentials.create", method: "POST", path: "/orgs/{organizationId}/mqtt/static-credentials", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "mqtt.staticCredentials.delete", method: "DELETE", path: "/orgs/{organizationId}/mqtt/static-credentials/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "connectors.list", method: "GET", path: "/orgs/{organizationId}/connectors", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "connector.getCredentials", method: "GET", path: "/orgs/{organizationId}/connector/credentials", orgScoped: true, pathParams: [], query: ["expiresInSeconds"], body: null, response: "json", idempotent: true },
   { key: "connector.requestPendingPush", method: "POST", path: "/orgs/{organizationId}/connector/pending-push", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "connector.requestResetCache", method: "POST", path: "/orgs/{organizationId}/connector/reset-cache", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "connector.resetCache", method: "POST", path: "/orgs/{organizationId}/connector/reset-cache", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "identityDocumentScans.list", method: "GET", path: "/orgs/{organizationId}/identity-document-scans", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","contactId","matchingCustomerId","provider","documentKind","matchingByPersonalNumber","fileCount","createdAt","hasPrintQueueJobs","hasNoPrintQueueJobs","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","printQueueJobId","eventLogId","auditLogId","hasCustomer","hasNoCustomer","hasContact","hasNoContact","hasMatchingCustomer","hasNoMatchingCustomer"], body: null, response: "json", idempotent: true },
   { key: "identityDocumentScans.get", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "identityDocumentScans.delete", method: "DELETE", path: "/orgs/{organizationId}/identity-document-scans/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
-  { key: "identityDocumentScans.downloadFiles", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/download", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
-  { key: "identityDocumentScans.downloadPdf", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/pdf", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
-  { key: "identityDocumentScans.sendPdfToPrinter", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "identityDocumentScans.download", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/download", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
+  { key: "identityDocumentScans.getRaster", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/raster/{kind}", orgScoped: true, pathParams: ["id","kind"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "identityDocumentScans.getPdf", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/pdf", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "binary", idempotent: true },
+  { key: "identityDocumentScans.printPdf", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/print-pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "identityDocumentScans.getNameMatchSuggestions", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/name-match-suggestions", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "identityDocumentScans.assignToCustomer", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/assign-customer", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "identityDocumentScans.assignToContact", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/assign-contact", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "identityDocumentScans.createCustomerFrom", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/create-customer", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "identityDocumentScans.createContactFrom", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/create-contact", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "identityDocumentScans.createCustomer", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/create-customer", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "identityDocumentScans.createContact", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/create-contact", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "identityDocumentScans.unlink", method: "POST", path: "/orgs/{organizationId}/identity-document-scans/{id}/unlink", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "identityDocumentScanRaster.download", method: "GET", path: "/orgs/{organizationId}/identity-document-scans/{id}/raster/{kind}", orgScoped: true, pathParams: ["id","kind"], query: [], body: null, response: "binary", idempotent: true },
   { key: "identityDocumentReader.getConnection", method: "GET", path: "/orgs/{organizationId}/identity-document-reader/connection", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "identityDocumentReader.issueCertificate", method: "POST", path: "/orgs/{organizationId}/identity-document-reader/certificates", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
-  { key: "identityDocumentReader.issueWebCertificate", method: "POST", path: "/orgs/{organizationId}/identity-document-reader/web-certificates", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
   { key: "identityDocumentReader.replaceAuthority", method: "POST", path: "/orgs/{organizationId}/identity-document-reader/authority/replace", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: false },
-  { key: "accessLogs.listEntries", method: "GET", path: "/orgs/{organizationId}/access-logs", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","accessMethodId","accessPointId","matchedLprEntryId","accessMethodType","accessMethodStatus","status","secondReadingOutcome","secondReadingAt","createdAt","updatedAt","value","externalUuid","secondReadingPlate","metadata","secondReading","hasMatchedByEntries","hasNoMatchedByEntries","matchedByEntryId","hasCustomer","hasNoCustomer","hasAccessMethod","hasNoAccessMethod","hasAccessPoint","hasNoAccessPoint","hasMatchedLprEntry","hasNoMatchedLprEntry","search"], body: null, response: "json", idempotent: true },
-  { key: "accessLogs.getEntry", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "accessLogs.getEntryCameraSnapshot", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}/camera-snapshot", orgScoped: true, pathParams: ["id"], query: ["offsetSeconds","exact"], body: null, response: "json", idempotent: true },
-  { key: "accessLogs.readEntryPlateFromRecording", method: "POST", path: "/orgs/{organizationId}/access-logs/{id}/read-plate-from-recording", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "accessLogs.getEntrySecondReading", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}/second-reading", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "accessLogs.generateXlsxExport", method: "POST", path: "/orgs/{organizationId}/access-logs/export", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
-  { key: "accessLogs.generateXlsxExportByCustomer", method: "POST", path: "/orgs/{organizationId}/access-logs/export/customer/{customerId}", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "binary", idempotent: false },
+  { key: "identityDocumentReader.certificates.create", method: "POST", path: "/orgs/{organizationId}/identity-document-reader/certificates", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
+  { key: "identityDocumentReader.webCertificates.create", method: "POST", path: "/orgs/{organizationId}/identity-document-reader/web-certificates", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
+  { key: "accessLogs.list", method: "GET", path: "/orgs/{organizationId}/access-logs", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","customerId","accessMethodId","accessPointId","matchedLprEntryId","accessMethodType","accessMethodStatus","status","secondReadingOutcome","secondReadingAt","createdAt","updatedAt","value","externalUuid","secondReadingPlate","metadata","secondReading","hasMatchedByEntries","hasNoMatchedByEntries","matchedByEntryId","hasCustomer","hasNoCustomer","hasAccessMethod","hasNoAccessMethod","hasAccessPoint","hasNoAccessPoint","hasMatchedLprEntry","hasNoMatchedLprEntry","search"], body: null, response: "json", idempotent: true },
+  { key: "accessLogs.get", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "accessLogs.getCameraSnapshot", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}/camera-snapshot", orgScoped: true, pathParams: ["id"], query: ["offsetSeconds","exact"], body: null, response: "json", idempotent: true },
+  { key: "accessLogs.readPlateFromRecording", method: "POST", path: "/orgs/{organizationId}/access-logs/{id}/read-plate-from-recording", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "accessLogs.getSecondReading", method: "GET", path: "/orgs/{organizationId}/access-logs/{id}/second-reading", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "accessLogs.export", method: "POST", path: "/orgs/{organizationId}/access-logs/export", orgScoped: true, pathParams: [], query: [], body: "json", response: "binary", idempotent: false },
+  { key: "accessLogs.exportForCustomer", method: "POST", path: "/orgs/{organizationId}/access-logs/export/customer/{customerId}", orgScoped: true, pathParams: ["customerId"], query: [], body: null, response: "binary", idempotent: false },
   { key: "accessPoints.open", method: "POST", path: "/orgs/{organizationId}/access-points/{accessPointId}/open", orgScoped: true, pathParams: ["accessPointId"], query: [], body: null, response: "json", idempotent: false },
   { key: "accessPoints.close", method: "POST", path: "/orgs/{organizationId}/access-points/{accessPointId}/close", orgScoped: true, pathParams: ["accessPointId"], query: [], body: null, response: "json", idempotent: false },
   { key: "accessPoints.list", method: "GET", path: "/orgs/{organizationId}/access-points", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","type","actuatorType","physicalState","isActive","physicalStateChangedAt","lastLprHeartbeatAt","createdAt","updatedAt","name","description","hasAccessLogEntries","hasNoAccessLogEntries","hasAccessControllerLinks","hasNoAccessControllerLinks","hasVehiclePresences","hasNoVehiclePresences","hasStateEvents","hasNoStateEvents","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","accessLogEntryId","accessControllerLinkId","vehiclePresenceId","stateEventId","eventLogId","auditLogId"], body: null, response: "json", idempotent: true },
@@ -528,57 +531,54 @@ const OPS: readonly OperationMeta[] = [
   { key: "accessPoints.get", method: "GET", path: "/orgs/{organizationId}/access-points/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "accessPoints.update", method: "PUT", path: "/orgs/{organizationId}/access-points/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "accessPoints.delete", method: "DELETE", path: "/orgs/{organizationId}/access-points/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "accessControllers.clearApbListOn", method: "POST", path: "/orgs/{organizationId}/access-controllers/clear-apb-list", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "accessControllers.clearApbList", method: "POST", path: "/orgs/{organizationId}/access-controllers/clear-apb-list", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessControllers.list", method: "GET", path: "/orgs/{organizationId}/access-controllers", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","controllerType","isActive","createdAt","updatedAt","name","hasAccessPointLinks","hasNoAccessPointLinks","hasOperations","hasNoOperations","hasAuditLogs","hasNoAuditLogs","hasEventLogs","hasNoEventLogs","accessPointLinkId","operationId","auditLogId","eventLogId"], body: null, response: "json", idempotent: true },
   { key: "accessControllers.create", method: "POST", path: "/orgs/{organizationId}/access-controllers", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessControllers.get", method: "GET", path: "/orgs/{organizationId}/access-controllers/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "accessControllers.delete", method: "DELETE", path: "/orgs/{organizationId}/access-controllers/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "accessControllers.update", method: "PATCH", path: "/orgs/{organizationId}/access-controllers/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessMethods.list", method: "GET", path: "/orgs/{organizationId}/access-methods", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","reservationId","lastAccessLogEntryId","type","status","doNotAutoExtend","autoConvertToLpr","periodFrom","periodTo","lastSyncedAt","lastAccessLogAt","createdAt","updatedAt","customerId","value","brand","color","model","comments","metadata","customFields","hasAccessLogEntries","hasNoAccessLogEntries","hasOperations","hasNoOperations","hasWalletPasses","hasNoWalletPasses","hasPrintQueueJobs","hasNoPrintQueueJobs","hasVehiclePresences","hasNoVehiclePresences","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","accessLogEntryId","operationId","walletPassId","printQueueJobId","vehiclePresenceId","eventLogId","auditLogId","hasReservation","hasNoReservation","hasLastAccessLogEntry","hasNoLastAccessLogEntry","search"], body: null, response: "json", idempotent: true },
-  { key: "accessMethods.add", method: "POST", path: "/orgs/{organizationId}/access-methods", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "accessMethods.create", method: "POST", path: "/orgs/{organizationId}/access-methods", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessMethods.get", method: "GET", path: "/orgs/{organizationId}/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "accessMethods.update", method: "PUT", path: "/orgs/{organizationId}/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "accessMethods.deleteAccessMethod", method: "DELETE", path: "/orgs/{organizationId}/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
+  { key: "accessMethods.delete", method: "DELETE", path: "/orgs/{organizationId}/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
   { key: "accessMethods.listUnusedNfcTags", method: "GET", path: "/orgs/{organizationId}/access-methods/unused-nfc-tags", orgScoped: true, pathParams: [], query: ["includeValue"], body: null, response: "json", idempotent: true },
-  { key: "accessMethods.deleteAccessMethods", method: "POST", path: "/orgs/{organizationId}/access-methods/bulk-delete", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "accessMethods.deleteMany", method: "POST", path: "/orgs/{organizationId}/access-methods/bulk-delete", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessMethods.getQrCodeImage", method: "GET", path: "/orgs/{organizationId}/access-methods/{id}/qr-code-image", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "accessMethods.sendQrNotification", method: "POST", path: "/orgs/{organizationId}/access-methods/{id}/send-notification", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "accessMethods.sendNotification", method: "POST", path: "/orgs/{organizationId}/access-methods/{id}/send-notification", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "accessMethods.printQrCodeLabel", method: "POST", path: "/orgs/{organizationId}/access-methods/{id}/print-qr-label", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "accessMethods.syncWithConnector", method: "POST", path: "/orgs/{organizationId}/access-methods/{id}/sync-connector", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "accessMethods.sync", method: "POST", path: "/orgs/{organizationId}/access-methods/{id}/sync-connector", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "accessMethods.importFromAccessExport", method: "POST", path: "/orgs/{organizationId}/access-methods/import-from-access-export", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
+  { key: "accessMethods.createPersonalUrl", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "accessMethods.walletPass.getApple", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "accessMethods.walletPass.getGoogleUrl", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "location", idempotent: true },
+  { key: "accessMethods.walletPass.sync", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/sync", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "accessPointStateEvents.list", method: "GET", path: "/orgs/{organizationId}/access-point-state-events", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","state","createdAt","accessPointId","source","metadata"], body: null, response: "json", idempotent: true },
   { key: "walletPass.getStatus", method: "GET", path: "/orgs/{organizationId}/wallet-pass/status", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "walletPass.downloadAccessMethod", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.downloadAccessMethodGoogle", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "location", idempotent: true },
-  { key: "walletPass.forceSyncAccessMethod", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/sync", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "walletPass.generateAccessMethodPersonalUrl", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "walletPass.getPublicAccessMethodInstalled", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/installed", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "json", idempotent: true },
   { key: "walletPass.getGoogleBrandingLogo", method: "GET", path: "/orgs/{organizationId}/wallet-pass/branding/logo.png", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
   { key: "walletPass.getGoogleBrandingHero", method: "GET", path: "/orgs/{organizationId}/wallet-pass/branding/hero.png", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
   { key: "walletPass.getGoogleWalletNfcTagPassBrandingHero", method: "GET", path: "/orgs/{organizationId}/wallet-pass/branding/nfc-tag-hero.png", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.downloadAccessMethodPublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.downloadAccessMethodGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
-  { key: "walletPass.getNfcTagStatus", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/status", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "walletPass.getNfcTagLinks", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/links", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "walletPass.getNfcTagWalletActivity", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/activity", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "walletPass.downloadNfcTagPublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.saveNfcTagGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
-  { key: "accessOperations.listAccessMethodOperations", method: "GET", path: "/orgs/{organizationId}/access-operations", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","accessControllerId","accessMethodId","targetCustomerId","triggeredById","action","status","targetAccessMethodType","targetPeriodFrom","targetPeriodTo","claimedAt","executedAt","createdAt","updatedAt","targetAccessMethodValue","commands","responses","hasAccessController","hasNoAccessController","hasAccessMethod","hasNoAccessMethod","hasTargetCustomer","hasNoTargetCustomer","hasTriggeredBy","hasNoTriggeredBy","search"], body: null, response: "json", idempotent: true },
-  { key: "accessOperations.getAccessMethodOperation", method: "GET", path: "/orgs/{organizationId}/access-operations/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "walletPass.guest.getAccessMethodInstalled", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/installed", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "json", idempotent: true },
+  { key: "walletPass.guest.getAccessMethod", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
+  { key: "walletPass.guest.getAccessMethodGoogleUrl", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
+  { key: "walletPass.guest.getNfcTag", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
+  { key: "walletPass.guest.getNfcTagGoogleUrl", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
+  { key: "accessOperations.list", method: "GET", path: "/orgs/{organizationId}/access-operations", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","accessControllerId","accessMethodId","targetCustomerId","triggeredById","action","status","targetAccessMethodType","targetPeriodFrom","targetPeriodTo","claimedAt","executedAt","createdAt","updatedAt","targetAccessMethodValue","commands","responses","hasAccessController","hasNoAccessController","hasAccessMethod","hasNoAccessMethod","hasTargetCustomer","hasNoTargetCustomer","hasTriggeredBy","hasNoTriggeredBy","search"], body: null, response: "json", idempotent: true },
+  { key: "accessOperations.get", method: "GET", path: "/orgs/{organizationId}/access-operations/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "vehiclePresences.list", method: "GET", path: "/orgs/{organizationId}/vehicle-presences", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","lastAccessPointId","accessMethodId","customerId","status","enteredAt","lastSeenAt","leftAt","ghostedAt","createdAt","updatedAt","plate","hasLastAccessPoint","hasNoLastAccessPoint","hasAccessMethod","hasNoAccessMethod","hasCustomer","hasNoCustomer","search"], body: null, response: "json", idempotent: true },
   { key: "vehiclePresences.getTrends", method: "GET", path: "/orgs/{organizationId}/vehicle-presences/trends", orgScoped: true, pathParams: [], query: ["start","end"], body: null, response: "json", idempotent: true },
-  { key: "audit.listLogs", method: "GET", path: "/orgs/{organizationId}/audit", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentId","paymentReportId","triggeredById","userId","customerId","occupationId","terrainId","meterId","meterReadingId","reservationId","productId","taskId","commentId","organizationSettingsId","organizationMembershipId","nativeDeviceId","oauthClientId","oauthConsentId","accessMethodId","contactId","customerInvoicingSettingsId","nfcTagId","identityDocumentScanId","documentId","mandateId","signatureRequestId","paymentGroupId","controllerId","accessPointId","accessControllerId","organizationId","organizationInvitationId","apiKeyId","integrationInstallationId","webhookId","automationId","staffGroupId","terrainTypeId","meterCabinetId","thermostatId","controllerGroupId","controllerTariffPlanId","controllerPaymentPointId","customFieldDefinitionId","customEnumId","customerCommunicationSettingsId","taskLabelId","inboxTagId","taskViewId","customerLedgerOpeningBalanceId","bookingRateId","bookingExtraId","bookingPromoCodeId","bookingClosureId","tillieKnowledgeSourceId","tillieInstructionId","tillieMcpServerId","nfcTagDisplayNameId","auditLogId","actorApiKeyId","actorOauthClientId","actorImpersonatedById","actorAutomationId","actorAutomationRunId","originId","type","actorKind","createdAt","updatedAt","translationKey","actorAutomationName","originKind","metadata","translationData","hasAttachments","hasNoAttachments","attachmentId","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasPaymentReport","hasNoPaymentReport","hasTriggeredBy","hasNoTriggeredBy","hasUser","hasNoUser","hasCustomer","hasNoCustomer","hasOccupation","hasNoOccupation","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasMeterReading","hasNoMeterReading","hasReservation","hasNoReservation","hasProduct","hasNoProduct","hasTask","hasNoTask","hasComment","hasNoComment","hasAccessMethod","hasNoAccessMethod","hasContact","hasNoContact","hasCustomerInvoicingSettings","hasNoCustomerInvoicingSettings","hasNfcTag","hasNoNfcTag","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasDocument","hasNoDocument","hasMandate","hasNoMandate","hasSignatureRequest","hasNoSignatureRequest","hasPaymentGroup","hasNoPaymentGroup","hasController","hasNoController","hasAccessPoint","hasNoAccessPoint","hasAccessController","hasNoAccessController","hasWebhook","hasNoWebhook","hasAutomation","hasNoAutomation","hasStaffGroup","hasNoStaffGroup","hasTerrainType","hasNoTerrainType","hasMeterCabinet","hasNoMeterCabinet","hasThermostat","hasNoThermostat","hasControllerGroup","hasNoControllerGroup","hasControllerTariffPlan","hasNoControllerTariffPlan","hasControllerPaymentPoint","hasNoControllerPaymentPoint","hasCustomFieldDefinition","hasNoCustomFieldDefinition","hasCustomEnum","hasNoCustomEnum","hasCustomerCommunicationSettings","hasNoCustomerCommunicationSettings","hasTaskLabel","hasNoTaskLabel","hasInboxTag","hasNoInboxTag","hasTaskView","hasNoTaskView","hasCustomerLedgerOpeningBalance","hasNoCustomerLedgerOpeningBalance","hasBookingRate","hasNoBookingRate","hasBookingExtra","hasNoBookingExtra","hasBookingPromoCode","hasNoBookingPromoCode","hasBookingClosure","hasNoBookingClosure","hasTillieKnowledgeSource","hasNoTillieKnowledgeSource","hasTillieInstruction","hasNoTillieInstruction","hasTillieMcpServer","hasNoTillieMcpServer","hasNfcTagDisplayName","hasNoNfcTagDisplayName"], body: null, response: "json", idempotent: true },
-  { key: "audit.exportLogs", method: "GET", path: "/orgs/{organizationId}/audit/export", orgScoped: true, pathParams: [], query: ["from","to","format"], body: null, response: "binary", idempotent: true },
-  { key: "audit.getLogIntegrity", method: "GET", path: "/orgs/{organizationId}/audit/integrity", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "audit.getLogEntryIntegrity", method: "GET", path: "/orgs/{organizationId}/audit/entries/{auditLogId}/integrity", orgScoped: true, pathParams: ["auditLogId"], query: [], body: null, response: "json", idempotent: true },
-  { key: "audit.getLog", method: "GET", path: "/orgs/{organizationId}/audit/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "customerEvents.listAuditLogs", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/events", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentId","paymentReportId","triggeredById","userId","occupationId","terrainId","meterId","meterReadingId","reservationId","productId","taskId","commentId","organizationSettingsId","organizationMembershipId","nativeDeviceId","oauthClientId","oauthConsentId","accessMethodId","contactId","customerInvoicingSettingsId","nfcTagId","identityDocumentScanId","documentId","mandateId","signatureRequestId","paymentGroupId","controllerId","accessPointId","accessControllerId","organizationId","organizationInvitationId","apiKeyId","integrationInstallationId","webhookId","automationId","staffGroupId","terrainTypeId","meterCabinetId","thermostatId","controllerGroupId","controllerTariffPlanId","controllerPaymentPointId","customFieldDefinitionId","customEnumId","customerCommunicationSettingsId","taskLabelId","inboxTagId","taskViewId","customerLedgerOpeningBalanceId","bookingRateId","bookingExtraId","bookingPromoCodeId","bookingClosureId","tillieKnowledgeSourceId","tillieInstructionId","tillieMcpServerId","nfcTagDisplayNameId","auditLogId","actorApiKeyId","actorOauthClientId","actorImpersonatedById","actorAutomationId","actorAutomationRunId","originId","type","actorKind","createdAt","updatedAt","translationKey","actorAutomationName","originKind","metadata","translationData","hasAttachments","hasNoAttachments","attachmentId","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasPaymentReport","hasNoPaymentReport","hasTriggeredBy","hasNoTriggeredBy","hasUser","hasNoUser","hasOccupation","hasNoOccupation","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasMeterReading","hasNoMeterReading","hasReservation","hasNoReservation","hasProduct","hasNoProduct","hasTask","hasNoTask","hasComment","hasNoComment","hasAccessMethod","hasNoAccessMethod","hasContact","hasNoContact","hasCustomerInvoicingSettings","hasNoCustomerInvoicingSettings","hasNfcTag","hasNoNfcTag","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasDocument","hasNoDocument","hasMandate","hasNoMandate","hasSignatureRequest","hasNoSignatureRequest","hasPaymentGroup","hasNoPaymentGroup","hasController","hasNoController","hasAccessPoint","hasNoAccessPoint","hasAccessController","hasNoAccessController","hasWebhook","hasNoWebhook","hasAutomation","hasNoAutomation","hasStaffGroup","hasNoStaffGroup","hasTerrainType","hasNoTerrainType","hasMeterCabinet","hasNoMeterCabinet","hasThermostat","hasNoThermostat","hasControllerGroup","hasNoControllerGroup","hasControllerTariffPlan","hasNoControllerTariffPlan","hasControllerPaymentPoint","hasNoControllerPaymentPoint","hasCustomFieldDefinition","hasNoCustomFieldDefinition","hasCustomEnum","hasNoCustomEnum","hasCustomerCommunicationSettings","hasNoCustomerCommunicationSettings","hasTaskLabel","hasNoTaskLabel","hasInboxTag","hasNoInboxTag","hasTaskView","hasNoTaskView","hasCustomerLedgerOpeningBalance","hasNoCustomerLedgerOpeningBalance","hasBookingRate","hasNoBookingRate","hasBookingExtra","hasNoBookingExtra","hasBookingPromoCode","hasNoBookingPromoCode","hasBookingClosure","hasNoBookingClosure","hasTillieKnowledgeSource","hasNoTillieKnowledgeSource","hasTillieInstruction","hasNoTillieInstruction","hasTillieMcpServer","hasNoTillieMcpServer","hasNfcTagDisplayName","hasNoNfcTagDisplayName"], body: null, response: "json", idempotent: true },
+  { key: "audit.list", method: "GET", path: "/orgs/{organizationId}/audit", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentId","paymentReportId","triggeredById","userId","customerId","occupationId","terrainId","meterId","meterReadingId","reservationId","productId","taskId","commentId","organizationSettingsId","organizationMembershipId","nativeDeviceId","oauthClientId","oauthConsentId","accessMethodId","contactId","customerInvoicingSettingsId","nfcTagId","identityDocumentScanId","documentId","mandateId","signatureRequestId","paymentGroupId","controllerId","accessPointId","accessControllerId","organizationId","organizationInvitationId","apiKeyId","integrationInstallationId","webhookId","automationId","staffGroupId","terrainTypeId","meterCabinetId","thermostatId","controllerGroupId","controllerTariffPlanId","controllerPaymentPointId","customFieldDefinitionId","customEnumId","customerCommunicationSettingsId","taskLabelId","inboxTagId","taskViewId","customerLedgerOpeningBalanceId","bookingRateId","bookingExtraId","bookingPromoCodeId","bookingClosureId","tillieKnowledgeSourceId","tillieInstructionId","tillieMcpServerId","nfcTagDisplayNameId","auditLogId","actorApiKeyId","actorOauthClientId","actorImpersonatedById","actorAutomationId","actorAutomationRunId","originId","type","actorKind","createdAt","updatedAt","translationKey","actorAutomationName","originKind","metadata","translationData","hasAttachments","hasNoAttachments","attachmentId","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasPaymentReport","hasNoPaymentReport","hasTriggeredBy","hasNoTriggeredBy","hasUser","hasNoUser","hasCustomer","hasNoCustomer","hasOccupation","hasNoOccupation","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasMeterReading","hasNoMeterReading","hasReservation","hasNoReservation","hasProduct","hasNoProduct","hasTask","hasNoTask","hasComment","hasNoComment","hasAccessMethod","hasNoAccessMethod","hasContact","hasNoContact","hasCustomerInvoicingSettings","hasNoCustomerInvoicingSettings","hasNfcTag","hasNoNfcTag","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasDocument","hasNoDocument","hasMandate","hasNoMandate","hasSignatureRequest","hasNoSignatureRequest","hasPaymentGroup","hasNoPaymentGroup","hasController","hasNoController","hasAccessPoint","hasNoAccessPoint","hasAccessController","hasNoAccessController","hasWebhook","hasNoWebhook","hasAutomation","hasNoAutomation","hasStaffGroup","hasNoStaffGroup","hasTerrainType","hasNoTerrainType","hasMeterCabinet","hasNoMeterCabinet","hasThermostat","hasNoThermostat","hasControllerGroup","hasNoControllerGroup","hasControllerTariffPlan","hasNoControllerTariffPlan","hasControllerPaymentPoint","hasNoControllerPaymentPoint","hasCustomFieldDefinition","hasNoCustomFieldDefinition","hasCustomEnum","hasNoCustomEnum","hasCustomerCommunicationSettings","hasNoCustomerCommunicationSettings","hasTaskLabel","hasNoTaskLabel","hasInboxTag","hasNoInboxTag","hasTaskView","hasNoTaskView","hasCustomerLedgerOpeningBalance","hasNoCustomerLedgerOpeningBalance","hasBookingRate","hasNoBookingRate","hasBookingExtra","hasNoBookingExtra","hasBookingPromoCode","hasNoBookingPromoCode","hasBookingClosure","hasNoBookingClosure","hasTillieKnowledgeSource","hasNoTillieKnowledgeSource","hasTillieInstruction","hasNoTillieInstruction","hasTillieMcpServer","hasNoTillieMcpServer","hasNfcTagDisplayName","hasNoNfcTagDisplayName"], body: null, response: "json", idempotent: true },
+  { key: "audit.export", method: "GET", path: "/orgs/{organizationId}/audit/export", orgScoped: true, pathParams: [], query: ["from","to","format"], body: null, response: "binary", idempotent: true },
+  { key: "audit.getIntegrity", method: "GET", path: "/orgs/{organizationId}/audit/integrity", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "audit.getEntryIntegrity", method: "GET", path: "/orgs/{organizationId}/audit/entries/{auditLogId}/integrity", orgScoped: true, pathParams: ["auditLogId"], query: [], body: null, response: "json", idempotent: true },
+  { key: "audit.get", method: "GET", path: "/orgs/{organizationId}/audit/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "customerEvents.list", method: "GET", path: "/orgs/{organizationId}/customers/{customerId}/events", orgScoped: true, pathParams: ["customerId"], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentId","paymentReportId","triggeredById","userId","occupationId","terrainId","meterId","meterReadingId","reservationId","productId","taskId","commentId","organizationSettingsId","organizationMembershipId","nativeDeviceId","oauthClientId","oauthConsentId","accessMethodId","contactId","customerInvoicingSettingsId","nfcTagId","identityDocumentScanId","documentId","mandateId","signatureRequestId","paymentGroupId","controllerId","accessPointId","accessControllerId","organizationId","organizationInvitationId","apiKeyId","integrationInstallationId","webhookId","automationId","staffGroupId","terrainTypeId","meterCabinetId","thermostatId","controllerGroupId","controllerTariffPlanId","controllerPaymentPointId","customFieldDefinitionId","customEnumId","customerCommunicationSettingsId","taskLabelId","inboxTagId","taskViewId","customerLedgerOpeningBalanceId","bookingRateId","bookingExtraId","bookingPromoCodeId","bookingClosureId","tillieKnowledgeSourceId","tillieInstructionId","tillieMcpServerId","nfcTagDisplayNameId","auditLogId","actorApiKeyId","actorOauthClientId","actorImpersonatedById","actorAutomationId","actorAutomationRunId","originId","type","actorKind","createdAt","updatedAt","translationKey","actorAutomationName","originKind","metadata","translationData","hasAttachments","hasNoAttachments","attachmentId","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasPaymentReport","hasNoPaymentReport","hasTriggeredBy","hasNoTriggeredBy","hasUser","hasNoUser","hasOccupation","hasNoOccupation","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasMeterReading","hasNoMeterReading","hasReservation","hasNoReservation","hasProduct","hasNoProduct","hasTask","hasNoTask","hasComment","hasNoComment","hasAccessMethod","hasNoAccessMethod","hasContact","hasNoContact","hasCustomerInvoicingSettings","hasNoCustomerInvoicingSettings","hasNfcTag","hasNoNfcTag","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasDocument","hasNoDocument","hasMandate","hasNoMandate","hasSignatureRequest","hasNoSignatureRequest","hasPaymentGroup","hasNoPaymentGroup","hasController","hasNoController","hasAccessPoint","hasNoAccessPoint","hasAccessController","hasNoAccessController","hasWebhook","hasNoWebhook","hasAutomation","hasNoAutomation","hasStaffGroup","hasNoStaffGroup","hasTerrainType","hasNoTerrainType","hasMeterCabinet","hasNoMeterCabinet","hasThermostat","hasNoThermostat","hasControllerGroup","hasNoControllerGroup","hasControllerTariffPlan","hasNoControllerTariffPlan","hasControllerPaymentPoint","hasNoControllerPaymentPoint","hasCustomFieldDefinition","hasNoCustomFieldDefinition","hasCustomEnum","hasNoCustomEnum","hasCustomerCommunicationSettings","hasNoCustomerCommunicationSettings","hasTaskLabel","hasNoTaskLabel","hasInboxTag","hasNoInboxTag","hasTaskView","hasNoTaskView","hasCustomerLedgerOpeningBalance","hasNoCustomerLedgerOpeningBalance","hasBookingRate","hasNoBookingRate","hasBookingExtra","hasNoBookingExtra","hasBookingPromoCode","hasNoBookingPromoCode","hasBookingClosure","hasNoBookingClosure","hasTillieKnowledgeSource","hasNoTillieKnowledgeSource","hasTillieInstruction","hasNoTillieInstruction","hasTillieMcpServer","hasNoTillieMcpServer","hasNfcTagDisplayName","hasNoNfcTagDisplayName"], body: null, response: "json", idempotent: true },
   { key: "attachments.list", method: "GET", path: "/orgs/{organizationId}/attachments", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","commentId","taskId","inboxMessageId","eventLogId","meterReadingId","tillieKnowledgeSourceId","createdById","storageType","customFieldEntity","size","createdAt","updatedAt","mimeType","s3Folder","s3Key","previewS3Key","customFieldPath","hasComment","hasNoComment","hasTask","hasNoTask","hasInboxMessage","hasNoInboxMessage","hasEventLog","hasNoEventLog","hasMeterReading","hasNoMeterReading","hasTillieKnowledgeSource","hasNoTillieKnowledgeSource","hasCreatedBy","hasNoCreatedBy"], body: null, response: "json", idempotent: true },
   { key: "attachments.get", method: "GET", path: "/orgs/{organizationId}/attachments/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "attachments.delete", method: "DELETE", path: "/orgs/{organizationId}/attachments/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "attachments.update", method: "PATCH", path: "/orgs/{organizationId}/attachments/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "attachments.upload", method: "POST", path: "/orgs/{organizationId}/attachments/upload", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
-  { key: "attachments.addLink", method: "POST", path: "/orgs/{organizationId}/attachments/link", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "attachments.createLink", method: "POST", path: "/orgs/{organizationId}/attachments/link", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "attachments.download", method: "GET", path: "/orgs/{organizationId}/attachments/{attachmentId}/download", orgScoped: true, pathParams: ["attachmentId"], query: [], body: null, response: "binary", idempotent: true },
   { key: "attachments.preview", method: "GET", path: "/orgs/{organizationId}/attachments/{attachmentId}/preview", orgScoped: true, pathParams: ["attachmentId"], query: [], body: null, response: "json", idempotent: true },
   { key: "attachments.ensurePreview", method: "POST", path: "/orgs/{organizationId}/attachments/{attachmentId}/preview", orgScoped: true, pathParams: ["attachmentId"], query: [], body: null, response: "json", idempotent: false },
@@ -588,7 +588,7 @@ const OPS: readonly OperationMeta[] = [
   { key: "comments.list", method: "GET", path: "/orgs/{organizationId}/comments", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","inboundEmailId","resolvedById","customerId","invoiceId","reservationId","paymentId","terrainId","meterId","paymentReportId","taskId","createdById","parentId","style","pinned","createdAt","updatedAt","resolvedAt","content","sanitizedContent","hasReplies","hasNoReplies","hasMentionedUsers","hasNoMentionedUsers","hasAttachments","hasNoAttachments","hasTasks","hasNoTasks","hasEmailReplyTokens","hasNoEmailReplyTokens","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","replyId","mentionedUserId","attachmentId","emailReplyTokenId","eventLogId","auditLogId","hasResolvedBy","hasNoResolvedBy","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasReservation","hasNoReservation","hasPayment","hasNoPayment","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasPaymentReport","hasNoPaymentReport","hasTask","hasNoTask","hasCreatedBy","hasNoCreatedBy","hasParent","hasNoParent","search"], body: null, response: "json", idempotent: true },
   { key: "comments.create", method: "POST", path: "/orgs/{organizationId}/comments", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "comments.listAsTree", method: "GET", path: "/orgs/{organizationId}/comments/tree", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","inboundEmailId","resolvedById","customerId","invoiceId","reservationId","paymentId","terrainId","meterId","paymentReportId","taskId","createdById","parentId","style","pinned","createdAt","updatedAt","resolvedAt","content","sanitizedContent","hasReplies","hasNoReplies","hasMentionedUsers","hasNoMentionedUsers","hasAttachments","hasNoAttachments","hasTasks","hasNoTasks","hasEmailReplyTokens","hasNoEmailReplyTokens","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","replyId","mentionedUserId","attachmentId","emailReplyTokenId","eventLogId","auditLogId","hasResolvedBy","hasNoResolvedBy","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasReservation","hasNoReservation","hasPayment","hasNoPayment","hasTerrain","hasNoTerrain","hasMeter","hasNoMeter","hasPaymentReport","hasNoPaymentReport","hasTask","hasNoTask","hasCreatedBy","hasNoCreatedBy","hasParent","hasNoParent","search"], body: null, response: "json", idempotent: true },
-  { key: "comments.exportPdf", method: "GET", path: "/orgs/{organizationId}/comments/pdf", orgScoped: true, pathParams: [], query: ["customerId","invoiceId","reservationId","paymentId","terrainId","meterId","paymentReportId","taskId","rootCommentId"], body: null, response: "binary", idempotent: true },
+  { key: "comments.getPdf", method: "GET", path: "/orgs/{organizationId}/comments/pdf", orgScoped: true, pathParams: [], query: ["customerId","invoiceId","reservationId","paymentId","terrainId","meterId","paymentReportId","taskId","rootCommentId"], body: null, response: "binary", idempotent: true },
   { key: "comments.previewPdf", method: "GET", path: "/orgs/{organizationId}/comments/pdf/preview", orgScoped: true, pathParams: [], query: ["customerId","invoiceId","reservationId","paymentId","terrainId","meterId","paymentReportId","taskId","rootCommentId"], body: null, response: "json", idempotent: true },
   { key: "comments.pin", method: "PATCH", path: "/orgs/{organizationId}/comments/{id}/pin", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
   { key: "comments.resolve", method: "PATCH", path: "/orgs/{organizationId}/comments/{id}/resolve", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
@@ -596,20 +596,20 @@ const OPS: readonly OperationMeta[] = [
   { key: "paymentReports.get", method: "GET", path: "/orgs/{organizationId}/payment-reports/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "paymentReports.getNavigation", method: "GET", path: "/orgs/{organizationId}/payment-reports/{id}/navigation", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "paymentReports.getPdf", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/pdf", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "paymentReports.sendToPrinter", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/print", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "paymentReports.export", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "paymentReports.downloadMonthlyExport", method: "GET", path: "/orgs/{organizationId}/payment-reports/export/monthly", orgScoped: true, pathParams: [], query: ["year","month","period"], body: null, response: "binary", idempotent: true },
+  { key: "paymentReports.print", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/print", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "paymentReports.exportToAccounting", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/export-to-accounting", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "paymentReports.getMonthlyExport", method: "GET", path: "/orgs/{organizationId}/payment-reports/export/monthly", orgScoped: true, pathParams: [], query: ["year","month","period"], body: null, response: "binary", idempotent: true },
   { key: "paymentReports.recalculate", method: "POST", path: "/orgs/{organizationId}/payment-reports/{id}/recalculate", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "paymentGroups.list", method: "GET", path: "/orgs/{organizationId}/payment-groups", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","invoiceId","status","assignedAt","createdAt","updatedAt","name","description","metadata","hasPayments","hasNoPayments","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","paymentId","eventLogId","auditLogId","hasInvoice","hasNoInvoice","search","withStats"], body: null, response: "json", idempotent: true },
   { key: "paymentGroups.create", method: "POST", path: "/orgs/{organizationId}/payment-groups", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "paymentGroups.get", method: "GET", path: "/orgs/{organizationId}/payment-groups/{id}", orgScoped: true, pathParams: ["id"], query: ["include","withStats"], body: null, response: "json", idempotent: true },
   { key: "paymentGroups.delete", method: "DELETE", path: "/orgs/{organizationId}/payment-groups/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "paymentGroups.update", method: "PATCH", path: "/orgs/{organizationId}/payment-groups/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "paymentGroups.addPaymentsToGroup", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/payments", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "paymentGroups.removePaymentsFromGroup", method: "DELETE", path: "/orgs/{organizationId}/payment-groups/{id}/payments", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
-  { key: "paymentGroups.assignGroupToInvoice", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/assign-to-invoice", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "paymentGroups.unassignGroupFromInvoice", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/unassign-from-invoice", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "paymentGroups.assignToInvoice", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/assign-to-invoice", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "paymentGroups.unassignFromInvoice", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/unassign-from-invoice", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "paymentGroups.syncPayments", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/sync-payments", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "paymentGroups.payments.add", method: "POST", path: "/orgs/{organizationId}/payment-groups/{id}/payments", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
+  { key: "paymentGroups.payments.remove", method: "DELETE", path: "/orgs/{organizationId}/payment-groups/{id}/payments", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: true },
   { key: "webhooks.list", method: "GET", path: "/orgs/{organizationId}/webhooks", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","enabled","createdAt","updatedAt","url","subscribedEventKeys","hasDeadLetters","hasNoDeadLetters","hasEventLogs","hasNoEventLogs","hasAuditLogs","hasNoAuditLogs","deadLetterId","eventLogId","auditLogId","search"], body: null, response: "json", idempotent: true },
   { key: "webhooks.create", method: "POST", path: "/orgs/{organizationId}/webhooks", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "webhooks.getDeliveryStats", method: "GET", path: "/orgs/{organizationId}/webhooks/delivery-stats", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
@@ -625,7 +625,7 @@ const OPS: readonly OperationMeta[] = [
   { key: "automations.listApiOperations", method: "GET", path: "/orgs/{organizationId}/automations/api-operations", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "automations.getWebhookUrl", method: "GET", path: "/orgs/{organizationId}/automations/{id}/webhook-url", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "automations.requestStep", method: "POST", path: "/orgs/{organizationId}/automations/step-requests", orgScoped: true, pathParams: [], query: [], body: "json", response: "none", idempotent: false },
-  { key: "automations.searchTestRecords", method: "GET", path: "/orgs/{organizationId}/automations/test-records", orgScoped: true, pathParams: [], query: ["eventKey","root","query"], body: null, response: "json", idempotent: true },
+  { key: "automations.listTestRecords", method: "GET", path: "/orgs/{organizationId}/automations/test-records", orgScoped: true, pathParams: [], query: ["eventKey","root","query"], body: null, response: "json", idempotent: true },
   { key: "automations.fetchRequestSample", method: "POST", path: "/orgs/{organizationId}/automations/request-sample", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "automations.loadTestContext", method: "POST", path: "/orgs/{organizationId}/automations/test-context", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "automationHooks.receiveAutomationWebhook", method: "POST", path: "/orgs/{organizationId}/automation-hooks/{id}/{token}", orgScoped: true, pathParams: ["id","token"], query: [], body: "json", response: "json", idempotent: false },
@@ -633,41 +633,41 @@ const OPS: readonly OperationMeta[] = [
   { key: "automationVersions.list", method: "GET", path: "/orgs/{organizationId}/automations/{automationId}/versions", orgScoped: true, pathParams: ["automationId"], query: [], body: null, response: "json", idempotent: true },
   { key: "automationVersions.get", method: "GET", path: "/orgs/{organizationId}/automations/{automationId}/versions/{versionId}", orgScoped: true, pathParams: ["automationId","versionId"], query: [], body: null, response: "json", idempotent: true },
   { key: "printer.printPdf", method: "POST", path: "/orgs/{organizationId}/printer/print-pdf", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "printQueue.listJobs", method: "GET", path: "/orgs/{organizationId}/print-queue", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentReportId","accessMethodId","identityDocumentScanId","taskId","documentId","type","status","attemptCount","scheduledAt","claimedAt","finishedAt","createdAt","updatedAt","referenceId","pdfUrl","lastError","hasInvoice","hasNoInvoice","hasPaymentReport","hasNoPaymentReport","hasAccessMethod","hasNoAccessMethod","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasTask","hasNoTask","hasDocument","hasNoDocument"], body: null, response: "json", idempotent: true },
+  { key: "printQueue.list", method: "GET", path: "/orgs/{organizationId}/print-queue", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","invoiceId","paymentReportId","accessMethodId","identityDocumentScanId","taskId","documentId","type","status","attemptCount","scheduledAt","claimedAt","finishedAt","createdAt","updatedAt","referenceId","pdfUrl","lastError","hasInvoice","hasNoInvoice","hasPaymentReport","hasNoPaymentReport","hasAccessMethod","hasNoAccessMethod","hasIdentityDocumentScan","hasNoIdentityDocumentScan","hasTask","hasNoTask","hasDocument","hasNoDocument"], body: null, response: "json", idempotent: true },
   { key: "printQueue.getControl", method: "GET", path: "/orgs/{organizationId}/print-queue/control", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "printQueue.setPaused", method: "POST", path: "/orgs/{organizationId}/print-queue/pause", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "printQueue.getJob", method: "GET", path: "/orgs/{organizationId}/print-queue/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "printQueue.retryJob", method: "POST", path: "/orgs/{organizationId}/print-queue/{id}/retry", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
-  { key: "printQueue.cancelJob", method: "POST", path: "/orgs/{organizationId}/print-queue/{id}/cancel", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "printQueue.get", method: "GET", path: "/orgs/{organizationId}/print-queue/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "printQueue.retry", method: "POST", path: "/orgs/{organizationId}/print-queue/{id}/retry", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
+  { key: "printQueue.cancel", method: "POST", path: "/orgs/{organizationId}/print-queue/{id}/cancel", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "printQueue.flush", method: "POST", path: "/orgs/{organizationId}/print-queue/flush", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "misc.sendImage", method: "POST", path: "/orgs/{organizationId}/misc/display/send-image", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "misc.sendPdf", method: "POST", path: "/orgs/{organizationId}/misc/display/send-pdf", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "misc.getCurrentDisplay", method: "GET", path: "/orgs/{organizationId}/misc/display/current", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.get", method: "GET", path: "/orgs/{organizationId}/organization-settings", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.update", method: "PATCH", path: "/orgs/{organizationId}/organization-settings", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "organizationSettings.getOrganizationFeatureFlags", method: "GET", path: "/orgs/{organizationId}/organization-settings/feature-flags", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "organizationSettings.getFeatureFlags", method: "GET", path: "/orgs/{organizationId}/organization-settings/feature-flags", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.getValidTaxPercentages", method: "GET", path: "/orgs/{organizationId}/organization-settings/tax-percentages", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.getTerrainTariffFormula", method: "GET", path: "/orgs/{organizationId}/organization-settings/terrain-tariff-formula", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.listOpeningHours", method: "GET", path: "/orgs/{organizationId}/organization-settings/opening-hours", orgScoped: true, pathParams: [], query: ["date","from","to","languageIsoCode"], body: null, response: "json", idempotent: true },
   { key: "organizationSettings.getOpeningHoursOverview", method: "GET", path: "/orgs/{organizationId}/organization-settings/opening-hours/overview", orgScoped: true, pathParams: [], query: ["languageIsoCode"], body: null, response: "json", idempotent: true },
-  { key: "organizationSettings.getWalletPassBackgroundStatus", method: "GET", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "organizationSettings.uploadWalletPassBackground", method: "POST", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
-  { key: "organizationSettings.removeWalletPassBackground", method: "DELETE", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
-  { key: "organizationSettings.getWalletPassBackgroundPreview", method: "GET", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background/preview", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
-  { key: "admisol.custOpenDocs", method: "GET", path: "/orgs/{organizationId}/admisol/cust-open-docs", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "notifications.listDeliveries", method: "GET", path: "/orgs/{organizationId}/notifications", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","createdByApiKeyId","customerId","invoiceId","paymentId","triggeredByUserId","recipientUserId","notificationType","source","recipientReadAt","createdAt","updatedAt","notificationName","externalSource","externalReference","createdByApiKeyName","metadata","hasEmailDeliveries","hasNoEmailDeliveries","hasSmsDeliveries","hasNoSmsDeliveries","hasPostDeliveries","hasNoPostDeliveries","hasWhatsappDeliveries","hasNoWhatsappDeliveries","hasPushDeliveries","hasNoPushDeliveries","hasVoiceDeliveries","hasNoVoiceDeliveries","emailDeliveryId","smsDeliveryId","postDeliveryId","whatsappDeliveryId","pushDeliveryId","voiceDeliveryId","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasTriggeredByUser","hasNoTriggeredByUser","overviewAttemptFilter","deliveryChannel","search"], body: null, response: "json", idempotent: true },
-  { key: "notifications.getDelivery", method: "GET", path: "/orgs/{organizationId}/notifications/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
+  { key: "organizationSettings.walletPassBackground.get", method: "GET", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "organizationSettings.walletPassBackground.upload", method: "POST", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: "multipart", response: "json", idempotent: false },
+  { key: "organizationSettings.walletPassBackground.delete", method: "DELETE", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: true },
+  { key: "organizationSettings.walletPassBackground.getPreview", method: "GET", path: "/orgs/{organizationId}/organization-settings/wallet-pass-background/preview", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
+  { key: "admisol.listCustomerOpenDocuments", method: "GET", path: "/orgs/{organizationId}/admisol/cust-open-docs", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
+  { key: "notifications.list", method: "GET", path: "/orgs/{organizationId}/notifications", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","createdByApiKeyId","customerId","invoiceId","paymentId","triggeredByUserId","recipientUserId","notificationType","source","recipientReadAt","createdAt","updatedAt","notificationName","externalSource","externalReference","createdByApiKeyName","metadata","hasEmailDeliveries","hasNoEmailDeliveries","hasSmsDeliveries","hasNoSmsDeliveries","hasPostDeliveries","hasNoPostDeliveries","hasWhatsappDeliveries","hasNoWhatsappDeliveries","hasPushDeliveries","hasNoPushDeliveries","hasVoiceDeliveries","hasNoVoiceDeliveries","emailDeliveryId","smsDeliveryId","postDeliveryId","whatsappDeliveryId","pushDeliveryId","voiceDeliveryId","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasTriggeredByUser","hasNoTriggeredByUser","overviewAttemptFilter","deliveryChannel","search"], body: null, response: "json", idempotent: true },
+  { key: "notifications.get", method: "GET", path: "/orgs/{organizationId}/notifications/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "notifications.createExternal", method: "POST", path: "/orgs/{organizationId}/notifications/external", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "notifications.deleteExternal", method: "DELETE", path: "/orgs/{organizationId}/notifications/external/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "none", idempotent: true },
   { key: "notifications.updateExternal", method: "PATCH", path: "/orgs/{organizationId}/notifications/external/{id}", orgScoped: true, pathParams: ["id"], query: [], body: "json", response: "json", idempotent: false },
-  { key: "notificationInbox.listItems", method: "GET", path: "/orgs/{organizationId}/notification-inbox", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","createdByApiKeyId","customerId","invoiceId","paymentId","triggeredByUserId","notificationType","source","createdAt","updatedAt","notificationName","externalSource","externalReference","createdByApiKeyName","metadata","hasEmailDeliveries","hasNoEmailDeliveries","hasSmsDeliveries","hasNoSmsDeliveries","hasPostDeliveries","hasNoPostDeliveries","hasWhatsappDeliveries","hasNoWhatsappDeliveries","hasPushDeliveries","hasNoPushDeliveries","hasVoiceDeliveries","hasNoVoiceDeliveries","emailDeliveryId","smsDeliveryId","postDeliveryId","whatsappDeliveryId","pushDeliveryId","voiceDeliveryId","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasTriggeredByUser","hasNoTriggeredByUser","unread"], body: null, response: "json", idempotent: true },
+  { key: "notificationInbox.list", method: "GET", path: "/orgs/{organizationId}/notification-inbox", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","createdByApiKeyId","customerId","invoiceId","paymentId","triggeredByUserId","notificationType","source","createdAt","updatedAt","notificationName","externalSource","externalReference","createdByApiKeyName","metadata","hasEmailDeliveries","hasNoEmailDeliveries","hasSmsDeliveries","hasNoSmsDeliveries","hasPostDeliveries","hasNoPostDeliveries","hasWhatsappDeliveries","hasNoWhatsappDeliveries","hasPushDeliveries","hasNoPushDeliveries","hasVoiceDeliveries","hasNoVoiceDeliveries","emailDeliveryId","smsDeliveryId","postDeliveryId","whatsappDeliveryId","pushDeliveryId","voiceDeliveryId","hasCustomer","hasNoCustomer","hasInvoice","hasNoInvoice","hasPayment","hasNoPayment","hasTriggeredByUser","hasNoTriggeredByUser","unread"], body: null, response: "json", idempotent: true },
   { key: "notificationInbox.getUnreadCount", method: "GET", path: "/orgs/{organizationId}/notification-inbox/unread-count", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
-  { key: "notificationInbox.getItem", method: "GET", path: "/orgs/{organizationId}/notification-inbox/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
-  { key: "notificationInbox.markItemsRead", method: "POST", path: "/orgs/{organizationId}/notification-inbox/mark-read", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
-  { key: "notificationInbox.markItemsUnread", method: "POST", path: "/orgs/{organizationId}/notification-inbox/mark-unread", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "notificationInbox.get", method: "GET", path: "/orgs/{organizationId}/notification-inbox/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
+  { key: "notificationInbox.markRead", method: "POST", path: "/orgs/{organizationId}/notification-inbox/mark-read", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
+  { key: "notificationInbox.markUnread", method: "POST", path: "/orgs/{organizationId}/notification-inbox/mark-unread", orgScoped: true, pathParams: [], query: [], body: "json", response: "json", idempotent: false },
   { key: "emailNotificationDeliveries.list", method: "GET", path: "/orgs/{organizationId}/email-notification-deliveries", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalId","status","readStatus","readAt","clickedAt","createdAt","updatedAt","sentAt","notificationDeliveryId"], body: null, response: "json", idempotent: true },
   { key: "emailNotificationDeliveries.get", method: "GET", path: "/orgs/{organizationId}/email-notification-deliveries/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
-  { key: "emailNotificationDeliveryAttachments.getUrl", method: "GET", path: "/orgs/{organizationId}/email-notification-deliveries/{id}/attachments/{index}/url", orgScoped: true, pathParams: ["id","index"], query: [], body: null, response: "json", idempotent: true },
+  { key: "emailNotificationDeliveries.getAttachmentUrl", method: "GET", path: "/orgs/{organizationId}/email-notification-deliveries/{id}/attachments/{index}/url", orgScoped: true, pathParams: ["id","index"], query: [], body: null, response: "json", idempotent: true },
   { key: "smsNotificationDeliveries.list", method: "GET", path: "/orgs/{organizationId}/sms-notification-deliveries", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalId","status","clickedAt","createdAt","updatedAt","sentAt","notificationDeliveryId"], body: null, response: "json", idempotent: true },
   { key: "smsNotificationDeliveries.get", method: "GET", path: "/orgs/{organizationId}/sms-notification-deliveries/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "whatsappNotificationDeliveries.list", method: "GET", path: "/orgs/{organizationId}/whatsapp-notification-deliveries", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","externalMessageId","status","readStatus","readAt","createdAt","updatedAt","sentAt","notificationDeliveryId"], body: null, response: "json", idempotent: true },
@@ -693,10 +693,6 @@ export class TillorResources {
 
   get organizationProfile(): OrganizationProfileResource {
     return this.ctx.resource("organizationProfile", () => new OrganizationProfileResource(this.ctx));
-  }
-
-  get organizationUsers(): OrganizationUsersResource {
-    return this.ctx.resource("organizationUsers", () => new OrganizationUsersResource(this.ctx));
   }
 
   get account(): AccountResource {
@@ -783,10 +779,6 @@ export class TillorResources {
     return this.ctx.resource("customerNfcTags", () => new CustomerNfcTagsResource(this.ctx));
   }
 
-  get nfcTagAssign(): NfcTagAssignResource {
-    return this.ctx.resource("nfcTagAssign", () => new NfcTagAssignResource(this.ctx));
-  }
-
   get nfcTagTransactions(): NfcTagTransactionsResource {
     return this.ctx.resource("nfcTagTransactions", () => new NfcTagTransactionsResource(this.ctx));
   }
@@ -847,20 +839,12 @@ export class TillorResources {
     return this.ctx.resource("meters", () => new MetersResource(this.ctx));
   }
 
-  get meterAssign(): MeterAssignResource {
-    return this.ctx.resource("meterAssign", () => new MeterAssignResource(this.ctx));
-  }
-
   get integrationAlarms(): IntegrationAlarmsResource {
     return this.ctx.resource("integrationAlarms", () => new IntegrationAlarmsResource(this.ctx));
   }
 
   get consumption(): ConsumptionResource {
     return this.ctx.resource("consumption", () => new ConsumptionResource(this.ctx));
-  }
-
-  get customerMeters(): CustomerMetersResource {
-    return this.ctx.resource("customerMeters", () => new CustomerMetersResource(this.ctx));
   }
 
   get occupations(): OccupationsResource {
@@ -929,10 +913,6 @@ export class TillorResources {
 
   get reservationGroups(): ReservationGroupsResource {
     return this.ctx.resource("reservationGroups", () => new ReservationGroupsResource(this.ctx));
-  }
-
-  get reservationGroupStays(): ReservationGroupStaysResource {
-    return this.ctx.resource("reservationGroupStays", () => new ReservationGroupStaysResource(this.ctx));
   }
 
   get holidays(): HolidaysResource {
@@ -1009,10 +989,6 @@ export class TillorResources {
 
   get identityDocumentScans(): IdentityDocumentScansResource {
     return this.ctx.resource("identityDocumentScans", () => new IdentityDocumentScansResource(this.ctx));
-  }
-
-  get identityDocumentScanRaster(): IdentityDocumentScanRasterResource {
-    return this.ctx.resource("identityDocumentScanRaster", () => new IdentityDocumentScanRasterResource(this.ctx));
   }
 
   get identityDocumentReader(): IdentityDocumentReaderResource {
@@ -1127,10 +1103,6 @@ export class TillorResources {
     return this.ctx.resource("emailNotificationDeliveries", () => new EmailNotificationDeliveriesResource(this.ctx));
   }
 
-  get emailNotificationDeliveryAttachments(): EmailNotificationDeliveryAttachmentsResource {
-    return this.ctx.resource("emailNotificationDeliveryAttachments", () => new EmailNotificationDeliveryAttachmentsResource(this.ctx));
-  }
-
   get smsNotificationDeliveries(): SmsNotificationDeliveriesResource {
     return this.ctx.resource("smsNotificationDeliveries", () => new SmsNotificationDeliveriesResource(this.ctx));
   }
@@ -1156,6 +1128,10 @@ export class OrganizationsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get users(): OrganizationsUsersResource {
+    return this.ctx.resource("OrganizationsResource.users", () => new OrganizationsUsersResource(this.ctx));
+  }
+
   /**
    * List Organizations
    *
@@ -1175,6 +1151,20 @@ export class OrganizationsResource {
   }
 }
 
+export class OrganizationsUsersResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Add User
+   *
+   * Assigns a user to an organization. Requires `organization:memberships:write` in that organization.
+   */
+  add(organizationId: string, userId: string, request?: RequestOptions): Promise<T.OrganizationsUsersAddResponse> {
+    return this.ctx.send(OPS[2], [organizationId, userId], undefined, undefined, request);
+  }
+}
+
 export class OrgsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
@@ -1185,7 +1175,7 @@ export class OrgsResource {
    * Returns the organizations the user is a member of (every organization for a super admin). Same result as `GET /organizations`.
    */
   list(request?: RequestOptions): Promise<T.OrgsListResponse> {
-    return this.ctx.send(OPS[2], [], undefined, undefined, request);
+    return this.ctx.send(OPS[3], [], undefined, undefined, request);
   }
 }
 
@@ -1193,13 +1183,17 @@ export class OrganizationProfileResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get assets(): OrganizationProfileAssetsResource {
+    return this.ctx.resource("OrganizationProfileResource.assets", () => new OrganizationProfileAssetsResource(this.ctx));
+  }
+
   /**
    * Get Organization
    *
    * Returns an organization by ID if the user has access. Same result as `GET /organizations/{id}`.
    */
   get(request?: RequestOptions): Promise<T.OrganizationProfileGetResponse> {
-    return this.ctx.send(OPS[3], [], undefined, undefined, request);
+    return this.ctx.send(OPS[4], [], undefined, undefined, request);
   }
 
   /**
@@ -1208,7 +1202,7 @@ export class OrganizationProfileResource {
    * Returns legal and contact details for the current organization. Requires organization:settings:read or organization:settings:write.
    */
   getProfile(request?: RequestOptions): Promise<T.OrganizationProfileGetProfileResponse> {
-    return this.ctx.send(OPS[4], [], undefined, undefined, request);
+    return this.ctx.send(OPS[5], [], undefined, undefined, request);
   }
 
   /**
@@ -1217,16 +1211,21 @@ export class OrganizationProfileResource {
    * Updates the current organization's profile. Members with organization:settings:write can change IBAN and address. Super-admins can change all profile fields except maintenance mode, which is toggled from /orgs.
    */
   update(body: T.OrganizationProfileUpdateBody, request?: RequestOptions): Promise<T.OrganizationProfileUpdateResponse> {
-    return this.ctx.send(OPS[5], [], undefined, body, request);
+    return this.ctx.send(OPS[6], [], undefined, body, request);
   }
+}
+
+export class OrganizationProfileAssetsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Upload organization logo or background
    *
    * Uploads the organization logo (PNG, JPEG, WebP or SVG; stored as PNG) or the public-page background photo (stored as WebP). Each upload gets a new content-hashed public URL that is cached for a year.
    */
-  uploadAsset(kind: string, body: T.OrganizationProfileUploadAssetBody, request?: RequestOptions): Promise<T.OrganizationProfileUploadAssetResponse> {
-    return this.ctx.send(OPS[6], [kind], undefined, body, request);
+  upload(kind: string, body: T.OrganizationProfileAssetsUploadBody, request?: RequestOptions): Promise<T.OrganizationProfileAssetsUploadResponse> {
+    return this.ctx.send(OPS[7], [kind], undefined, body, request);
   }
 
   /**
@@ -1234,22 +1233,8 @@ export class OrganizationProfileResource {
    *
    * Falls back to the Tillor mark (logo) or the default public-page background.
    */
-  removeAsset(kind: string, request?: RequestOptions): Promise<T.OrganizationProfileRemoveAssetResponse> {
-    return this.ctx.send(OPS[7], [kind], undefined, undefined, request);
-  }
-}
-
-export class OrganizationUsersResource {
-  /** @internal */
-  constructor(private readonly ctx: ClientContext) {}
-
-  /**
-   * Add User
-   *
-   * Assigns a user to an organization. Requires `organization:memberships:write` in that organization.
-   */
-  assignTo(organizationId: string, userId: string, request?: RequestOptions): Promise<T.OrganizationUsersAssignToResponse> {
-    return this.ctx.send(OPS[8], [organizationId, userId], undefined, undefined, request);
+  delete(kind: string, request?: RequestOptions): Promise<T.OrganizationProfileAssetsDeleteResponse> {
+    return this.ctx.send(OPS[8], [kind], undefined, undefined, request);
   }
 }
 
@@ -1257,12 +1242,16 @@ export class AccountResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get sessions(): AccountSessionsResource {
+    return this.ctx.resource("AccountResource.sessions", () => new AccountSessionsResource(this.ctx));
+  }
+
   /**
    * Get Current User
    *
    * Returns the current user's session information
    */
-  me(request?: RequestOptions): Promise<T.AccountMeResponse> {
+  get(request?: RequestOptions): Promise<T.AccountGetResponse> {
     return this.ctx.send(OPS[9], [], undefined, undefined, request);
   }
 
@@ -1289,7 +1278,7 @@ export class AccountResource {
    *
    * Returns the authenticated user's own app settings, with defaults filled in
    */
-  settings(request?: RequestOptions): Promise<T.AccountSettingsResponse> {
+  getSettings(request?: RequestOptions): Promise<T.AccountGetSettingsResponse> {
     return this.ctx.send(OPS[12], [], undefined, undefined, request);
   }
 
@@ -1310,13 +1299,18 @@ export class AccountResource {
   getUser(id: string, request?: RequestOptions): Promise<T.AccountGetUserResponse> {
     return this.ctx.send(OPS[14], [id], undefined, undefined, request);
   }
+}
+
+export class AccountSessionsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * List Sessions
    *
    * Returns all active sessions for the current user (without session tokens), including app metadata when available.
    */
-  listSessions(request?: RequestOptions): Promise<T.AccountListSessionsResponse> {
+  list(request?: RequestOptions): Promise<T.AccountSessionsListResponse> {
     return this.ctx.send(OPS[15], [], undefined, undefined, request);
   }
 
@@ -1325,7 +1319,7 @@ export class AccountResource {
    *
    * Deletes an active session for the current user. Does not return session tokens.
    */
-  revokeSession(body: T.AccountRevokeSessionBody, request?: RequestOptions): Promise<T.AccountRevokeSessionResponse> {
+  revoke(body: T.AccountSessionsRevokeBody, request?: RequestOptions): Promise<T.AccountSessionsRevokeResponse> {
     return this.ctx.send(OPS[16], [], undefined, body, request);
   }
 }
@@ -1499,6 +1493,14 @@ export class MembersResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get memberships(): MembersMembershipsResource {
+    return this.ctx.resource("MembersResource.memberships", () => new MembersMembershipsResource(this.ctx));
+  }
+
+  get invitations(): MembersInvitationsResource {
+    return this.ctx.resource("MembersResource.invitations", () => new MembersInvitationsResource(this.ctx));
+  }
+
   /**
    * Get My Organization Permissions
    *
@@ -1509,13 +1511,27 @@ export class MembersResource {
   }
 
   /**
+   * List Organization Users
+   *
+   * Returns a list of users in the current organization.
+   */
+  getUsers(request?: RequestOptions): Promise<T.MembersGetUsersResponse> {
+    return this.ctx.send(OPS[33], [], undefined, undefined, request);
+  }
+}
+
+export class MembersMembershipsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
    * List Organization Memberships
    *
    * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listMemberships(query?: T.MembersListMembershipsQuery, request?: RequestOptions): Promise<Page<T.MembersListMembershipsItem>> {
-    return this.ctx.page(OPS[33], [], query, undefined, request);
+  page(query?: T.MembersMembershipsListQuery, request?: RequestOptions): Promise<Page<T.MembersMembershipsListItem>> {
+    return this.ctx.page(OPS[34], [], query, undefined, request);
   }
 
   /**
@@ -1524,44 +1540,8 @@ export class MembersResource {
    * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateMemberships(query?: T.MembersListMembershipsQuery, request?: RequestOptions): PageIterator<T.MembersListMembershipsItem> {
-    return this.ctx.iterate(OPS[33], [], query, undefined, request);
-  }
-
-  /**
-   * List Organization Users
-   *
-   * Returns a list of users in the current organization.
-   */
-  getUsers(request?: RequestOptions): Promise<T.MembersGetUsersResponse> {
-    return this.ctx.send(OPS[34], [], undefined, undefined, request);
-  }
-
-  /**
-   * List Organization Invitations
-   *
-   * Returns pending invitations for the current organization. Requires organization:memberships:write.
-   */
-  listInvitations(request?: RequestOptions): Promise<T.MembersListInvitationsResponse> {
-    return this.ctx.send(OPS[35], [], undefined, undefined, request);
-  }
-
-  /**
-   * Invite Organization Member
-   *
-   * Invites a user by email. Existing accounts are added as members immediately; unknown emails get a pending invitation that is redeemed when they first sign in. Requires organization:memberships:write.
-   */
-  invite(body: T.MembersInviteBody, request?: RequestOptions): Promise<T.MembersInviteResponse> {
-    return this.ctx.send(OPS[36], [], undefined, body, request);
-  }
-
-  /**
-   * Revoke Organization Invitation
-   *
-   * Deletes a pending invitation from the current organization. Requires organization:memberships:write.
-   */
-  deleteInvitation(invitationId: string, request?: RequestOptions): Promise<T.MembersDeleteInvitationResponse> {
-    return this.ctx.send(OPS[37], [invitationId], undefined, undefined, request);
+  iterate(query?: T.MembersMembershipsListQuery, request?: RequestOptions): PageIterator<T.MembersMembershipsListItem> {
+    return this.ctx.iterate(OPS[34], [], query, undefined, request);
   }
 
   /**
@@ -1569,8 +1549,8 @@ export class MembersResource {
    *
    * Removes a membership from the current organization. Requires organization:memberships:write.
    */
-  deleteMembership(membershipId: string, request?: RequestOptions): Promise<T.MembersDeleteMembershipResponse> {
-    return this.ctx.send(OPS[38], [membershipId], undefined, undefined, request);
+  delete(membershipId: string, request?: RequestOptions): Promise<T.MembersMembershipsDeleteResponse> {
+    return this.ctx.send(OPS[35], [membershipId], undefined, undefined, request);
   }
 
   /**
@@ -1578,8 +1558,40 @@ export class MembersResource {
    *
    * Updates membership permissions for a user in the current organization. Requires organization:memberships:write.
    */
-  updateMembershipPermissions(membershipId: string, body?: T.MembersUpdateMembershipPermissionsBody, request?: RequestOptions): Promise<T.MembersUpdateMembershipPermissionsResponse> {
-    return this.ctx.send(OPS[39], [membershipId], undefined, body, request);
+  updatePermissions(membershipId: string, body?: T.MembersMembershipsUpdatePermissionsBody, request?: RequestOptions): Promise<T.MembersMembershipsUpdatePermissionsResponse> {
+    return this.ctx.send(OPS[36], [membershipId], undefined, body, request);
+  }
+}
+
+export class MembersInvitationsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Organization Invitations
+   *
+   * Returns pending invitations for the current organization. Requires organization:memberships:write.
+   */
+  list(request?: RequestOptions): Promise<T.MembersInvitationsListResponse> {
+    return this.ctx.send(OPS[37], [], undefined, undefined, request);
+  }
+
+  /**
+   * Invite Organization Member
+   *
+   * Invites a user by email. Existing accounts are added as members immediately; unknown emails get a pending invitation that is redeemed when they first sign in. Requires organization:memberships:write.
+   */
+  create(body: T.MembersInvitationsCreateBody, request?: RequestOptions): Promise<T.MembersInvitationsCreateResponse> {
+    return this.ctx.send(OPS[38], [], undefined, body, request);
+  }
+
+  /**
+   * Revoke Organization Invitation
+   *
+   * Deletes a pending invitation from the current organization. Requires organization:memberships:write.
+   */
+  delete(invitationId: string, request?: RequestOptions): Promise<T.MembersInvitationsDeleteResponse> {
+    return this.ctx.send(OPS[39], [invitationId], undefined, undefined, request);
   }
 }
 
@@ -1666,7 +1678,7 @@ export class TerrainsResource {
    *
    * Generates an XLSX export of all terrains with their details.
    */
-  generateXlsxExport(request?: RequestOptions): Promise<ArrayBuffer> {
+  export(request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[47], [], undefined, undefined, request);
   }
 
@@ -1684,7 +1696,7 @@ export class TerrainsResource {
    *
    * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
    */
-  importXlsx(body: T.TerrainsImportXlsxBody, request?: RequestOptions): Promise<T.ImportXlsx> {
+  import(body: T.TerrainsImportBody, request?: RequestOptions): Promise<T.ImportMeters> {
     return this.ctx.send(OPS[49], [], undefined, body, request);
   }
 }
@@ -1754,67 +1766,20 @@ export class TasksResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
-  /**
-   * List Task Shares
-   *
-   * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-   */
-  listShares(query?: T.TasksListSharesQuery, request?: RequestOptions): Promise<T.TasksListSharesResponse> {
-    return this.ctx.send(OPS[55], [], query, undefined, request);
+  get shares(): TasksSharesResource {
+    return this.ctx.resource("TasksResource.shares", () => new TasksSharesResource(this.ctx));
   }
 
-  /**
-   * Create Task Share
-   *
-   * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
-   */
-  createShare(body: T.TasksCreateShareBody, request?: RequestOptions): Promise<T.TaskShareLink> {
-    return this.ctx.send(OPS[56], [], undefined, body, request);
+  get timeEntries(): TasksTimeEntriesResource {
+    return this.ctx.resource("TasksResource.timeEntries", () => new TasksTimeEntriesResource(this.ctx));
   }
 
-  /**
-   * Revoke Task Share
-   *
-   * Invalidates one of this user's share links. Other links are left as they are.
-   */
-  revokeShare(id: string, request?: RequestOptions): Promise<T.TaskShareLink> {
-    return this.ctx.send(OPS[57], [id], undefined, undefined, request);
+  get timeTrackers(): TasksTimeTrackersResource {
+    return this.ctx.resource("TasksResource.timeTrackers", () => new TasksTimeTrackersResource(this.ctx));
   }
 
-  /**
-   * List Task Time Entries
-   *
-   * Lists the time logged on a task, newest day first.
-   */
-  listTimeEntries(taskId: string, request?: RequestOptions): Promise<T.TasksListTimeEntriesResponse> {
-    return this.ctx.send(OPS[58], [taskId], undefined, undefined, request);
-  }
-
-  /**
-   * Log Time On Task
-   *
-   * Logs time the current user spent on a task on a given day.
-   */
-  createTimeEntry(taskId: string, body: T.TasksCreateTimeEntryBody, request?: RequestOptions): Promise<T.TaskTimeEntryWithUser> {
-    return this.ctx.send(OPS[59], [taskId], undefined, body, request);
-  }
-
-  /**
-   * Delete Task Time Entry
-   *
-   * Deletes a time entry the current user logged.
-   */
-  deleteTimeEntry(id: string, request?: RequestOptions): Promise<T.TaskTimeEntry> {
-    return this.ctx.send(OPS[60], [id], undefined, undefined, request);
-  }
-
-  /**
-   * List Pending Task Timers
-   *
-   * Lists in-progress timers on a task, so colleagues can see who is working.
-   */
-  listTimeTrackers(taskId: string, request?: RequestOptions): Promise<T.TasksListTimeTrackersResponse> {
-    return this.ctx.send(OPS[61], [taskId], undefined, undefined, request);
+  get subtasks(): TasksSubtasksResource {
+    return this.ctx.resource("TasksResource.subtasks", () => new TasksSubtasksResource(this.ctx));
   }
 
   /**
@@ -1823,7 +1788,7 @@ export class TasksResource {
    * Stores the current user's in-progress timer so colleagues can see it.
    */
   syncTimeTracker(body: T.TasksSyncTimeTrackerBody, request?: RequestOptions): Promise<T.TaskTimeTrackerWithUser> {
-    return this.ctx.send(OPS[62], [], undefined, body, request);
+    return this.ctx.send(OPS[55], [], undefined, body, request);
   }
 
   /**
@@ -1832,7 +1797,7 @@ export class TasksResource {
    * Removes the current user's in-progress timer.
    */
   clearTimeTracker(request?: RequestOptions): Promise<T.TasksClearTimeTrackerResponse> {
-    return this.ctx.send(OPS[63], [], undefined, undefined, request);
+    return this.ctx.send(OPS[56], [], undefined, undefined, request);
   }
 
   /**
@@ -1842,7 +1807,7 @@ export class TasksResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.TasksListQuery, request?: RequestOptions): Promise<Page<T.TaskWithRelationsForGetTaskById>> {
-    return this.ctx.page(OPS[64], [], query, undefined, request);
+    return this.ctx.page(OPS[57], [], query, undefined, request);
   }
 
   /**
@@ -1852,7 +1817,7 @@ export class TasksResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.TasksListQuery, request?: RequestOptions): PageIterator<T.TaskWithRelationsForGetTaskById> {
-    return this.ctx.iterate(OPS[64], [], query, undefined, request);
+    return this.ctx.iterate(OPS[57], [], query, undefined, request);
   }
 
   /**
@@ -1861,7 +1826,7 @@ export class TasksResource {
    * Creates a new task.
    */
   create(body: T.TasksCreateBody, request?: RequestOptions): Promise<T.TaskWithRelations> {
-    return this.ctx.send(OPS[65], [], undefined, body, request);
+    return this.ctx.send(OPS[58], [], undefined, body, request);
   }
 
   /**
@@ -1869,8 +1834,8 @@ export class TasksResource {
    *
    * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
    */
-  listOpenEntity(query?: T.TasksListOpenEntityQuery, request?: RequestOptions): Promise<T.TasksListOpenEntityResponse> {
-    return this.ctx.send(OPS[66], [], query, undefined, request);
+  listOpen(query?: T.TasksListOpenQuery, request?: RequestOptions): Promise<T.TasksListOpenResponse> {
+    return this.ctx.send(OPS[59], [], query, undefined, request);
   }
 
   /**
@@ -1879,7 +1844,7 @@ export class TasksResource {
    * Lists tasks assigned to the current user, ordered by their personal order. `openOnly` leaves out completed tasks, `limit` returns only the first ones.
    */
   listAssigned(query?: T.TasksListAssignedQuery, request?: RequestOptions): Promise<T.TasksListAssignedResponse> {
-    return this.ctx.send(OPS[67], [], query, undefined, request);
+    return this.ctx.send(OPS[60], [], query, undefined, request);
   }
 
   /**
@@ -1888,16 +1853,7 @@ export class TasksResource {
    * Persists the current user's personal order for their assigned tasks.
    */
   reorderAssigned(body: T.TasksReorderAssignedBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[68], [], undefined, body, request);
-  }
-
-  /**
-   * Reorder Subtasks
-   *
-   * Persists the order of a task's subtasks.
-   */
-  reorderSub(parentId: string, body: T.TasksReorderSubBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[69], [parentId], undefined, body, request);
+    return this.ctx.send(OPS[61], [], undefined, body, request);
   }
 
   /**
@@ -1906,7 +1862,7 @@ export class TasksResource {
    * Gets a task by its ID.
    */
   get(id: string, query?: T.TasksGetQuery, request?: RequestOptions): Promise<T.TaskWithRelationsForGetTaskById> {
-    return this.ctx.send(OPS[70], [id], query, undefined, request);
+    return this.ctx.send(OPS[62], [id], query, undefined, request);
   }
 
   /**
@@ -1915,7 +1871,7 @@ export class TasksResource {
    * Deletes a task by its ID. Needs tasks:delete, which no preset grants. Deleting a task its automation locked fails the automation run waiting on it.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Task> {
-    return this.ctx.send(OPS[71], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[63], [id], undefined, undefined, request);
   }
 
   /**
@@ -1924,7 +1880,7 @@ export class TasksResource {
    * Updates a task's fields, assignees, and labels.
    */
   update(id: string, body?: T.TasksUpdateBody, request?: RequestOptions): Promise<T.Task> {
-    return this.ctx.send(OPS[72], [id], undefined, body, request);
+    return this.ctx.send(OPS[64], [id], undefined, body, request);
   }
 
   /**
@@ -1933,7 +1889,7 @@ export class TasksResource {
    * Gets a task with every relation the task card and dialog render.
    */
   getCard(id: string, query?: T.TasksGetCardQuery, request?: RequestOptions): Promise<T.TasksGetCardResponse> {
-    return this.ctx.send(OPS[73], [id], query, undefined, request);
+    return this.ctx.send(OPS[65], [id], query, undefined, request);
   }
 
   /**
@@ -1942,7 +1898,7 @@ export class TasksResource {
    * Moves a task to a column and position on a grouped board, as used by drag and drop.
    */
   move(id: string, body: T.TasksMoveBody, request?: RequestOptions): Promise<T.Task> {
-    return this.ctx.send(OPS[74], [id], undefined, body, request);
+    return this.ctx.send(OPS[66], [id], undefined, body, request);
   }
 
   /**
@@ -1951,7 +1907,7 @@ export class TasksResource {
    * Renders the task as an A4 PDF and returns a preview URL for the browser.
    */
   getPdf(id: string, request?: RequestOptions): Promise<T.TasksGetPdfResponse> {
-    return this.ctx.send(OPS[75], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[67], [id], undefined, undefined, request);
   }
 
   /**
@@ -1959,14 +1915,118 @@ export class TasksResource {
    *
    * Enqueues a task print job for the A4 network printer or the POS/thermal printer.
    */
-  sendPdfToPrinter(id: string, body: T.TasksSendPdfToPrinterBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[76], [id], undefined, body, request);
+  printPdf(id: string, body: T.TasksPrintPdfBody, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[68], [id], undefined, body, request);
+  }
+}
+
+export class TasksSharesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Task Shares
+   *
+   * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
+   */
+  list(query?: T.TasksSharesListQuery, request?: RequestOptions): Promise<T.TasksSharesListResponse> {
+    return this.ctx.send(OPS[69], [], query, undefined, request);
+  }
+
+  /**
+   * Create Task Share
+   *
+   * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
+   */
+  create(body: T.TasksSharesCreateBody, request?: RequestOptions): Promise<T.TaskShareLink> {
+    return this.ctx.send(OPS[70], [], undefined, body, request);
+  }
+
+  /**
+   * Revoke Task Share
+   *
+   * Invalidates one of this user's share links. Other links are left as they are.
+   */
+  revoke(id: string, request?: RequestOptions): Promise<T.TaskShareLink> {
+    return this.ctx.send(OPS[71], [id], undefined, undefined, request);
+  }
+}
+
+export class TasksTimeEntriesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Task Time Entries
+   *
+   * Lists the time logged on a task, newest day first.
+   */
+  list(taskId: string, request?: RequestOptions): Promise<T.TasksTimeEntriesListResponse> {
+    return this.ctx.send(OPS[72], [taskId], undefined, undefined, request);
+  }
+
+  /**
+   * Log Time On Task
+   *
+   * Logs time the current user spent on a task on a given day.
+   */
+  create(taskId: string, body: T.TasksTimeEntriesCreateBody, request?: RequestOptions): Promise<T.TaskTimeEntryWithUser> {
+    return this.ctx.send(OPS[73], [taskId], undefined, body, request);
+  }
+
+  /**
+   * Delete Task Time Entry
+   *
+   * Deletes a time entry the current user logged.
+   */
+  delete(id: string, request?: RequestOptions): Promise<T.TaskTimeEntry> {
+    return this.ctx.send(OPS[74], [id], undefined, undefined, request);
+  }
+}
+
+export class TasksTimeTrackersResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Pending Task Timers
+   *
+   * Lists in-progress timers on a task, so colleagues can see who is working.
+   */
+  list(taskId: string, request?: RequestOptions): Promise<T.TasksTimeTrackersListResponse> {
+    return this.ctx.send(OPS[75], [taskId], undefined, undefined, request);
+  }
+}
+
+export class TasksSubtasksResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Reorder Subtasks
+   *
+   * Persists the order of a task's subtasks.
+   */
+  reorder(parentId: string, body: T.TasksSubtasksReorderBody, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[76], [parentId], undefined, body, request);
   }
 }
 
 export class TaskViewsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get allTasks(): TaskViewsAllTasksResource {
+    return this.ctx.resource("TaskViewsResource.allTasks", () => new TaskViewsAllTasksResource(this.ctx));
+  }
+
+  get groups(): TaskViewsGroupsResource {
+    return this.ctx.resource("TaskViewsResource.groups", () => new TaskViewsGroupsResource(this.ctx));
+  }
+
+  get tasks(): TaskViewsTasksResource {
+    return this.ctx.resource("TaskViewsResource.tasks", () => new TaskViewsTasksResource(this.ctx));
+  }
 
   /**
    * List Followed Task Views
@@ -2043,30 +2103,12 @@ export class TaskViewsResource {
   }
 
   /**
-   * Get All Tasks View
-   *
-   * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
-   */
-  getAllTasksView(request?: RequestOptions): Promise<T.GetAllTasksView> {
-    return this.ctx.send(OPS[84], [], undefined, undefined, request);
-  }
-
-  /**
-   * Save All Tasks View
-   *
-   * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
-   */
-  replaceAllTasksView(body: T.TaskViewsReplaceAllTasksViewBody, request?: RequestOptions): Promise<T.GetAllTasksView> {
-    return this.ctx.send(OPS[85], [], undefined, body, request);
-  }
-
-  /**
    * Get Task View
    *
    * Gets a task view by its ID.
    */
   get(id: string, query?: T.TaskViewsGetQuery, request?: RequestOptions): Promise<T.TaskViewWithRelations> {
-    return this.ctx.send(OPS[86], [id], query, undefined, request);
+    return this.ctx.send(OPS[84], [id], query, undefined, request);
   }
 
   /**
@@ -2075,7 +2117,7 @@ export class TaskViewsResource {
    * Deletes a task view. Its tasks are kept and simply lose this membership.
    */
   delete(id: string, request?: RequestOptions): Promise<T.TaskView> {
-    return this.ctx.send(OPS[87], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[85], [id], undefined, undefined, request);
   }
 
   /**
@@ -2084,16 +2126,7 @@ export class TaskViewsResource {
    * Updates a task view's name, appearance, scope, or definition.
    */
   update(id: string, body?: T.TaskViewsUpdateBody, request?: RequestOptions): Promise<T.TaskView> {
-    return this.ctx.send(OPS[88], [id], undefined, body, request);
-  }
-
-  /**
-   * Resolve Task View
-   *
-   * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
-   */
-  listTaskGroups(query?: T.TaskViewsListTaskGroupsQuery, request?: RequestOptions): Promise<T.TaskViewsListTaskGroupsResponse> {
-    return this.ctx.send(OPS[89], [], query, undefined, request);
+    return this.ctx.send(OPS[86], [id], undefined, body, request);
   }
 
   /**
@@ -2102,7 +2135,7 @@ export class TaskViewsResource {
    * Persists a new display order for task views.
    */
   reorder(body: T.TaskViewsReorderBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[90], [], undefined, body, request);
+    return this.ctx.send(OPS[87], [], undefined, body, request);
   }
 
   /**
@@ -2111,15 +2144,57 @@ export class TaskViewsResource {
    * Copies a view under a new name, including its filter, its columns and the tasks placed in them.
    */
   duplicate(id: string, body: T.TaskViewsDuplicateBody, request?: RequestOptions): Promise<T.TaskView> {
-    return this.ctx.send(OPS[91], [id], undefined, body, request);
+    return this.ctx.send(OPS[88], [id], undefined, body, request);
   }
+}
+
+export class TaskViewsAllTasksResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Get All Tasks View
+   *
+   * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
+   */
+  get(request?: RequestOptions): Promise<T.GetAllTasksView> {
+    return this.ctx.send(OPS[89], [], undefined, undefined, request);
+  }
+
+  /**
+   * Save All Tasks View
+   *
+   * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
+   */
+  update(body: T.TaskViewsAllTasksUpdateBody, request?: RequestOptions): Promise<T.GetAllTasksView> {
+    return this.ctx.send(OPS[90], [], undefined, body, request);
+  }
+}
+
+export class TaskViewsGroupsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Resolve Task View
+   *
+   * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
+   */
+  list(query?: T.TaskViewsGroupsListQuery, request?: RequestOptions): Promise<T.TaskViewsGroupsListResponse> {
+    return this.ctx.send(OPS[91], [], query, undefined, request);
+  }
+}
+
+export class TaskViewsTasksResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Add Tasks To View
    *
    * Adds tasks to a manual view without changing anything else about them.
    */
-  addTasksTo(viewId: string, body: T.TaskViewsAddTasksToBody, request?: RequestOptions): Promise<void> {
+  add(viewId: string, body: T.TaskViewsTasksAddBody, request?: RequestOptions): Promise<void> {
     return this.ctx.send(OPS[92], [viewId], undefined, body, request);
   }
 
@@ -2128,7 +2203,7 @@ export class TaskViewsResource {
    *
    * Removes tasks from a manual view. The tasks themselves are kept.
    */
-  removeTasksFrom(viewId: string, body: T.TaskViewsRemoveTasksFromBody, request?: RequestOptions): Promise<void> {
+  remove(viewId: string, body: T.TaskViewsTasksRemoveBody, request?: RequestOptions): Promise<void> {
     return this.ctx.send(OPS[93], [viewId], undefined, body, request);
   }
 }
@@ -2196,7 +2271,7 @@ export class TaskLabelsResource {
    * Lists available task labels.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listLabels(query?: T.TaskLabelsListLabelsQuery, request?: RequestOptions): Promise<Page<T.TaskLabelsListLabelsItem>> {
+  page(query?: T.TaskLabelsListQuery, request?: RequestOptions): Promise<Page<T.TaskLabelsListItem>> {
     return this.ctx.page(OPS[97], [], query, undefined, request);
   }
 
@@ -2206,7 +2281,7 @@ export class TaskLabelsResource {
    * Lists available task labels.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateLabels(query?: T.TaskLabelsListLabelsQuery, request?: RequestOptions): PageIterator<T.TaskLabelsListLabelsItem> {
+  iterate(query?: T.TaskLabelsListQuery, request?: RequestOptions): PageIterator<T.TaskLabelsListItem> {
     return this.ctx.iterate(OPS[97], [], query, undefined, request);
   }
 
@@ -2215,7 +2290,7 @@ export class TaskLabelsResource {
    *
    * Creates a task label.
    */
-  createLabel(body: T.TaskLabelsCreateLabelBody, request?: RequestOptions): Promise<T.TaskLabelsCreateLabelResponse> {
+  create(body: T.TaskLabelsCreateBody, request?: RequestOptions): Promise<T.TaskLabelsCreateResponse> {
     return this.ctx.send(OPS[98], [], undefined, body, request);
   }
 
@@ -2224,7 +2299,7 @@ export class TaskLabelsResource {
    *
    * Gets a task label by its ID.
    */
-  getLabel(id: string, request?: RequestOptions): Promise<T.TaskLabelsGetLabelResponse> {
+  get(id: string, request?: RequestOptions): Promise<T.TaskLabelsGetResponse> {
     return this.ctx.send(OPS[99], [id], undefined, undefined, request);
   }
 
@@ -2233,7 +2308,7 @@ export class TaskLabelsResource {
    *
    * Deletes a task label. Tasks keep their other labels.
    */
-  deleteLabel(id: string, request?: RequestOptions): Promise<T.TaskLabelsDeleteLabelResponse> {
+  delete(id: string, request?: RequestOptions): Promise<T.TaskLabelsDeleteResponse> {
     return this.ctx.send(OPS[100], [id], undefined, undefined, request);
   }
 
@@ -2242,7 +2317,7 @@ export class TaskLabelsResource {
    *
    * Updates a task label.
    */
-  updateLabel(id: string, body?: T.TaskLabelsUpdateLabelBody, request?: RequestOptions): Promise<T.TaskLabelsUpdateLabelResponse> {
+  update(id: string, body?: T.TaskLabelsUpdateBody, request?: RequestOptions): Promise<T.TaskLabelsUpdateResponse> {
     return this.ctx.send(OPS[101], [id], undefined, body, request);
   }
 }
@@ -2303,67 +2378,12 @@ export class CustomFieldsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
-  /**
-   * List Custom Field Definitions
-   *
-   * Lists the organization's custom field definitions, ordered per entity by position.
-   */
-  listDefinitions(query?: T.CustomFieldsListDefinitionsQuery, request?: RequestOptions): Promise<T.CustomFieldsListDefinitionsResponse> {
-    return this.ctx.send(OPS[106], [], query, undefined, request);
+  get definitions(): CustomFieldsDefinitionsResource {
+    return this.ctx.resource("CustomFieldsResource.definitions", () => new CustomFieldsDefinitionsResource(this.ctx));
   }
 
-  /**
-   * Create Custom Field Definition
-   *
-   * Adds a custom field to an entity. The key is immutable afterwards.
-   */
-  createDefinition(body: T.CustomFieldsCreateDefinitionBody, request?: RequestOptions): Promise<T.CustomFieldsCreateDefinitionResponse> {
-    return this.ctx.send(OPS[107], [], undefined, body, request);
-  }
-
-  /**
-   * Delete Custom Field Definition
-   *
-   * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
-   */
-  deleteDefinition(id: string, request?: RequestOptions): Promise<T.CustomFieldsDeleteDefinitionResponse> {
-    return this.ctx.send(OPS[108], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Update Custom Field Definition
-   *
-   * Changes label, description, required flag or configuration. The key never changes; the type changes through the convert endpoint.
-   */
-  updateDefinition(id: string, body: T.CustomFieldsUpdateDefinitionBody, request?: RequestOptions): Promise<T.CustomFieldsUpdateDefinitionResponse> {
-    return this.ctx.send(OPS[109], [id], undefined, body, request);
-  }
-
-  /**
-   * Preview Custom Field Type Conversion
-   *
-   * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
-   */
-  previewDefinitionTypeConversion(id: string, query: T.CustomFieldsPreviewDefinitionTypeConversionQuery, request?: RequestOptions): Promise<T.CustomFieldsPreviewDefinitionTypeConversionResponse> {
-    return this.ctx.send(OPS[110], [id], query, undefined, request);
-  }
-
-  /**
-   * Convert Custom Field Type
-   *
-   * Changes the field's type and rewrites every stored value in one transaction. Text, numbers, amounts, yes/no, dates and pick lists convert into each other; a value that does not fit refuses the change (409) unless clearUnconvertible clears it.
-   */
-  convertDefinitionType(id: string, body: T.CustomFieldsConvertDefinitionTypeBody, request?: RequestOptions): Promise<T.CustomFieldsConvertDefinitionTypeResponse> {
-    return this.ctx.send(OPS[111], [id], undefined, body, request);
-  }
-
-  /**
-   * Reorder Custom Field Definitions
-   *
-   * Sets the display order of an entity's custom fields.
-   */
-  reorderDefinitions(body: T.CustomFieldsReorderDefinitionsBody, request?: RequestOptions): Promise<T.CustomFieldsReorderDefinitionsResponse> {
-    return this.ctx.send(OPS[112], [], undefined, body, request);
+  get enums(): CustomFieldsEnumsResource {
+    return this.ctx.resource("CustomFieldsResource.enums", () => new CustomFieldsEnumsResource(this.ctx));
   }
 
   /**
@@ -2372,15 +2392,88 @@ export class CustomFieldsResource {
    * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
    */
   resolveReferences(query: T.CustomFieldsResolveReferencesQuery, request?: RequestOptions): Promise<T.CustomFieldsResolveReferencesResponse> {
-    return this.ctx.send(OPS[113], [], query, undefined, request);
+    return this.ctx.send(OPS[106], [], query, undefined, request);
   }
+}
+
+export class CustomFieldsDefinitionsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Custom Field Definitions
+   *
+   * Lists the organization's custom field definitions, ordered per entity by position.
+   */
+  list(query?: T.CustomFieldsDefinitionsListQuery, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsListResponse> {
+    return this.ctx.send(OPS[107], [], query, undefined, request);
+  }
+
+  /**
+   * Create Custom Field Definition
+   *
+   * Adds a custom field to an entity. The key is immutable afterwards.
+   */
+  create(body: T.CustomFieldsDefinitionsCreateBody, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsCreateResponse> {
+    return this.ctx.send(OPS[108], [], undefined, body, request);
+  }
+
+  /**
+   * Delete Custom Field Definition
+   *
+   * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
+   */
+  delete(id: string, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsDeleteResponse> {
+    return this.ctx.send(OPS[109], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Update Custom Field Definition
+   *
+   * Changes label, description, required flag or configuration. The key never changes; the type changes through the convert endpoint.
+   */
+  update(id: string, body: T.CustomFieldsDefinitionsUpdateBody, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsUpdateResponse> {
+    return this.ctx.send(OPS[110], [id], undefined, body, request);
+  }
+
+  /**
+   * Preview Custom Field Type Conversion
+   *
+   * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
+   */
+  previewConversion(id: string, query: T.CustomFieldsDefinitionsPreviewConversionQuery, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsPreviewConversionResponse> {
+    return this.ctx.send(OPS[111], [id], query, undefined, request);
+  }
+
+  /**
+   * Convert Custom Field Type
+   *
+   * Changes the field's type and rewrites every stored value in one transaction. Text, numbers, amounts, yes/no, dates and pick lists convert into each other; a value that does not fit refuses the change (409) unless clearUnconvertible clears it.
+   */
+  convert(id: string, body: T.CustomFieldsDefinitionsConvertBody, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsConvertResponse> {
+    return this.ctx.send(OPS[112], [id], undefined, body, request);
+  }
+
+  /**
+   * Reorder Custom Field Definitions
+   *
+   * Sets the display order of an entity's custom fields.
+   */
+  reorder(body: T.CustomFieldsDefinitionsReorderBody, request?: RequestOptions): Promise<T.CustomFieldsDefinitionsReorderResponse> {
+    return this.ctx.send(OPS[113], [], undefined, body, request);
+  }
+}
+
+export class CustomFieldsEnumsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * List Custom Enums
    *
    * Lists the organization's reusable pick lists with their options.
    */
-  listCustomEnums(request?: RequestOptions): Promise<T.CustomFieldsListCustomEnumsResponse> {
+  list(request?: RequestOptions): Promise<T.CustomFieldsEnumsListResponse> {
     return this.ctx.send(OPS[114], [], undefined, undefined, request);
   }
 
@@ -2389,7 +2482,7 @@ export class CustomFieldsResource {
    *
    * Creates a reusable pick list. The key and the option values are immutable.
    */
-  createCustomEnum(body: T.CustomFieldsCreateCustomEnumBody, request?: RequestOptions): Promise<T.CustomEnumWithOptions> {
+  create(body: T.CustomFieldsEnumsCreateBody, request?: RequestOptions): Promise<T.CustomEnumWithOptions> {
     return this.ctx.send(OPS[115], [], undefined, body, request);
   }
 
@@ -2398,7 +2491,7 @@ export class CustomFieldsResource {
    *
    * Deletes a pick list. Refused (409) while a custom field still uses it.
    */
-  deleteCustomEnum(id: string, request?: RequestOptions): Promise<T.CustomFieldsDeleteCustomEnumResponse> {
+  delete(id: string, request?: RequestOptions): Promise<T.CustomFieldsEnumsDeleteResponse> {
     return this.ctx.send(OPS[116], [id], undefined, undefined, request);
   }
 
@@ -2407,7 +2500,7 @@ export class CustomFieldsResource {
    *
    * Changes label, description and options. Options are matched by value; a value that is left out is removed.
    */
-  updateCustomEnum(id: string, body: T.CustomFieldsUpdateCustomEnumBody, request?: RequestOptions): Promise<T.CustomEnumWithOptions> {
+  update(id: string, body: T.CustomFieldsEnumsUpdateBody, request?: RequestOptions): Promise<T.CustomEnumWithOptions> {
     return this.ctx.send(OPS[117], [id], undefined, body, request);
   }
 }
@@ -2415,6 +2508,10 @@ export class CustomFieldsResource {
 export class ScimResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get setup(): ScimSetupResource {
+    return this.ctx.resource("ScimResource.setup", () => new ScimSetupResource(this.ctx));
+  }
 
   /**
    * Entra group provisioning
@@ -2451,13 +2548,18 @@ export class ScimResource {
   setDirectoryGroupDetails(body: T.ScimSetDirectoryGroupDetailsBody, request?: RequestOptions): Promise<T.ScimSetDirectoryGroupDetailsResponse> {
     return this.ctx.send(OPS[121], [], undefined, body, request);
   }
+}
+
+export class ScimSetupResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Latest guided Entra setup run
    *
    * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
    */
-  getEntraSetupRun(request?: RequestOptions): Promise<T.ScimGetEntraSetupRunResponse> {
+  get(request?: RequestOptions): Promise<T.ScimSetupGetResponse> {
     return this.ctx.send(OPS[122], [], undefined, undefined, request);
   }
 
@@ -2466,7 +2568,7 @@ export class ScimResource {
    *
    * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
    */
-  startEntraSetup(body: T.ScimStartEntraSetupBody, request?: RequestOptions): Promise<T.ScimStartEntraSetupResponse> {
+  start(body: T.ScimSetupStartBody, request?: RequestOptions): Promise<T.ScimSetupStartResponse> {
     return this.ctx.send(OPS[123], [], undefined, body, request);
   }
 }
@@ -2474,6 +2576,14 @@ export class ScimResource {
 export class NfcTagsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get posTopUps(): NfcTagsPosTopUpsResource {
+    return this.ctx.resource("NfcTagsResource.posTopUps", () => new NfcTagsPosTopUpsResource(this.ctx));
+  }
+
+  get walletPass(): NfcTagsWalletPassResource {
+    return this.ctx.resource("NfcTagsResource.walletPass", () => new NfcTagsWalletPassResource(this.ctx));
+  }
 
   /**
    * List NFC Tags
@@ -2518,7 +2628,7 @@ export class NfcTagsResource {
    *
    * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
    */
-  getNfcCardKey(body: T.NfcTagsGetNfcCardKeyBody, request?: RequestOptions): Promise<T.NfcTagsGetNfcCardKeyResponse> {
+  getCardKey(body: T.NfcTagsGetCardKeyBody, request?: RequestOptions): Promise<T.NfcTagsGetCardKeyResponse> {
     return this.ctx.send(OPS[127], [], undefined, body, request);
   }
 
@@ -2545,7 +2655,7 @@ export class NfcTagsResource {
    *
    * Reserve an NFC POS tap. amount is required in euros (negative = charge, positive = top-up). Requires nfc-tags:pos:charge or nfc-tags:pos:top-up matching the sign.
    */
-  reserveNfcTap(body: T.NfcTagsReserveNfcTapBody, request?: RequestOptions): Promise<T.NfcTapResult> {
+  reserveTap(body: T.NfcTagsReserveTapBody, request?: RequestOptions): Promise<T.NfcTapResult> {
     return this.ctx.send(OPS[130], [], undefined, body, request);
   }
 
@@ -2554,7 +2664,7 @@ export class NfcTagsResource {
    *
    * Records the balance observed on the tag and the outcome of any corrective write. Pass ndefUrl (the URL read from the card, null when it has none); personalUrl in the answer is the URL that belongs on the card: rewrite the card's NDEF URL when they differ.
    */
-  reportNfcPhysicalCheck(body: T.NfcTagsReportNfcPhysicalCheckBody, request?: RequestOptions): Promise<T.NfcTagsReportNfcPhysicalCheckResponse> {
+  reportPhysicalCheck(body: T.NfcTagsReportPhysicalCheckBody, request?: RequestOptions): Promise<T.NfcTagsReportPhysicalCheckResponse> {
     return this.ctx.send(OPS[131], [], undefined, body, request);
   }
 
@@ -2563,7 +2673,7 @@ export class NfcTagsResource {
    *
    * Confirm or cancel a reserved NFC POS tap.
    */
-  confirmNfcTap(body: T.NfcTagsConfirmNfcTapBody, request?: RequestOptions): Promise<T.NfcConfirmResult> {
+  confirmTap(body: T.NfcTagsConfirmTapBody, request?: RequestOptions): Promise<T.NfcConfirmResult> {
     return this.ctx.send(OPS[132], [], undefined, body, request);
   }
 
@@ -2581,7 +2691,7 @@ export class NfcTagsResource {
    *
    * Generates a personal URL for accessing NFC tag information.
    */
-  generatePersonalUrl(id: string, request?: RequestOptions): Promise<T.NfcTagsGeneratePersonalUrlResponse> {
+  createPersonalUrl(id: string, request?: RequestOptions): Promise<T.NfcTagsCreatePersonalUrlResponse> {
     return this.ctx.send(OPS[134], [id], undefined, undefined, request);
   }
 
@@ -2604,12 +2714,21 @@ export class NfcTagsResource {
   }
 
   /**
+   * Assign to Customer
+   *
+   * Assigns an NFC tag to a customer.
+   */
+  assignToCustomer(id: string, customerId: string, request?: RequestOptions): Promise<T.NfcTagsAssignToCustomerResponse> {
+    return this.ctx.send(OPS[137], [id, customerId], undefined, undefined, request);
+  }
+
+  /**
    * Unassign from Customer
    *
    * Removes the customer assignment from an NFC tag.
    */
-  unassignFromCustomer(id: string, request?: RequestOptions): Promise<T.NfcTagsUnassignFromCustomerResponse> {
-    return this.ctx.send(OPS[137], [id], undefined, undefined, request);
+  unassign(id: string, request?: RequestOptions): Promise<T.NfcTagsUnassignResponse> {
+    return this.ctx.send(OPS[138], [id], undefined, undefined, request);
   }
 
   /**
@@ -2618,7 +2737,7 @@ export class NfcTagsResource {
    * Adds balance to an NFC tag.
    */
   topUp(id: string, body: T.NfcTagsTopUpBody, request?: RequestOptions): Promise<T.NfcTagsTopUpResponse> {
-    return this.ctx.send(OPS[138], [id], undefined, body, request);
+    return this.ctx.send(OPS[139], [id], undefined, body, request);
   }
 
   /**
@@ -2627,7 +2746,7 @@ export class NfcTagsResource {
    * Sets the balance of an NFC tag to a specific value. Negative balances are allowed (admin force).
    */
   setBalance(id: string, body: T.NfcTagsSetBalanceBody, request?: RequestOptions): Promise<T.NfcTagsSetBalanceResponse> {
-    return this.ctx.send(OPS[139], [id], undefined, body, request);
+    return this.ctx.send(OPS[140], [id], undefined, body, request);
   }
 
   /**
@@ -2636,7 +2755,7 @@ export class NfcTagsResource {
    * Updates the list of groups authorized to use this NFC tag.
    */
   updateAuthorizedGroups(id: string, body: T.NfcTagsUpdateAuthorizedGroupsBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[140], [id], undefined, body, request);
+    return this.ctx.send(OPS[141], [id], undefined, body, request);
   }
 
   /**
@@ -2645,34 +2764,7 @@ export class NfcTagsResource {
    * Sets whether an NFC tag is blocked or unblocked.
    */
   setBlocked(id: string, body: T.NfcTagsSetBlockedBody, request?: RequestOptions): Promise<T.NfcTag> {
-    return this.ctx.send(OPS[141], [id], undefined, body, request);
-  }
-
-  /**
-   * Start NFC Top-up (POS)
-   *
-   * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
-   */
-  createPosTopUp(body: T.NfcTagsCreatePosTopUpBody, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[142], [], undefined, body, request);
-  }
-
-  /**
-   * Get NFC Top-up (POS)
-   *
-   * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
-   */
-  getPosTopUp(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[143], [topupId], undefined, undefined, request);
-  }
-
-  /**
-   * Cancel NFC Top-up (POS)
-   *
-   * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
-   */
-  cancelPosTopUp(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
-    return this.ctx.send(OPS[144], [topupId], undefined, undefined, request);
+    return this.ctx.send(OPS[142], [id], undefined, body, request);
   }
 
   /**
@@ -2681,7 +2773,7 @@ export class NfcTagsResource {
    * Creates an invoice for topping up an NFC tag.
    */
   createTopUpInvoice(nfcTagId: string, body: T.NfcTagsCreateTopUpInvoiceBody, request?: RequestOptions): Promise<T.NfcTagsCreateTopUpInvoiceResponse> {
-    return this.ctx.send(OPS[145], [nfcTagId], undefined, body, request);
+    return this.ctx.send(OPS[143], [nfcTagId], undefined, body, request);
   }
 
   /**
@@ -2689,8 +2781,72 @@ export class NfcTagsResource {
    *
    * Sets whether an NFC tag is blocked or unblocked.
    */
-  nfcTagSelfServiceSetBlocked(nfcTagId: string, body: T.NfcTagsNfcTagSelfServiceSetBlockedBody, request?: RequestOptions): Promise<T.NfcTag> {
-    return this.ctx.send(OPS[146], [nfcTagId], undefined, body, request);
+  setSelfServiceBlocked(nfcTagId: string, body: T.NfcTagsSetSelfServiceBlockedBody, request?: RequestOptions): Promise<T.NfcTag> {
+    return this.ctx.send(OPS[144], [nfcTagId], undefined, body, request);
+  }
+}
+
+export class NfcTagsPosTopUpsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Start NFC Top-up (POS)
+   *
+   * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
+   */
+  create(body: T.NfcTagsPosTopUpsCreateBody, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
+    return this.ctx.send(OPS[145], [], undefined, body, request);
+  }
+
+  /**
+   * Get NFC Top-up (POS)
+   *
+   * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
+   */
+  get(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
+    return this.ctx.send(OPS[146], [topupId], undefined, undefined, request);
+  }
+
+  /**
+   * Cancel NFC Top-up (POS)
+   *
+   * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
+   */
+  cancel(topupId: string, request?: RequestOptions): Promise<T.NfcPosTopUpState> {
+    return this.ctx.send(OPS[147], [topupId], undefined, undefined, request);
+  }
+}
+
+export class NfcTagsWalletPassResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Virtual NFC tag wallet availability
+   *
+   * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
+   */
+  getStatus(request?: RequestOptions): Promise<T.NfcTagsWalletPassGetStatusResponse> {
+    return this.ctx.send(OPS[148], [], undefined, undefined, request);
+  }
+
+  /**
+   * Share links of a virtual NFC tag
+   *
+   * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
+   */
+  listLinks(id: string, request?: RequestOptions): Promise<T.NfcTagsWalletPassListLinksResponse> {
+    return this.ctx.send(OPS[149], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Wallet activity of a virtual NFC tag
+   *
+   * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
+   */
+  getActivity(id: string, request?: RequestOptions): Promise<T.NfcTagsWalletPassGetActivityResponse> {
+    return this.ctx.send(OPS[150], [id], undefined, undefined, request);
   }
 }
 
@@ -2705,7 +2861,7 @@ export class CustomerNfcTagsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerNfcTagsListQuery, request?: RequestOptions): Promise<Page<T.NfcTagWithRelations>> {
-    return this.ctx.page(OPS[147], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[151], [customerId], query, undefined, request);
   }
 
   /**
@@ -2715,21 +2871,7 @@ export class CustomerNfcTagsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerNfcTagsListQuery, request?: RequestOptions): PageIterator<T.NfcTagWithRelations> {
-    return this.ctx.iterate(OPS[147], [customerId], query, undefined, request);
-  }
-}
-
-export class NfcTagAssignResource {
-  /** @internal */
-  constructor(private readonly ctx: ClientContext) {}
-
-  /**
-   * Assign to Customer
-   *
-   * Assigns an NFC tag to a customer.
-   */
-  assignToCustomer(id: string, customerId: string, request?: RequestOptions): Promise<T.NfcTagAssignAssignToCustomerResponse> {
-    return this.ctx.send(OPS[148], [id, customerId], undefined, undefined, request);
+    return this.ctx.iterate(OPS[151], [customerId], query, undefined, request);
   }
 }
 
@@ -2744,7 +2886,7 @@ export class NfcTagTransactionsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.NfcTagTransactionsListQuery, request?: RequestOptions): Promise<Page<T.NfcTagTransactionWithControllerAndNfcTag>> {
-    return this.ctx.page(OPS[149], [], query, undefined, request);
+    return this.ctx.page(OPS[152], [], query, undefined, request);
   }
 
   /**
@@ -2754,7 +2896,7 @@ export class NfcTagTransactionsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.NfcTagTransactionsListQuery, request?: RequestOptions): PageIterator<T.NfcTagTransactionWithControllerAndNfcTag> {
-    return this.ctx.iterate(OPS[149], [], query, undefined, request);
+    return this.ctx.iterate(OPS[152], [], query, undefined, request);
   }
 
   /**
@@ -2763,7 +2905,7 @@ export class NfcTagTransactionsResource {
    * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
    */
   get(id: string, query?: T.NfcTagTransactionsGetQuery, request?: RequestOptions): Promise<T.NfcTagTransactionWithControllerAndNfcTag> {
-    return this.ctx.send(OPS[150], [id], query, undefined, request);
+    return this.ctx.send(OPS[153], [id], query, undefined, request);
   }
 }
 
@@ -2771,13 +2913,17 @@ export class NativeDevicesResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get slides(): NativeDevicesSlidesResource {
+    return this.ctx.resource("NativeDevicesResource.slides", () => new NativeDevicesSlidesResource(this.ctx));
+  }
+
   /**
    * List tablets and kiosks
    *
    * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
    */
   list(request?: RequestOptions): Promise<T.NativeDevicesListResponse> {
-    return this.ctx.send(OPS[151], [], undefined, undefined, request);
+    return this.ctx.send(OPS[154], [], undefined, undefined, request);
   }
 
   /**
@@ -2786,7 +2932,7 @@ export class NativeDevicesResource {
    * One device with its last heartbeat and pushed settings.
    */
   get(id: string, request?: RequestOptions): Promise<T.NativeDevicesGetResponse> {
-    return this.ctx.send(OPS[152], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[155], [id], undefined, undefined, request);
   }
 
   /**
@@ -2795,7 +2941,7 @@ export class NativeDevicesResource {
    * Removes the device from the list. A device that is still in use registers again on its next heartbeat, without pushed settings.
    */
   delete(id: string, request?: RequestOptions): Promise<T.NativeDevicesDeleteResponse> {
-    return this.ctx.send(OPS[153], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[156], [id], undefined, undefined, request);
   }
 
   /**
@@ -2804,7 +2950,7 @@ export class NativeDevicesResource {
    * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
    */
   update(id: string, body?: T.NativeDevicesUpdateBody, request?: RequestOptions): Promise<T.NativeDevice> {
-    return this.ctx.send(OPS[154], [id], undefined, body, request);
+    return this.ctx.send(OPS[157], [id], undefined, body, request);
   }
 
   /**
@@ -2813,16 +2959,7 @@ export class NativeDevicesResource {
    * The screenshot the device uploaded in answer to the last `screenshot` command, or null when it never sent one.
    */
   getScreenshot(id: string, request?: RequestOptions): Promise<T.NativeDevicesGetScreenshotResponse> {
-    return this.ctx.send(OPS[155], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Upload a slideshow photo
-   *
-   * Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
-   */
-  uploadSlide(body: T.NativeDevicesUploadSlideBody, request?: RequestOptions): Promise<T.NativeDevicesUploadSlideResponse> {
-    return this.ctx.send(OPS[156], [], undefined, body, request);
+    return this.ctx.send(OPS[158], [id], undefined, undefined, request);
   }
 
   /**
@@ -2831,7 +2968,7 @@ export class NativeDevicesResource {
    * Copies this device's settings to every other tablet (or kiosk) of the organization and pushes them.
    */
   applyConfigToSameKind(id: string, request?: RequestOptions): Promise<T.NativeDevicesApplyConfigToSameKindResponse> {
-    return this.ctx.send(OPS[157], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[159], [id], undefined, undefined, request);
   }
 
   /**
@@ -2840,7 +2977,21 @@ export class NativeDevicesResource {
    * `identify` shows the device's name on its screen; `reload` restarts the app; `playSound` plays the https audio file in `url`. Only reaches devices that are online.
    */
   sendCommand(id: string, body: T.NativeDevicesSendCommandBody, request?: RequestOptions): Promise<T.NativeDevicesSendCommandResponse> {
-    return this.ctx.send(OPS[158], [id], undefined, body, request);
+    return this.ctx.send(OPS[160], [id], undefined, body, request);
+  }
+}
+
+export class NativeDevicesSlidesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Upload a slideshow photo
+   *
+   * Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
+   */
+  upload(body: T.NativeDevicesSlidesUploadBody, request?: RequestOptions): Promise<T.NativeDevicesSlidesUploadResponse> {
+    return this.ctx.send(OPS[161], [], undefined, body, request);
   }
 }
 
@@ -2848,13 +2999,17 @@ export class NativeDeviceSoundsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get files(): NativeDeviceSoundsFilesResource {
+    return this.ctx.resource("NativeDeviceSoundsResource.files", () => new NativeDeviceSoundsFilesResource(this.ctx));
+  }
+
   /**
    * Organization replacement sounds
    *
    * Sounds that replace the built-in tablet sounds for every device, unless a device sets its own.
    */
   get(request?: RequestOptions): Promise<T.NativeDeviceSoundsGetResponse> {
-    return this.ctx.send(OPS[159], [], undefined, undefined, request);
+    return this.ctx.send(OPS[162], [], undefined, undefined, request);
   }
 
   /**
@@ -2863,7 +3018,7 @@ export class NativeDeviceSoundsResource {
    * Sets the sounds every device plays instead of the built-in ones, and pushes them. A key left out keeps the Tillor sound. A device can still override a key.
    */
   update(body: T.NativeDeviceSoundsUpdateBody, request?: RequestOptions): Promise<T.NativeDeviceSoundsUpdateResponse> {
-    return this.ctx.send(OPS[160], [], undefined, body, request);
+    return this.ctx.send(OPS[163], [], undefined, body, request);
   }
 
   /**
@@ -2872,16 +3027,21 @@ export class NativeDeviceSoundsResource {
    * Stores an MP3, WAV, M4A or AAC (at most 8 MB) and returns the public path to use as an organization or device sound.
    */
   upload(body: T.NativeDeviceSoundsUploadBody, request?: RequestOptions): Promise<T.NativeDeviceSoundsUploadResponse> {
-    return this.ctx.send(OPS[161], [], undefined, body, request);
+    return this.ctx.send(OPS[164], [], undefined, body, request);
   }
+}
+
+export class NativeDeviceSoundsFilesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Play a replacement sound
    *
    * The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
    */
-  getFile(file: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[162], [file], undefined, undefined, request);
+  get(file: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[165], [file], undefined, undefined, request);
   }
 }
 
@@ -2895,7 +3055,7 @@ export class RealtimeResource {
    * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
    */
   subscribe(query?: T.RealtimeSubscribeQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[163], [], query, undefined, request);
+    return this.ctx.send(OPS[166], [], query, undefined, request);
   }
 }
 
@@ -2909,8 +3069,8 @@ export class CallsResource {
    * Lists VOIP calls with filtering, sorting, and pagination
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listVoip(query?: T.CallsListVoipQuery, request?: RequestOptions): Promise<Page<T.VoipCallWithRelations>> {
-    return this.ctx.page(OPS[164], [], query, undefined, request);
+  page(query?: T.CallsListQuery, request?: RequestOptions): Promise<Page<T.VoipCallWithRelations>> {
+    return this.ctx.page(OPS[167], [], query, undefined, request);
   }
 
   /**
@@ -2919,8 +3079,8 @@ export class CallsResource {
    * Lists VOIP calls with filtering, sorting, and pagination
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateVoip(query?: T.CallsListVoipQuery, request?: RequestOptions): PageIterator<T.VoipCallWithRelations> {
-    return this.ctx.iterate(OPS[164], [], query, undefined, request);
+  iterate(query?: T.CallsListQuery, request?: RequestOptions): PageIterator<T.VoipCallWithRelations> {
+    return this.ctx.iterate(OPS[167], [], query, undefined, request);
   }
 
   /**
@@ -2928,8 +3088,8 @@ export class CallsResource {
    *
    * Initiates a new VOIP call between two phone numbers.
    */
-  initiate(body: T.CallsInitiateBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[165], [], undefined, body, request);
+  create(body: T.CallsCreateBody, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[168], [], undefined, body, request);
   }
 
   /**
@@ -2937,8 +3097,8 @@ export class CallsResource {
    *
    * Gets a VOIP call by ID with optional includes
    */
-  getVoip(id: string, query?: T.CallsGetVoipQuery, request?: RequestOptions): Promise<T.VoipCallWithRelations> {
-    return this.ctx.send(OPS[166], [id], query, undefined, request);
+  get(id: string, query?: T.CallsGetQuery, request?: RequestOptions): Promise<T.VoipCallWithRelations> {
+    return this.ctx.send(OPS[169], [id], query, undefined, request);
   }
 
   /**
@@ -2947,7 +3107,7 @@ export class CallsResource {
    * Force a new transcription using the currently configured provider and model
    */
   retranscribe(callId: string, request?: RequestOptions): Promise<T.CallsRetranscribeResponse> {
-    return this.ctx.send(OPS[167], [callId], undefined, undefined, request);
+    return this.ctx.send(OPS[170], [callId], undefined, undefined, request);
   }
 
   /**
@@ -2956,7 +3116,7 @@ export class CallsResource {
    * Force a new summary using the currently configured provider and model
    */
   resummarize(callId: string, request?: RequestOptions): Promise<T.CallsResummarizeResponse> {
-    return this.ctx.send(OPS[168], [callId], undefined, undefined, request);
+    return this.ctx.send(OPS[171], [callId], undefined, undefined, request);
   }
 
   /**
@@ -2964,8 +3124,8 @@ export class CallsResource {
    *
    * Downloads the recording for a specific call
    */
-  downloadRecording(callId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[169], [callId], undefined, undefined, request);
+  getRecording(callId: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[172], [callId], undefined, undefined, request);
   }
 
   /**
@@ -2974,7 +3134,7 @@ export class CallsResource {
    * Sends organization details to the caller via SMS with a shortURL
    */
   sendOrganizationDetails(callId: string, body?: T.CallsSendOrganizationDetailsBody, request?: RequestOptions): Promise<T.CallsSendOrganizationDetailsResponse> {
-    return this.ctx.send(OPS[170], [callId], undefined, body, request);
+    return this.ctx.send(OPS[173], [callId], undefined, body, request);
   }
 }
 
@@ -2988,7 +3148,7 @@ export class IntegrationsResource {
    * Lists all available VoIP accounts from the Voys provider.
    */
   listAccounts(request?: RequestOptions): Promise<T.IntegrationsListAccountsResponse> {
-    return this.ctx.send(OPS[171], [], undefined, undefined, request);
+    return this.ctx.send(OPS[174], [], undefined, undefined, request);
   }
 
   /**
@@ -2997,7 +3157,7 @@ export class IntegrationsResource {
    * Returns the organization's phonebook in XML format for VoIP phones
    */
   getPhonebook(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[172], [], undefined, undefined, request);
+    return this.ctx.send(OPS[175], [], undefined, undefined, request);
   }
 }
 
@@ -3005,145 +3165,25 @@ export class InboxResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get threads(): InboxThreadsResource {
+    return this.ctx.resource("InboxResource.threads", () => new InboxThreadsResource(this.ctx));
+  }
+
+  get tags(): InboxTagsResource {
+    return this.ctx.resource("InboxResource.tags", () => new InboxTagsResource(this.ctx));
+  }
+
+  get messages(): InboxMessagesResource {
+    return this.ctx.resource("InboxResource.messages", () => new InboxMessagesResource(this.ctx));
+  }
+
   /**
    * Get website chat embed snippet
    *
    * Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
    */
   getWebsiteEmbed(request?: RequestOptions): Promise<T.InboxGetWebsiteEmbedResponse> {
-    return this.ctx.send(OPS[173], [], undefined, undefined, request);
-  }
-
-  /**
-   * List inbox threads
-   *
-   * Lists omnichannel inbox conversation threads for the organization.
-   * @returns One page; `nextPage()` fetches the next one.
-   */
-  listThreads(query?: T.InboxListThreadsQuery, request?: RequestOptions): Promise<Page<T.InboxListThreadsItem>> {
-    return this.ctx.page(OPS[174], [], query, undefined, request);
-  }
-
-  /**
-   * List inbox threads
-   *
-   * Lists omnichannel inbox conversation threads for the organization.
-   * @returns Every item over all pages, fetched page by page as you iterate.
-   */
-  iterateThreads(query?: T.InboxListThreadsQuery, request?: RequestOptions): PageIterator<T.InboxListThreadsItem> {
-    return this.ctx.iterate(OPS[174], [], query, undefined, request);
-  }
-
-  /**
-   * List inbox tags
-   *
-   * Lists organization-wide inbox tags used to label conversation threads.
-   * @returns One page; `nextPage()` fetches the next one.
-   */
-  listTags(query?: T.InboxListTagsQuery, request?: RequestOptions): Promise<Page<T.InboxListTagsItem>> {
-    return this.ctx.page(OPS[175], [], query, undefined, request);
-  }
-
-  /**
-   * List inbox tags
-   *
-   * Lists organization-wide inbox tags used to label conversation threads.
-   * @returns Every item over all pages, fetched page by page as you iterate.
-   */
-  iterateTags(query?: T.InboxListTagsQuery, request?: RequestOptions): PageIterator<T.InboxListTagsItem> {
-    return this.ctx.iterate(OPS[175], [], query, undefined, request);
-  }
-
-  /**
-   * Create inbox tag
-   *
-   * Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
-   */
-  createTag(body: T.InboxCreateTagBody, request?: RequestOptions): Promise<T.InboxCreateTagResponse> {
-    return this.ctx.send(OPS[176], [], undefined, body, request);
-  }
-
-  /**
-   * Get inbox tag
-   *
-   * Returns a single organization-wide inbox tag by id.
-   */
-  getTag(id: string, query?: T.InboxGetTagQuery, request?: RequestOptions): Promise<T.InboxGetTagResponse> {
-    return this.ctx.send(OPS[177], [id], query, undefined, request);
-  }
-
-  /**
-   * Delete inbox tag
-   *
-   * Deletes an organization-wide inbox tag and removes it from all conversation threads.
-   */
-  deleteTag(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[178], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Update inbox tag
-   *
-   * Updates an organization-wide inbox tag name, color, or AI applicability.
-   */
-  updateTag(id: string, body?: T.InboxUpdateTagBody, request?: RequestOptions): Promise<T.InboxUpdateTagResponse> {
-    return this.ctx.send(OPS[179], [id], undefined, body, request);
-  }
-
-  /**
-   * Get inbox thread
-   *
-   * Returns a single inbox thread (metadata without messages).
-   */
-  getThread(id: string, query?: T.InboxGetThreadQuery, request?: RequestOptions): Promise<T.InboxGetThreadResponse> {
-    return this.ctx.send(OPS[180], [id], query, undefined, request);
-  }
-
-  /**
-   * Update inbox thread
-   *
-   * Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
-   */
-  updateThread(id: string, body?: T.InboxUpdateThreadBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[181], [id], undefined, body, request);
-  }
-
-  /**
-   * Get inbox thread participant profile
-   *
-   * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
-   */
-  getThreadParticipantProfile(id: string, query?: T.InboxGetThreadParticipantProfileQuery, request?: RequestOptions): Promise<T.InboxGetThreadParticipantProfileResponse> {
-    return this.ctx.send(OPS[182], [id], query, undefined, request);
-  }
-
-  /**
-   * List inbox thread messages
-   *
-   * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
-   * @returns One page; `nextPage()` fetches the next one.
-   */
-  listThreadMessages(threadId: string, query?: T.InboxListThreadMessagesQuery, request?: RequestOptions): Promise<Page<T.InboxListThreadMessagesItem>> {
-    return this.ctx.page(OPS[183], [threadId], query, undefined, request);
-  }
-
-  /**
-   * List inbox thread messages
-   *
-   * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
-   * @returns Every item over all pages, fetched page by page as you iterate.
-   */
-  iterateThreadMessages(threadId: string, query?: T.InboxListThreadMessagesQuery, request?: RequestOptions): PageIterator<T.InboxListThreadMessagesItem> {
-    return this.ctx.iterate(OPS[183], [threadId], query, undefined, request);
-  }
-
-  /**
-   * Download inbox participant avatar
-   *
-   * Returns the stored participant profile image for an inbox thread when one has been saved.
-   */
-  downloadThreadParticipantAvatar(id: string, query?: T.InboxDownloadThreadParticipantAvatarQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[184], [id], query, undefined, request);
+    return this.ctx.send(OPS[176], [], undefined, undefined, request);
   }
 
   /**
@@ -3152,7 +3192,7 @@ export class InboxResource {
    * Returns which messaging channel integrations are installed for this organization.
    */
   getChannelAvailability(request?: RequestOptions): Promise<T.InboxGetChannelAvailabilityResponse> {
-    return this.ctx.send(OPS[185], [], undefined, undefined, request);
+    return this.ctx.send(OPS[177], [], undefined, undefined, request);
   }
 
   /**
@@ -3161,43 +3201,7 @@ export class InboxResource {
    * Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
    */
   getUnreadCount(request?: RequestOptions): Promise<T.InboxGetUnreadCountResponse> {
-    return this.ctx.send(OPS[186], [], undefined, undefined, request);
-  }
-
-  /**
-   * Mark all inbox threads read
-   *
-   * Marks every open inbox thread with unread inbound messages as read for the organization.
-   */
-  markAllThreadsRead(body: T.InboxMarkAllThreadsReadBody, request?: RequestOptions): Promise<T.InboxMarkAllThreadsReadResponse> {
-    return this.ctx.send(OPS[187], [], undefined, body, request);
-  }
-
-  /**
-   * Send inbox message
-   *
-   * Sends an outbound message in an existing inbox thread.
-   */
-  sendMessage(body: T.InboxSendMessageBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[188], [], undefined, body, request);
-  }
-
-  /**
-   * Signal inbox typing state
-   *
-   * Updates staff typing state for a thread and sends typing indicators on channels that support them.
-   */
-  signalTyping(body: T.InboxSignalTypingBody, request?: RequestOptions): Promise<T.InboxSignalTypingResponse> {
-    return this.ctx.send(OPS[189], [], undefined, body, request);
-  }
-
-  /**
-   * Get inbox thread typing state
-   *
-   * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
-   */
-  getThreadTyping(id: string, query?: T.InboxGetThreadTypingQuery, request?: RequestOptions): Promise<T.InboxGetThreadTypingResponse> {
-    return this.ctx.send(OPS[190], [id], query, undefined, request);
+    return this.ctx.send(OPS[178], [], undefined, undefined, request);
   }
 
   /**
@@ -3206,88 +3210,7 @@ export class InboxResource {
    * Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
    */
   syncMessengerConversations(request?: RequestOptions): Promise<T.InboxSyncMessengerConversationsResponse> {
-    return this.ctx.send(OPS[191], [], undefined, undefined, request);
-  }
-
-  /**
-   * Sync inbox thread
-   *
-   * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
-   */
-  syncThread(id: string, request?: RequestOptions): Promise<T.InboxSyncThreadResponse> {
-    return this.ctx.send(OPS[192], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Export inbox thread
-   *
-   * Generates a plain-text export of an inbox thread, including messages and timeline events.
-   */
-  exportThread(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[193], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Archive inbox thread
-   *
-   * Marks an inbox thread as archived.
-   */
-  archiveThread(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[194], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Unarchive inbox thread
-   *
-   * Restores an archived inbox thread to the open conversations list.
-   */
-  unarchiveThread(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[195], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Archive inbox threads
-   *
-   * Marks multiple open inbox threads as archived (maximum 1000).
-   */
-  archiveThreads(body: T.InboxArchiveThreadsBody, request?: RequestOptions): Promise<T.InboxArchiveThreadsResponse> {
-    return this.ctx.send(OPS[196], [], undefined, body, request);
-  }
-
-  /**
-   * Unarchive inbox threads
-   *
-   * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
-   */
-  unarchiveThreads(body: T.InboxUnarchiveThreadsBody, request?: RequestOptions): Promise<T.InboxUnarchiveThreadsResponse> {
-    return this.ctx.send(OPS[197], [], undefined, body, request);
-  }
-
-  /**
-   * Generate AI draft reply
-   *
-   * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
-   */
-  generateAiDraftReply(id: string, request?: RequestOptions): Promise<T.InboxGenerateAiDraftReplyResponse> {
-    return this.ctx.send(OPS[198], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Preview outbound inbox translation
-   *
-   * Translates a draft reply into the contact's language so staff can review it before sending.
-   */
-  previewOutboundTranslation(threadId: string, body: T.InboxPreviewOutboundTranslationBody, request?: RequestOptions): Promise<T.InboxPreviewOutboundTranslationResponse> {
-    return this.ctx.send(OPS[199], [threadId], undefined, body, request);
-  }
-
-  /**
-   * Ensure inbox thread translations
-   *
-   * Translates missing inbound and AI messages in a thread into the organization language.
-   */
-  ensureThreadTranslations(id: string, request?: RequestOptions): Promise<T.InboxEnsureThreadTranslationsResponse> {
-    return this.ctx.send(OPS[200], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[179], [], undefined, undefined, request);
   }
 
   /**
@@ -3296,7 +3219,180 @@ export class InboxResource {
    * Returns whether language detection can run for this organization.
    */
   getTranslationSettings(request?: RequestOptions): Promise<T.InboxGetTranslationSettingsResponse> {
-    return this.ctx.send(OPS[201], [], undefined, undefined, request);
+    return this.ctx.send(OPS[180], [], undefined, undefined, request);
+  }
+}
+
+export class InboxThreadsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  get messages(): InboxThreadsMessagesResource {
+    return this.ctx.resource("InboxThreadsResource.messages", () => new InboxThreadsMessagesResource(this.ctx));
+  }
+
+  /**
+   * List inbox threads
+   *
+   * Lists omnichannel inbox conversation threads for the organization.
+   * @returns One page; `nextPage()` fetches the next one.
+   */
+  page(query?: T.InboxThreadsListQuery, request?: RequestOptions): Promise<Page<T.InboxThreadsListItem>> {
+    return this.ctx.page(OPS[181], [], query, undefined, request);
+  }
+
+  /**
+   * List inbox threads
+   *
+   * Lists omnichannel inbox conversation threads for the organization.
+   * @returns Every item over all pages, fetched page by page as you iterate.
+   */
+  iterate(query?: T.InboxThreadsListQuery, request?: RequestOptions): PageIterator<T.InboxThreadsListItem> {
+    return this.ctx.iterate(OPS[181], [], query, undefined, request);
+  }
+
+  /**
+   * Get inbox thread
+   *
+   * Returns a single inbox thread (metadata without messages).
+   */
+  get(id: string, query?: T.InboxThreadsGetQuery, request?: RequestOptions): Promise<T.InboxThreadsGetResponse> {
+    return this.ctx.send(OPS[182], [id], query, undefined, request);
+  }
+
+  /**
+   * Update inbox thread
+   *
+   * Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
+   */
+  update(id: string, body?: T.InboxThreadsUpdateBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[183], [id], undefined, body, request);
+  }
+
+  /**
+   * Get inbox thread participant profile
+   *
+   * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
+   */
+  getParticipantProfile(id: string, query?: T.InboxThreadsGetParticipantProfileQuery, request?: RequestOptions): Promise<T.InboxThreadsGetParticipantProfileResponse> {
+    return this.ctx.send(OPS[184], [id], query, undefined, request);
+  }
+
+  /**
+   * Download inbox participant avatar
+   *
+   * Returns the stored participant profile image for an inbox thread when one has been saved.
+   */
+  getParticipantAvatar(id: string, query?: T.InboxThreadsGetParticipantAvatarQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[185], [id], query, undefined, request);
+  }
+
+  /**
+   * Mark all inbox threads read
+   *
+   * Marks every open inbox thread with unread inbound messages as read for the organization.
+   */
+  markAllRead(body: T.InboxThreadsMarkAllReadBody, request?: RequestOptions): Promise<T.InboxThreadsMarkAllReadResponse> {
+    return this.ctx.send(OPS[186], [], undefined, body, request);
+  }
+
+  /**
+   * Signal inbox typing state
+   *
+   * Updates staff typing state for a thread and sends typing indicators on channels that support them.
+   */
+  signalTyping(body: T.InboxThreadsSignalTypingBody, request?: RequestOptions): Promise<T.InboxThreadsSignalTypingResponse> {
+    return this.ctx.send(OPS[187], [], undefined, body, request);
+  }
+
+  /**
+   * Get inbox thread typing state
+   *
+   * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
+   */
+  getTyping(id: string, query?: T.InboxThreadsGetTypingQuery, request?: RequestOptions): Promise<T.InboxThreadsGetTypingResponse> {
+    return this.ctx.send(OPS[188], [id], query, undefined, request);
+  }
+
+  /**
+   * Sync inbox thread
+   *
+   * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
+   */
+  sync(id: string, request?: RequestOptions): Promise<T.InboxThreadsSyncResponse> {
+    return this.ctx.send(OPS[189], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Export inbox thread
+   *
+   * Generates a plain-text export of an inbox thread, including messages and timeline events.
+   */
+  export(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[190], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Archive inbox thread
+   *
+   * Marks an inbox thread as archived.
+   */
+  archive(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[191], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Unarchive inbox thread
+   *
+   * Restores an archived inbox thread to the open conversations list.
+   */
+  unarchive(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[192], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Archive inbox threads
+   *
+   * Marks multiple open inbox threads as archived (maximum 1000).
+   */
+  archiveMany(body: T.InboxThreadsArchiveManyBody, request?: RequestOptions): Promise<T.InboxThreadsArchiveManyResponse> {
+    return this.ctx.send(OPS[193], [], undefined, body, request);
+  }
+
+  /**
+   * Unarchive inbox threads
+   *
+   * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
+   */
+  unarchiveMany(body: T.InboxThreadsUnarchiveManyBody, request?: RequestOptions): Promise<T.InboxThreadsUnarchiveManyResponse> {
+    return this.ctx.send(OPS[194], [], undefined, body, request);
+  }
+
+  /**
+   * Generate AI draft reply
+   *
+   * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
+   */
+  generateAiDraftReply(id: string, request?: RequestOptions): Promise<T.InboxThreadsGenerateAiDraftReplyResponse> {
+    return this.ctx.send(OPS[195], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Preview outbound inbox translation
+   *
+   * Translates a draft reply into the contact's language so staff can review it before sending.
+   */
+  previewOutboundTranslation(threadId: string, body: T.InboxThreadsPreviewOutboundTranslationBody, request?: RequestOptions): Promise<T.InboxThreadsPreviewOutboundTranslationResponse> {
+    return this.ctx.send(OPS[196], [threadId], undefined, body, request);
+  }
+
+  /**
+   * Ensure inbox thread translations
+   *
+   * Translates missing inbound and AI messages in a thread into the organization language.
+   */
+  ensureTranslations(id: string, request?: RequestOptions): Promise<T.InboxThreadsEnsureTranslationsResponse> {
+    return this.ctx.send(OPS[197], [id], undefined, undefined, request);
   }
 
   /**
@@ -3304,8 +3400,8 @@ export class InboxResource {
    *
    * Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
    */
-  redetectThreadLanguage(id: string, request?: RequestOptions): Promise<T.InboxRedetectThreadLanguageResponse> {
-    return this.ctx.send(OPS[202], [id], undefined, undefined, request);
+  detectLanguage(id: string, request?: RequestOptions): Promise<T.InboxThreadsDetectLanguageResponse> {
+    return this.ctx.send(OPS[198], [id], undefined, undefined, request);
   }
 
   /**
@@ -3313,8 +3409,8 @@ export class InboxResource {
    *
    * Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
    */
-  markThreadInboundDelivered(id: string, request?: RequestOptions): Promise<T.InboxMarkThreadInboundDeliveredResponse> {
-    return this.ctx.send(OPS[203], [id], undefined, undefined, request);
+  markInboundDelivered(id: string, request?: RequestOptions): Promise<T.InboxThreadsMarkInboundDeliveredResponse> {
+    return this.ctx.send(OPS[199], [id], undefined, undefined, request);
   }
 
   /**
@@ -3322,8 +3418,8 @@ export class InboxResource {
    *
    * Pins an inbox thread to the top of the open conversations list.
    */
-  pinThread(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[204], [id], undefined, undefined, request);
+  pin(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[200], [id], undefined, undefined, request);
   }
 
   /**
@@ -3331,8 +3427,108 @@ export class InboxResource {
    *
    * Removes the pin from an inbox thread.
    */
-  unpinThread(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[205], [id], undefined, undefined, request);
+  unpin(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[201], [id], undefined, undefined, request);
+  }
+}
+
+export class InboxThreadsMessagesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List inbox thread messages
+   *
+   * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
+   * @returns One page; `nextPage()` fetches the next one.
+   */
+  page(threadId: string, query?: T.InboxThreadsMessagesListQuery, request?: RequestOptions): Promise<Page<T.InboxThreadsMessagesListItem>> {
+    return this.ctx.page(OPS[202], [threadId], query, undefined, request);
+  }
+
+  /**
+   * List inbox thread messages
+   *
+   * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
+   * @returns Every item over all pages, fetched page by page as you iterate.
+   */
+  iterate(threadId: string, query?: T.InboxThreadsMessagesListQuery, request?: RequestOptions): PageIterator<T.InboxThreadsMessagesListItem> {
+    return this.ctx.iterate(OPS[202], [threadId], query, undefined, request);
+  }
+}
+
+export class InboxTagsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List inbox tags
+   *
+   * Lists organization-wide inbox tags used to label conversation threads.
+   * @returns One page; `nextPage()` fetches the next one.
+   */
+  page(query?: T.InboxTagsListQuery, request?: RequestOptions): Promise<Page<T.InboxTagsListItem>> {
+    return this.ctx.page(OPS[203], [], query, undefined, request);
+  }
+
+  /**
+   * List inbox tags
+   *
+   * Lists organization-wide inbox tags used to label conversation threads.
+   * @returns Every item over all pages, fetched page by page as you iterate.
+   */
+  iterate(query?: T.InboxTagsListQuery, request?: RequestOptions): PageIterator<T.InboxTagsListItem> {
+    return this.ctx.iterate(OPS[203], [], query, undefined, request);
+  }
+
+  /**
+   * Create inbox tag
+   *
+   * Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
+   */
+  create(body: T.InboxTagsCreateBody, request?: RequestOptions): Promise<T.InboxTagsCreateResponse> {
+    return this.ctx.send(OPS[204], [], undefined, body, request);
+  }
+
+  /**
+   * Get inbox tag
+   *
+   * Returns a single organization-wide inbox tag by id.
+   */
+  get(id: string, query?: T.InboxTagsGetQuery, request?: RequestOptions): Promise<T.InboxTagsGetResponse> {
+    return this.ctx.send(OPS[205], [id], query, undefined, request);
+  }
+
+  /**
+   * Delete inbox tag
+   *
+   * Deletes an organization-wide inbox tag and removes it from all conversation threads.
+   */
+  delete(id: string, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[206], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Update inbox tag
+   *
+   * Updates an organization-wide inbox tag name, color, or AI applicability.
+   */
+  update(id: string, body?: T.InboxTagsUpdateBody, request?: RequestOptions): Promise<T.InboxTagsUpdateResponse> {
+    return this.ctx.send(OPS[207], [id], undefined, body, request);
+  }
+}
+
+export class InboxMessagesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Send inbox message
+   *
+   * Sends an outbound message in an existing inbox thread.
+   */
+  send(body: T.InboxMessagesSendBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[208], [], undefined, body, request);
   }
 
   /**
@@ -3340,8 +3536,8 @@ export class InboxResource {
    *
    * Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
    */
-  deleteMessage(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[206], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[209], [id], undefined, undefined, request);
   }
 
   /**
@@ -3349,8 +3545,8 @@ export class InboxResource {
    *
    * Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.
    */
-  editMessage(id: string, body?: T.InboxEditMessageBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
-    return this.ctx.send(OPS[207], [id], undefined, body, request);
+  update(id: string, body?: T.InboxMessagesUpdateBody, request?: RequestOptions): Promise<T.InboxThreadWithRelations> {
+    return this.ctx.send(OPS[210], [id], undefined, body, request);
   }
 }
 
@@ -3364,13 +3560,25 @@ export class SearchResource {
    * Searches across multiple resources.
    */
   search(query: T.SearchSearchQuery, request?: RequestOptions): Promise<T.SearchSearchResponse> {
-    return this.ctx.send(OPS[208], [], query, undefined, request);
+    return this.ctx.send(OPS[211], [], query, undefined, request);
   }
 }
 
 export class CustomersResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get contacts(): CustomersContactsResource {
+    return this.ctx.resource("CustomersResource.contacts", () => new CustomersContactsResource(this.ctx));
+  }
+
+  get ledgerOpeningBalances(): CustomersLedgerOpeningBalancesResource {
+    return this.ctx.resource("CustomersResource.ledgerOpeningBalances", () => new CustomersLedgerOpeningBalancesResource(this.ctx));
+  }
+
+  get meters(): CustomersMetersResource {
+    return this.ctx.resource("CustomersResource.meters", () => new CustomersMetersResource(this.ctx));
+  }
 
   /**
    * List Customers
@@ -3379,7 +3587,7 @@ export class CustomersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.CustomersListQuery, request?: RequestOptions): Promise<Page<T.CustomersListItem>> {
-    return this.ctx.page(OPS[209], [], query, undefined, request);
+    return this.ctx.page(OPS[212], [], query, undefined, request);
   }
 
   /**
@@ -3389,7 +3597,7 @@ export class CustomersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.CustomersListQuery, request?: RequestOptions): PageIterator<T.CustomersListItem> {
-    return this.ctx.iterate(OPS[209], [], query, undefined, request);
+    return this.ctx.iterate(OPS[212], [], query, undefined, request);
   }
 
   /**
@@ -3398,7 +3606,7 @@ export class CustomersResource {
    * Creates a new customer with the provided data. Optional `displayId` keeps a customer number from another system: it must be unused and not above the highest number in use (409 when taken, 400 when too high); without it the next number is assigned. Optional `identityDocumentScanId` links an unassigned (pending) identity document scan to the new customer in the same atomic transaction.
    */
   create(body: T.CustomersCreateBody, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[210], [], undefined, body, request);
+    return this.ctx.send(OPS[213], [], undefined, body, request);
   }
 
   /**
@@ -3407,7 +3615,7 @@ export class CustomersResource {
    * Retrieves a customer by their ID. Supports virtual fields: terrains, meters, consumption (same as list endpoint).
    */
   get(id: string, query?: T.CustomersGetQuery, request?: RequestOptions): Promise<T.CustomersGetResponse> {
-    return this.ctx.send(OPS[211], [id], query, undefined, request);
+    return this.ctx.send(OPS[214], [id], query, undefined, request);
   }
 
   /**
@@ -3416,7 +3624,7 @@ export class CustomersResource {
    * Deletes a customer by their ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[212], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[215], [id], undefined, undefined, request);
   }
 
   /**
@@ -3425,7 +3633,7 @@ export class CustomersResource {
    * Updates an existing customer with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
    */
   update(id: string, body?: T.CustomersUpdateBody, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[213], [id], undefined, body, request);
+    return this.ctx.send(OPS[216], [id], undefined, body, request);
   }
 
   /**
@@ -3434,7 +3642,7 @@ export class CustomersResource {
    * Checks if a customer already exists by first name + last name or phone number. Used to prevent duplicate creation.
    */
   checkExists(body: T.CustomersCheckExistsBody, request?: RequestOptions): Promise<T.CustomersCheckExistsResponse> {
-    return this.ctx.send(OPS[214], [], undefined, body, request);
+    return this.ctx.send(OPS[217], [], undefined, body, request);
   }
 
   /**
@@ -3443,7 +3651,7 @@ export class CustomersResource {
    * Retrieves the invoicing settings for a customer.
    */
   getInvoicingSettings(id: string, request?: RequestOptions): Promise<T.CustomersGetInvoicingSettingsResponse> {
-    return this.ctx.send(OPS[215], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[218], [id], undefined, undefined, request);
   }
 
   /**
@@ -3452,7 +3660,7 @@ export class CustomersResource {
    * Updates the invoicing settings for a customer.
    */
   updateInvoicingSettings(id: string, body: T.CustomersUpdateInvoicingSettingsBody, request?: RequestOptions): Promise<T.CustomersUpdateInvoicingSettingsResponse> {
-    return this.ctx.send(OPS[216], [id], undefined, body, request);
+    return this.ctx.send(OPS[219], [id], undefined, body, request);
   }
 
   /**
@@ -3461,7 +3669,7 @@ export class CustomersResource {
    * Retrieves the communication settings for a customer.
    */
   getCommunicationSettings(id: string, request?: RequestOptions): Promise<T.CustomersGetCommunicationSettingsResponse> {
-    return this.ctx.send(OPS[217], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[220], [id], undefined, undefined, request);
   }
 
   /**
@@ -3470,7 +3678,7 @@ export class CustomersResource {
    * Updates the communication settings for a customer, e.g. auto-voicemail or static call routing.
    */
   updateCommunicationSettings(id: string, body: T.CustomersUpdateCommunicationSettingsBody, request?: RequestOptions): Promise<T.CustomersUpdateCommunicationSettingsResponse> {
-    return this.ctx.send(OPS[218], [id], undefined, body, request);
+    return this.ctx.send(OPS[221], [id], undefined, body, request);
   }
 
   /**
@@ -3479,7 +3687,7 @@ export class CustomersResource {
    * Retrieves all communications for a specific customer.
    */
   getCommunication(customerId: string, request?: RequestOptions): Promise<T.CustomersGetCommunicationResponse> {
-    return this.ctx.send(OPS[219], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[222], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3488,7 +3696,7 @@ export class CustomersResource {
    * Returns the customer, their communication settings and the call plan features. Used by the active-call card UI.
    */
   getCallCard(customerId: string, request?: RequestOptions): Promise<T.CustomersGetCallCardResponse> {
-    return this.ctx.send(OPS[220], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[223], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3497,7 +3705,7 @@ export class CustomersResource {
    * Returns what the customer page and the call card show at a glance: checked-in and upcoming reservations, and meters that are 'on' (switchState=true) with an unresolved alarm.
    */
   getKeyInfo(customerId: string, request?: RequestOptions): Promise<T.CustomersGetKeyInfoResponse> {
-    return this.ctx.send(OPS[221], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[224], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3506,7 +3714,7 @@ export class CustomersResource {
    * Returns the latest customer-level identity document scan metadata for rendering a face portrait.
    */
   getFacePortrait(customerId: string, request?: RequestOptions): Promise<T.CustomersGetFacePortraitResponse> {
-    return this.ctx.send(OPS[222], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[225], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3514,8 +3722,8 @@ export class CustomersResource {
    *
    * Generates an XLSX export of customers with insurance documents.
    */
-  generateXlsxExport(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[223], [], undefined, undefined, request);
+  export(request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[226], [], undefined, undefined, request);
   }
 
   /**
@@ -3524,7 +3732,7 @@ export class CustomersResource {
    * Generates an in-memory PDF with organization header, booked invoices (totals, invoice date, due date), and connected PAID payments.
    */
   getInvoiceOverviewPdf(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[224], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[227], [id], undefined, undefined, request);
   }
 
   /**
@@ -3533,7 +3741,7 @@ export class CustomersResource {
    * Generates an XLSX with booked invoices (totals, invoice date, due date) and connected PAID payments.
    */
   getInvoiceOverviewXlsx(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[225], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[228], [id], undefined, undefined, request);
   }
 
   /**
@@ -3542,7 +3750,7 @@ export class CustomersResource {
    * Generates the customer invoice overview PDF and sends it to iPad devices.
    */
   sendInvoiceOverviewPdfToIpad(id: string, request?: RequestOptions): Promise<T.CustomersSendInvoiceOverviewPdfToIpadResponse> {
-    return this.ctx.send(OPS[226], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[229], [id], undefined, undefined, request);
   }
 
   /**
@@ -3550,17 +3758,8 @@ export class CustomersResource {
    *
    * Sends the customer address to the organization's installed accounting integration.
    */
-  export(id: string, request?: RequestOptions): Promise<T.CustomersExportResponse> {
-    return this.ctx.send(OPS[227], [id], undefined, undefined, request);
-  }
-
-  /**
-   * List Contacts
-   *
-   * Lists all contacts for a customer.
-   */
-  listContacts(customerId: string, request?: RequestOptions): Promise<T.CustomersListContactsResponse> {
-    return this.ctx.send(OPS[228], [customerId], undefined, undefined, request);
+  exportToAccounting(id: string, request?: RequestOptions): Promise<T.CustomersExportToAccountingResponse> {
+    return this.ctx.send(OPS[230], [id], undefined, undefined, request);
   }
 
   /**
@@ -3569,7 +3768,7 @@ export class CustomersResource {
    * Lists the customer's booked balance on every ledger that a product guards. Drafts do not count.
    */
   listGuardedLedgerBalances(customerId: string, request?: RequestOptions): Promise<T.CustomersListGuardedLedgerBalancesResponse> {
-    return this.ctx.send(OPS[229], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[231], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3578,7 +3777,7 @@ export class CustomersResource {
    * Lists every ledger the customer has booked invoice lines on, with the booked balance, the products booked on it and whether a product guards it. Drafts do not count.
    */
   listLedgerAccounts(customerId: string, request?: RequestOptions): Promise<T.CustomersListLedgerAccountsResponse> {
-    return this.ctx.send(OPS[230], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[232], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3587,7 +3786,7 @@ export class CustomersResource {
    * Lists the newest booked invoices with lines on the ledger, each with its amount and the customer's running balance, plus how many there are in all. The running balance includes older invoices.
    */
   listLedgerAccountEntries(customerId: string, ledger: string, request?: RequestOptions): Promise<T.CustomersListLedgerAccountEntriesResponse> {
-    return this.ctx.send(OPS[231], [customerId, ledger], undefined, undefined, request);
+    return this.ctx.send(OPS[233], [customerId, ledger], undefined, undefined, request);
   }
 
   /**
@@ -3595,8 +3794,8 @@ export class CustomersResource {
    *
    * Gets the total outstanding balance for a customer's invoices.
    */
-  getOustandingBalance(customerId: string, request?: RequestOptions): Promise<T.CustomersGetOustandingBalanceResponse> {
-    return this.ctx.send(OPS[232], [customerId], undefined, undefined, request);
+  getOutstandingBalance(customerId: string, request?: RequestOptions): Promise<T.CustomersGetOutstandingBalanceResponse> {
+    return this.ctx.send(OPS[234], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3605,7 +3804,7 @@ export class CustomersResource {
    * Gets the distinct products that have been used in a customer's invoices.
    */
   getProducts(customerId: string, request?: RequestOptions): Promise<T.CustomersGetProductsResponse> {
-    return this.ctx.send(OPS[233], [customerId], undefined, undefined, request);
+    return this.ctx.send(OPS[235], [customerId], undefined, undefined, request);
   }
 
   /**
@@ -3614,25 +3813,7 @@ export class CustomersResource {
    * Lists the customer's booked extend-occupation lines on a terrain that a credit line can credit, with unit price, VAT and the quantity and amount still creditable.
    */
   listExtendOccupationCreditSources(customerId: string, query: T.CustomersListExtendOccupationCreditSourcesQuery, request?: RequestOptions): Promise<T.CustomersListExtendOccupationCreditSourcesResponse> {
-    return this.ctx.send(OPS[234], [customerId], query, undefined, request);
-  }
-
-  /**
-   * List Ledger Opening Balances
-   *
-   * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
-   */
-  listLedgerOpeningBalances(customerId: string, request?: RequestOptions): Promise<T.CustomersListLedgerOpeningBalancesResponse> {
-    return this.ctx.send(OPS[235], [customerId], undefined, undefined, request);
-  }
-
-  /**
-   * Create Ledger Opening Balance
-   *
-   * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
-   */
-  createLedgerOpeningBalance(customerId: string, body: T.CustomersCreateLedgerOpeningBalanceBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[236], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[236], [customerId], query, undefined, request);
   }
 
   /**
@@ -3683,6 +3864,57 @@ export class CustomersResource {
   }
 }
 
+export class CustomersContactsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Contacts
+   *
+   * Lists all contacts for a customer.
+   */
+  list(customerId: string, request?: RequestOptions): Promise<T.CustomersContactsListResponse> {
+    return this.ctx.send(OPS[241], [customerId], undefined, undefined, request);
+  }
+}
+
+export class CustomersLedgerOpeningBalancesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List Ledger Opening Balances
+   *
+   * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
+   */
+  list(customerId: string, request?: RequestOptions): Promise<T.CustomersLedgerOpeningBalancesListResponse> {
+    return this.ctx.send(OPS[242], [customerId], undefined, undefined, request);
+  }
+
+  /**
+   * Create Ledger Opening Balance
+   *
+   * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
+   */
+  create(customerId: string, body: T.CustomersLedgerOpeningBalancesCreateBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
+    return this.ctx.send(OPS[243], [customerId], undefined, body, request);
+  }
+}
+
+export class CustomersMetersResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Get Open Batch
+   *
+   * Gets the open consumption batch for a customer-meter pair.
+   */
+  getOpenBatch(customerId: string, meterId: string, request?: RequestOptions): Promise<T.CustomersMetersGetOpenBatchResponse> {
+    return this.ctx.send(OPS[244], [customerId, meterId], undefined, undefined, request);
+  }
+}
+
 export class ContactsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
@@ -3693,7 +3925,7 @@ export class ContactsResource {
    * Lists contacts of every customer, newest first; `search` matches name or email.
    */
   list(query?: T.ContactsListQuery, request?: RequestOptions): Promise<T.ContactsListResponse> {
-    return this.ctx.send(OPS[241], [], query, undefined, request);
+    return this.ctx.send(OPS[245], [], query, undefined, request);
   }
 
   /**
@@ -3702,7 +3934,7 @@ export class ContactsResource {
    * Creates a new contact for a customer. Optional `identityDocumentScanId` links a scan to the new contact in the same atomic transaction when the scan is not already tied to another contact and, if already linked to a customer, that customer matches `customerId`.
    */
   create(body: T.ContactsCreateBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[242], [], undefined, body, request);
+    return this.ctx.send(OPS[246], [], undefined, body, request);
   }
 
   /**
@@ -3711,7 +3943,7 @@ export class ContactsResource {
    * Retrieves a contact by their ID.
    */
   get(id: string, request?: RequestOptions): Promise<T.ContactsGetResponse> {
-    return this.ctx.send(OPS[243], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[247], [id], undefined, undefined, request);
   }
 
   /**
@@ -3720,7 +3952,7 @@ export class ContactsResource {
    * Deletes a contact by their ID. Linked identity document scans are permanently deleted (not reassigned to the customer).
    */
   delete(id: string, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[244], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[248], [id], undefined, undefined, request);
   }
 
   /**
@@ -3729,7 +3961,7 @@ export class ContactsResource {
    * Updates an existing contact with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
    */
   update(id: string, body?: T.ContactsUpdateBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[245], [id], undefined, body, request);
+    return this.ctx.send(OPS[249], [id], undefined, body, request);
   }
 }
 
@@ -3744,7 +3976,7 @@ export class InvoicesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InvoicesListQuery, request?: RequestOptions): Promise<Page<T.InvoicesListItem>> {
-    return this.ctx.page(OPS[246], [], query, undefined, request);
+    return this.ctx.page(OPS[250], [], query, undefined, request);
   }
 
   /**
@@ -3754,7 +3986,7 @@ export class InvoicesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InvoicesListQuery, request?: RequestOptions): PageIterator<T.InvoicesListItem> {
-    return this.ctx.iterate(OPS[246], [], query, undefined, request);
+    return this.ctx.iterate(OPS[250], [], query, undefined, request);
   }
 
   /**
@@ -3763,7 +3995,7 @@ export class InvoicesResource {
    * Creates a new invoice with the provided data.
    */
   create(body: T.InvoicesCreateBody, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[247], [], undefined, body, request);
+    return this.ctx.send(OPS[251], [], undefined, body, request);
   }
 
   /**
@@ -3772,7 +4004,7 @@ export class InvoicesResource {
    * Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
    */
   getDashboardStats(request?: RequestOptions): Promise<T.InvoicesGetDashboardStatsResponse> {
-    return this.ctx.send(OPS[248], [], undefined, undefined, request);
+    return this.ctx.send(OPS[252], [], undefined, undefined, request);
   }
 
   /**
@@ -3781,7 +4013,7 @@ export class InvoicesResource {
    * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
    */
   get(id: string, query?: T.InvoicesGetQuery, request?: RequestOptions): Promise<T.InvoicesGetResponse> {
-    return this.ctx.send(OPS[249], [id], query, undefined, request);
+    return this.ctx.send(OPS[253], [id], query, undefined, request);
   }
 
   /**
@@ -3789,8 +4021,8 @@ export class InvoicesResource {
    *
    * Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.
    */
-  replace(id: string, body: T.InvoicesReplaceBody, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[250], [id], undefined, body, request);
+  update(id: string, body: T.InvoicesUpdateBody, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
+    return this.ctx.send(OPS[254], [id], undefined, body, request);
   }
 
   /**
@@ -3799,7 +4031,7 @@ export class InvoicesResource {
    * Deletes an invoice by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[251], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[255], [id], undefined, undefined, request);
   }
 
   /**
@@ -3808,7 +4040,7 @@ export class InvoicesResource {
    * Generates and returns a PDF for the specified invoice.
    */
   getPdf(id: string, request?: RequestOptions): Promise<T.InvoicesGetPdfResponse> {
-    return this.ctx.send(OPS[252], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[256], [id], undefined, undefined, request);
   }
 
   /**
@@ -3816,8 +4048,8 @@ export class InvoicesResource {
    *
    * Generates a personal URL for accessing the invoice.
    */
-  generatePersonalUrl(id: string, body?: T.InvoicesGeneratePersonalUrlBody, request?: RequestOptions): Promise<T.InvoicesGeneratePersonalUrlResponse> {
-    return this.ctx.send(OPS[253], [id], undefined, body, request);
+  createPersonalUrl(id: string, body?: T.InvoicesCreatePersonalUrlBody, request?: RequestOptions): Promise<T.InvoicesCreatePersonalUrlResponse> {
+    return this.ctx.send(OPS[257], [id], undefined, body, request);
   }
 
   /**
@@ -3826,7 +4058,7 @@ export class InvoicesResource {
    * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
    */
   updateMandate(id: string, body: T.InvoicesUpdateMandateBody, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[254], [id], undefined, body, request);
+    return this.ctx.send(OPS[258], [id], undefined, body, request);
   }
 
   /**
@@ -3835,7 +4067,7 @@ export class InvoicesResource {
    * Keeps this invoice out of automated overdue reminder flows, or lets it take part again. An optional end date brings it back into those flows after that day. Other invoices of the customer are not affected.
    */
   updateAutomatedReminders(id: string, body: T.InvoicesUpdateAutomatedRemindersBody, request?: RequestOptions): Promise<T.InvoicesUpdateAutomatedRemindersResponse> {
-    return this.ctx.send(OPS[255], [id], undefined, body, request);
+    return this.ctx.send(OPS[259], [id], undefined, body, request);
   }
 
   /**
@@ -3844,7 +4076,7 @@ export class InvoicesResource {
    * Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
    */
   previewBundleLines(body: T.InvoicesPreviewBundleLinesBody, request?: RequestOptions): Promise<T.InvoicesPreviewBundleLinesResponse> {
-    return this.ctx.send(OPS[256], [], undefined, body, request);
+    return this.ctx.send(OPS[260], [], undefined, body, request);
   }
 
   /**
@@ -3853,7 +4085,7 @@ export class InvoicesResource {
    * Books an invoice, transitioning it from draft to final state. With force: true, users with invoicing:correct may book offer-only extend-occupation lines. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
    */
   book(id: string, body?: T.InvoicesBookBody, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[257], [id], undefined, body, request);
+    return this.ctx.send(OPS[261], [id], undefined, body, request);
   }
 
   /**
@@ -3862,7 +4094,7 @@ export class InvoicesResource {
    * Gets navigation information for an invoice.
    */
   getNavigation(id: string, request?: RequestOptions): Promise<T.InvoicesGetNavigationResponse> {
-    return this.ctx.send(OPS[258], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[262], [id], undefined, undefined, request);
   }
 
   /**
@@ -3870,8 +4102,8 @@ export class InvoicesResource {
    *
    * Prints an invoice PDF.
    */
-  sendPdfToPrinter(id: string, body: T.InvoicesSendPdfToPrinterBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[259], [id], undefined, body, request);
+  printPdf(id: string, body: T.InvoicesPrintPdfBody, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[263], [id], undefined, body, request);
   }
 
   /**
@@ -3880,7 +4112,7 @@ export class InvoicesResource {
    * Gets payment information for an invoice.
    */
   getPaymentInformation(id: string, request?: RequestOptions): Promise<T.InvoicesGetPaymentInformationResponse> {
-    return this.ctx.send(OPS[260], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[264], [id], undefined, undefined, request);
   }
 
   /**
@@ -3888,8 +4120,8 @@ export class InvoicesResource {
    *
    * Manually sends a new invoice notification for the specified invoice.
    */
-  sendNewNotification(id: string, body?: T.InvoicesSendNewNotificationBody, request?: RequestOptions): Promise<T.InvoicesSendNewNotificationResponse> {
-    return this.ctx.send(OPS[261], [id], undefined, body, request);
+  sendNotification(id: string, body?: T.InvoicesSendNotificationBody, request?: RequestOptions): Promise<T.InvoicesSendNotificationResponse> {
+    return this.ctx.send(OPS[265], [id], undefined, body, request);
   }
 
   /**
@@ -3897,8 +4129,8 @@ export class InvoicesResource {
    *
    * Manually sends a reminder notification for the specified invoice.
    */
-  sendReminderNotification(id: string, body?: T.InvoicesSendReminderNotificationBody, request?: RequestOptions): Promise<T.InvoicesSendReminderNotificationResponse> {
-    return this.ctx.send(OPS[262], [id], undefined, body, request);
+  sendReminder(id: string, body?: T.InvoicesSendReminderBody, request?: RequestOptions): Promise<T.InvoicesSendReminderResponse> {
+    return this.ctx.send(OPS[266], [id], undefined, body, request);
   }
 
   /**
@@ -3907,7 +4139,7 @@ export class InvoicesResource {
    * Creates a new draft invoice with the same items as the source invoice.
    */
   copy(id: string, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[263], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[267], [id], undefined, undefined, request);
   }
 
   /**
@@ -3916,7 +4148,7 @@ export class InvoicesResource {
    * Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
    */
   reverse(id: string, request?: RequestOptions): Promise<T.InvoiceWithItems> {
-    return this.ctx.send(OPS[264], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[268], [id], undefined, undefined, request);
   }
 
   /**
@@ -3925,7 +4157,7 @@ export class InvoicesResource {
    * Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
    */
   recalculate(id: string, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[265], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[269], [id], undefined, undefined, request);
   }
 
   /**
@@ -3934,7 +4166,7 @@ export class InvoicesResource {
    * Reverts a booked invoice to DRAFT state, preserving the original displayId for rebooking. By default, only if no notifications have been sent, not on Peppol, and within one week. With force: true, super admins may bypass those rules. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
    */
   revertToDraft(id: string, body?: T.InvoicesRevertToDraftBody, request?: RequestOptions): Promise<T.Invoice> {
-    return this.ctx.send(OPS[266], [id], undefined, body, request);
+    return this.ctx.send(OPS[270], [id], undefined, body, request);
   }
 
   /**
@@ -3943,7 +4175,7 @@ export class InvoicesResource {
    * Restores the invoice lines and product actions captured on an earlier revert-to-draft event. If the invoice is currently booked it is reverted to draft first (with force: true, super admins may bypass the revert window).
    */
   restoreVersion(id: string, body: T.InvoicesRestoreVersionBody, request?: RequestOptions): Promise<T.InvoiceWithItemsAndPayments> {
-    return this.ctx.send(OPS[267], [id], undefined, body, request);
+    return this.ctx.send(OPS[271], [id], undefined, body, request);
   }
 
   /**
@@ -3952,7 +4184,7 @@ export class InvoicesResource {
    * Relocates an invoice to a different customer: updates the invoice, linked payments, meter consumption batches linked to the invoice, and invoice comments that referred to the previous customer. For booked invoices, queues a job to export the invoice to the installed accounting integration. Blocked when a Peppol document id is set.
    */
   moveToCustomer(id: string, body: T.InvoicesMoveToCustomerBody, request?: RequestOptions): Promise<T.InvoicesMoveToCustomerResponse> {
-    return this.ctx.send(OPS[268], [id], undefined, body, request);
+    return this.ctx.send(OPS[272], [id], undefined, body, request);
   }
 
   /**
@@ -3960,8 +4192,8 @@ export class InvoicesResource {
    *
    * Exports a booked invoice to the organization's installed accounting integration.
    */
-  export(id: string, request?: RequestOptions): Promise<T.InvoicesExportResponse> {
-    return this.ctx.send(OPS[269], [id], undefined, undefined, request);
+  exportToAccounting(id: string, request?: RequestOptions): Promise<T.InvoicesExportToAccountingResponse> {
+    return this.ctx.send(OPS[273], [id], undefined, undefined, request);
   }
 
   /**
@@ -3970,7 +4202,7 @@ export class InvoicesResource {
    * Sends the invoice PDF to iPad devices via realtime event.
    */
   sendPdfToIpad(id: string, request?: RequestOptions): Promise<T.InvoicesSendPdfToIpadResponse> {
-    return this.ctx.send(OPS[270], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[274], [id], undefined, undefined, request);
   }
 
   /**
@@ -3979,7 +4211,7 @@ export class InvoicesResource {
    * Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
    */
   sendOverPeppol(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[271], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[275], [id], undefined, undefined, request);
   }
 
   /**
@@ -3988,7 +4220,7 @@ export class InvoicesResource {
    * Lists all terminal payments for an invoice.
    */
   listPayments(invoiceId: string, request?: RequestOptions): Promise<T.InvoicesListPaymentsResponse> {
-    return this.ctx.send(OPS[272], [invoiceId], undefined, undefined, request);
+    return this.ctx.send(OPS[276], [invoiceId], undefined, undefined, request);
   }
 
   /**
@@ -3997,7 +4229,7 @@ export class InvoicesResource {
    * Creates a payment link for an invoice.
    */
   createPaymentLink(invoiceId: string, body: T.InvoicesCreatePaymentLinkBody, request?: RequestOptions): Promise<T.InvoicesCreatePaymentLinkResponse> {
-    return this.ctx.send(OPS[273], [invoiceId], undefined, body, request);
+    return this.ctx.send(OPS[277], [invoiceId], undefined, body, request);
   }
 }
 
@@ -4012,7 +4244,7 @@ export class InvoiceItemsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.InvoiceItemsListQuery, request?: RequestOptions): Promise<Page<T.InvoiceItemWithRelations>> {
-    return this.ctx.page(OPS[274], [], query, undefined, request);
+    return this.ctx.page(OPS[278], [], query, undefined, request);
   }
 
   /**
@@ -4022,7 +4254,7 @@ export class InvoiceItemsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.InvoiceItemsListQuery, request?: RequestOptions): PageIterator<T.InvoiceItemWithRelations> {
-    return this.ctx.iterate(OPS[274], [], query, undefined, request);
+    return this.ctx.iterate(OPS[278], [], query, undefined, request);
   }
 
   /**
@@ -4031,7 +4263,7 @@ export class InvoiceItemsResource {
    * Returns a single invoice line item by ID. Optional includes: invoice, product.
    */
   get(id: string, query?: T.InvoiceItemsGetQuery, request?: RequestOptions): Promise<T.InvoiceItemWithRelations> {
-    return this.ctx.send(OPS[275], [id], query, undefined, request);
+    return this.ctx.send(OPS[279], [id], query, undefined, request);
   }
 }
 
@@ -4045,7 +4277,7 @@ export class LedgerOpeningBalancesResource {
    * Removes an opening balance. Refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when the customer's guarded ledger would go below zero, for example when the deposit was refunded since. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   delete(id: string, body?: T.LedgerOpeningBalancesDeleteBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[276], [id], undefined, body, request);
+    return this.ctx.send(OPS[280], [id], undefined, body, request);
   }
 
   /**
@@ -4054,7 +4286,7 @@ export class LedgerOpeningBalancesResource {
    * Changes an opening balance. Lowering it below what the customer's guarded ledger still holds is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   update(id: string, body?: T.LedgerOpeningBalancesUpdateBody, request?: RequestOptions): Promise<T.CustomerLedgerOpeningBalance> {
-    return this.ctx.send(OPS[277], [id], undefined, body, request);
+    return this.ctx.send(OPS[281], [id], undefined, body, request);
   }
 
   /**
@@ -4063,7 +4295,7 @@ export class LedgerOpeningBalancesResource {
    * Matches each row to a customer (Tillor customer number or id) and an existing opening balance (same ledger and reference), without writing anything. Returns the status per row and the total per ledger.
    */
   previewImport(body: T.LedgerOpeningBalancesPreviewImportBody, request?: RequestOptions): Promise<T.LedgerOpeningBalancesPreviewImportResponse> {
-    return this.ctx.send(OPS[278], [], undefined, body, request);
+    return this.ctx.send(OPS[282], [], undefined, body, request);
   }
 
   /**
@@ -4072,7 +4304,7 @@ export class LedgerOpeningBalancesResource {
    * Creates opening balances and updates the ones whose reference already exists; rows without a matching customer or repeated in the file are skipped. Refused as a whole (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when a row would take a guarded ledger below zero. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
    */
   import(body: T.LedgerOpeningBalancesImportBody, request?: RequestOptions): Promise<T.LedgerOpeningBalancesImportResponse> {
-    return this.ctx.send(OPS[279], [], undefined, body, request);
+    return this.ctx.send(OPS[283], [], undefined, body, request);
   }
 }
 
@@ -4086,7 +4318,7 @@ export class PeppolResource {
    * Search Peppol recipients. Backend uses PEPPOL_DIRECTORY_PROVIDER (recommand | eu): Recommand search-peppol-directory API or official EU directory.
    */
   lookupDirectory(body: T.PeppolLookupDirectoryBody, request?: RequestOptions): Promise<T.PeppolDirectoryResponse> {
-    return this.ctx.send(OPS[280], [], undefined, body, request);
+    return this.ctx.send(OPS[284], [], undefined, body, request);
   }
 
   /**
@@ -4095,13 +4327,17 @@ export class PeppolResource {
    * Directory lookup by customer VAT (sanitized; FR VAT check digits stripped to SIREN). Provider is selected via PEPPOL_DIRECTORY_PROVIDER.
    */
   lookupDirectoryByCustomer(query: T.PeppolLookupDirectoryByCustomerQuery, request?: RequestOptions): Promise<T.PeppolDirectoryResponse> {
-    return this.ctx.send(OPS[281], [], query, undefined, request);
+    return this.ctx.send(OPS[285], [], query, undefined, request);
   }
 }
 
 export class MetersResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get readings(): MetersReadingsResource {
+    return this.ctx.resource("MetersResource.readings", () => new MetersReadingsResource(this.ctx));
+  }
 
   /**
    * List Meters
@@ -4110,7 +4346,7 @@ export class MetersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MetersListQuery, request?: RequestOptions): Promise<Page<T.MetersListItem>> {
-    return this.ctx.page(OPS[282], [], query, undefined, request);
+    return this.ctx.page(OPS[286], [], query, undefined, request);
   }
 
   /**
@@ -4120,7 +4356,7 @@ export class MetersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MetersListQuery, request?: RequestOptions): PageIterator<T.MetersListItem> {
-    return this.ctx.iterate(OPS[282], [], query, undefined, request);
+    return this.ctx.iterate(OPS[286], [], query, undefined, request);
   }
 
   /**
@@ -4129,7 +4365,7 @@ export class MetersResource {
    * Creates a new meter with the provided data.
    */
   create(body: T.MetersCreateBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[283], [], undefined, body, request);
+    return this.ctx.send(OPS[287], [], undefined, body, request);
   }
 
   /**
@@ -4138,7 +4374,7 @@ export class MetersResource {
    * Gets a meter by its ID. Supports virtual fields: customer, occupation (same as list endpoint). Use include parameter to include relations like terrain, lastReading.
    */
   get(meterId: string, query?: T.MetersGetQuery, request?: RequestOptions): Promise<T.MetersGetResponse> {
-    return this.ctx.send(OPS[284], [meterId], query, undefined, request);
+    return this.ctx.send(OPS[288], [meterId], query, undefined, request);
   }
 
   /**
@@ -4147,7 +4383,7 @@ export class MetersResource {
    * Deletes a meter.
    */
   delete(meterId: string, request?: RequestOptions): Promise<T.MetersDeleteResponse> {
-    return this.ctx.send(OPS[285], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[289], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4156,7 +4392,7 @@ export class MetersResource {
    * Updates a meter with the provided data.
    */
   update(meterId: string, body?: T.MetersUpdateBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[286], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[290], [meterId], undefined, body, request);
   }
 
   /**
@@ -4165,7 +4401,7 @@ export class MetersResource {
    * Gets the capabilities for a meter.
    */
   getCapabilities(meterId: string, request?: RequestOptions): Promise<T.MetersGetCapabilitiesResponse> {
-    return this.ctx.send(OPS[287], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[291], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4174,7 +4410,7 @@ export class MetersResource {
    * Lists external meters from a specific provider.
    */
   listExternal(query: T.MetersListExternalQuery, request?: RequestOptions): Promise<T.MetersListExternalResponse> {
-    return this.ctx.send(OPS[288], [], query, undefined, request);
+    return this.ctx.send(OPS[292], [], query, undefined, request);
   }
 
   /**
@@ -4183,7 +4419,7 @@ export class MetersResource {
    * Gets the name of an external meter.
    */
   getExternalName(meterId: string, request?: RequestOptions): Promise<T.MetersGetExternalNameResponse> {
-    return this.ctx.send(OPS[289], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[293], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4191,8 +4427,8 @@ export class MetersResource {
    *
    * Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.
    */
-  synchronize(meterId: string, body?: T.MetersSynchronizeBody, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[290], [meterId], undefined, body, request);
+  sync(meterId: string, body?: T.MetersSyncBody, request?: RequestOptions): Promise<T.Meter> {
+    return this.ctx.send(OPS[294], [meterId], undefined, body, request);
   }
 
   /**
@@ -4200,8 +4436,8 @@ export class MetersResource {
    *
    * Generates an XLSX export of meters grouped by provider with provider-specific sheets.
    */
-  generateXlsxExport(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[291], [], undefined, undefined, request);
+  export(request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[295], [], undefined, undefined, request);
   }
 
   /**
@@ -4209,8 +4445,8 @@ export class MetersResource {
    *
    * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
    */
-  importXlsx(body: T.MetersImportXlsxBody, request?: RequestOptions): Promise<T.ImportXlsx> {
-    return this.ctx.send(OPS[292], [], undefined, body, request);
+  import(body: T.MetersImportBody, request?: RequestOptions): Promise<T.ImportMeters> {
+    return this.ctx.send(OPS[296], [], undefined, body, request);
   }
 
   /**
@@ -4219,7 +4455,7 @@ export class MetersResource {
    * Sets the switch state of a meter.
    */
   setSwitchState(meterId: string, body: T.MetersSetSwitchStateBody, request?: RequestOptions): Promise<T.MetersSetSwitchStateResponse> {
-    return this.ctx.send(OPS[293], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[297], [meterId], undefined, body, request);
   }
 
   /**
@@ -4228,7 +4464,7 @@ export class MetersResource {
    * Lists the amperage steps configured for this organization's iCY branch.
    */
   listAmperageOptions(request?: RequestOptions): Promise<T.MetersListAmperageOptionsResponse> {
-    return this.ctx.send(OPS[294], [], undefined, undefined, request);
+    return this.ctx.send(OPS[298], [], undefined, undefined, request);
   }
 
   /**
@@ -4237,7 +4473,16 @@ export class MetersResource {
    * Sets the current amperage of a meter.
    */
   setCurrentAmperage(meterId: string, body: T.MetersSetCurrentAmperageBody, request?: RequestOptions): Promise<T.MetersSetCurrentAmperageResponse> {
-    return this.ctx.send(OPS[295], [meterId], undefined, body, request);
+    return this.ctx.send(OPS[299], [meterId], undefined, body, request);
+  }
+
+  /**
+   * Assign Meter
+   *
+   * Assigns a meter to a terrain.
+   */
+  assignToTerrain(meterId: string, terrainId: string, request?: RequestOptions): Promise<T.Meter> {
+    return this.ctx.send(OPS[300], [meterId, terrainId], undefined, undefined, request);
   }
 
   /**
@@ -4246,7 +4491,7 @@ export class MetersResource {
    * Unassigns a meter from its terrain.
    */
   unassign(meterId: string, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[296], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[301], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4255,7 +4500,7 @@ export class MetersResource {
    * Clears all alarms for a meter.
    */
   clearAlarms(meterId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[297], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[302], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4263,26 +4508,8 @@ export class MetersResource {
    *
    * Resets the amperage warning notification count for a meter.
    */
-  resetAmperageWarningNotificationCount(meterId: string, request?: RequestOptions): Promise<T.MetersResetAmperageWarningNotificationCountResponse> {
-    return this.ctx.send(OPS[298], [meterId], undefined, undefined, request);
-  }
-
-  /**
-   * Get Meter Readings
-   *
-   * Gets readings for a meter within an optional date range.
-   */
-  getReadings(meterId: string, query?: T.MetersGetReadingsQuery, request?: RequestOptions): Promise<T.MetersGetReadingsResponse> {
-    return this.ctx.send(OPS[299], [meterId], query, undefined, request);
-  }
-
-  /**
-   * Add Meter Readings
-   *
-   * Adds readings for a meter.
-   */
-  addReading(meterId: string, body: T.MetersAddReadingBody, request?: RequestOptions): Promise<T.MeterWithLastReading> {
-    return this.ctx.send(OPS[300], [meterId], undefined, body, request);
+  resetAmperageWarnings(meterId: string, request?: RequestOptions): Promise<T.MetersResetAmperageWarningsResponse> {
+    return this.ctx.send(OPS[303], [meterId], undefined, undefined, request);
   }
 
   /**
@@ -4291,7 +4518,7 @@ export class MetersResource {
    * Returns per-day (and, with granularity=hour, per-hour) consumption derived from this meter's readings, plus weekly totals, a trailing baseline, and an elevated-usage signal.
    */
   getConsumptionTrends(meterId: string, query?: T.MetersGetConsumptionTrendsQuery, request?: RequestOptions): Promise<T.MetersGetConsumptionTrendsResponse> {
-    return this.ctx.send(OPS[301], [meterId], query, undefined, request);
+    return this.ctx.send(OPS[304], [meterId], query, undefined, request);
   }
 
   /**
@@ -4300,25 +4527,7 @@ export class MetersResource {
    * Returns park-wide consumption trends grouped per meter type, derived from meter readings, optionally narrowed by meter type and provider.
    */
   getParkConsumptionTrends(query?: T.MetersGetParkConsumptionTrendsQuery, request?: RequestOptions): Promise<T.MetersGetParkConsumptionTrendsResponse> {
-    return this.ctx.send(OPS[302], [], query, undefined, request);
-  }
-
-  /**
-   * Delete Meter Reading
-   *
-   * Deletes a reading for a meter.
-   */
-  deleteReading(id: string, request?: RequestOptions): Promise<T.MeterReading> {
-    return this.ctx.send(OPS[303], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Get Last Meter Reading
-   *
-   * Gets the last reading for a meter.
-   */
-  getLastReading(meterId: string, request?: RequestOptions): Promise<T.MetersGetLastReadingResponse> {
-    return this.ctx.send(OPS[304], [meterId], undefined, undefined, request);
+    return this.ctx.send(OPS[305], [], query, undefined, request);
   }
 
   /**
@@ -4326,22 +4535,49 @@ export class MetersResource {
    *
    * Gets all consumption batches for a meter across all customers.
    */
-  getBatchesBy(meterId: string, request?: RequestOptions): Promise<T.MetersGetBatchesByResponse> {
-    return this.ctx.send(OPS[305], [meterId], undefined, undefined, request);
+  listBatches(meterId: string, request?: RequestOptions): Promise<T.MetersListBatchesResponse> {
+    return this.ctx.send(OPS[306], [meterId], undefined, undefined, request);
   }
 }
 
-export class MeterAssignResource {
+export class MetersReadingsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
   /**
-   * Assign Meter
+   * Get Meter Readings
    *
-   * Assigns a meter to a terrain.
+   * Gets readings for a meter within an optional date range.
    */
-  assign(meterId: string, terrainId: string, request?: RequestOptions): Promise<T.Meter> {
-    return this.ctx.send(OPS[306], [meterId, terrainId], undefined, undefined, request);
+  list(meterId: string, query?: T.MetersReadingsListQuery, request?: RequestOptions): Promise<T.MetersReadingsListResponse> {
+    return this.ctx.send(OPS[307], [meterId], query, undefined, request);
+  }
+
+  /**
+   * Add Meter Readings
+   *
+   * Adds readings for a meter.
+   */
+  create(meterId: string, body: T.MetersReadingsCreateBody, request?: RequestOptions): Promise<T.MeterWithLastReading> {
+    return this.ctx.send(OPS[308], [meterId], undefined, body, request);
+  }
+
+  /**
+   * Delete Meter Reading
+   *
+   * Deletes a reading for a meter.
+   */
+  delete(id: string, request?: RequestOptions): Promise<T.MeterReading> {
+    return this.ctx.send(OPS[309], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Get Last Meter Reading
+   *
+   * Gets the last reading for a meter.
+   */
+  getLast(meterId: string, request?: RequestOptions): Promise<T.MetersReadingsGetLastResponse> {
+    return this.ctx.send(OPS[310], [meterId], undefined, undefined, request);
   }
 }
 
@@ -4356,7 +4592,7 @@ export class IntegrationAlarmsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.IntegrationAlarmsListQuery, request?: RequestOptions): Promise<Page<T.IntegrationAlarmWithIcyControllerAndMeter>> {
-    return this.ctx.page(OPS[307], [], query, undefined, request);
+    return this.ctx.page(OPS[311], [], query, undefined, request);
   }
 
   /**
@@ -4366,7 +4602,7 @@ export class IntegrationAlarmsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.IntegrationAlarmsListQuery, request?: RequestOptions): PageIterator<T.IntegrationAlarmWithIcyControllerAndMeter> {
-    return this.ctx.iterate(OPS[307], [], query, undefined, request);
+    return this.ctx.iterate(OPS[311], [], query, undefined, request);
   }
 
   /**
@@ -4375,11 +4611,20 @@ export class IntegrationAlarmsResource {
    * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
    */
   get(id: string, query?: T.IntegrationAlarmsGetQuery, request?: RequestOptions): Promise<T.IntegrationAlarmWithIcyControllerAndMeter> {
-    return this.ctx.send(OPS[308], [id], query, undefined, request);
+    return this.ctx.send(OPS[312], [id], query, undefined, request);
   }
 }
 
 export class ConsumptionResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  get batches(): ConsumptionBatchesResource {
+    return this.ctx.resource("ConsumptionResource.batches", () => new ConsumptionBatchesResource(this.ctx));
+  }
+}
+
+export class ConsumptionBatchesResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
@@ -4388,8 +4633,8 @@ export class ConsumptionResource {
    *
    * Marks a consumption batch as invoiced without creating an invoice.
    */
-  markBatchAsInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionMarkBatchAsInvoicedResponse> {
-    return this.ctx.send(OPS[309], [batchId], undefined, undefined, request);
+  markInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionBatchesMarkInvoicedResponse> {
+    return this.ctx.send(OPS[313], [batchId], undefined, undefined, request);
   }
 
   /**
@@ -4397,22 +4642,8 @@ export class ConsumptionResource {
    *
    * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
    */
-  markBatchAsNotInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionMarkBatchAsNotInvoicedResponse> {
-    return this.ctx.send(OPS[310], [batchId], undefined, undefined, request);
-  }
-}
-
-export class CustomerMetersResource {
-  /** @internal */
-  constructor(private readonly ctx: ClientContext) {}
-
-  /**
-   * Get Open Batch
-   *
-   * Gets the open consumption batch for a customer-meter pair.
-   */
-  getOpenBatch(customerId: string, meterId: string, request?: RequestOptions): Promise<T.CustomerMetersGetOpenBatchResponse> {
-    return this.ctx.send(OPS[311], [customerId, meterId], undefined, undefined, request);
+  markNotInvoiced(batchId: string, request?: RequestOptions): Promise<T.ConsumptionBatchesMarkNotInvoicedResponse> {
+    return this.ctx.send(OPS[314], [batchId], undefined, undefined, request);
   }
 }
 
@@ -4427,7 +4658,7 @@ export class OccupationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.OccupationsListQuery, request?: RequestOptions): Promise<Page<T.OccupationsListItem>> {
-    return this.ctx.page(OPS[312], [], query, undefined, request);
+    return this.ctx.page(OPS[315], [], query, undefined, request);
   }
 
   /**
@@ -4437,7 +4668,7 @@ export class OccupationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.OccupationsListQuery, request?: RequestOptions): PageIterator<T.OccupationsListItem> {
-    return this.ctx.iterate(OPS[312], [], query, undefined, request);
+    return this.ctx.iterate(OPS[315], [], query, undefined, request);
   }
 
   /**
@@ -4446,7 +4677,7 @@ export class OccupationsResource {
    * Creates a new occupation (optional description, paid until and invoiced until).
    */
   create(body: T.OccupationsCreateBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[313], [], undefined, body, request);
+    return this.ctx.send(OPS[316], [], undefined, body, request);
   }
 
   /**
@@ -4455,7 +4686,7 @@ export class OccupationsResource {
    * Gets a single occupation by ID with optional includes.
    */
   get(id: string, query?: T.OccupationsGetQuery, request?: RequestOptions): Promise<T.OccupationsGetResponse> {
-    return this.ctx.send(OPS[314], [id], query, undefined, request);
+    return this.ctx.send(OPS[317], [id], query, undefined, request);
   }
 
   /**
@@ -4464,7 +4695,7 @@ export class OccupationsResource {
    * Deletes an existing occupation.
    */
   delete(id: string, body?: T.OccupationsDeleteBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[315], [id], undefined, body, request);
+    return this.ctx.send(OPS[318], [id], undefined, body, request);
   }
 
   /**
@@ -4473,7 +4704,7 @@ export class OccupationsResource {
    * Updates an existing occupation (type, rent period, price, description, paid until, invoiced until).
    */
   update(id: string, body?: T.OccupationsUpdateBody, request?: RequestOptions): Promise<T.Occupation> {
-    return this.ctx.send(OPS[316], [id], undefined, body, request);
+    return this.ctx.send(OPS[319], [id], undefined, body, request);
   }
 
   /**
@@ -4481,8 +4712,8 @@ export class OccupationsResource {
    *
    * Gets the occupation for a specific terrain, if it exists.
    */
-  getByTerrainId(terrainId: string, request?: RequestOptions): Promise<T.OccupationsGetByTerrainIdResponse> {
-    return this.ctx.send(OPS[317], [terrainId], undefined, undefined, request);
+  getByTerrain(terrainId: string, request?: RequestOptions): Promise<T.OccupationsGetByTerrainResponse> {
+    return this.ctx.send(OPS[320], [terrainId], undefined, undefined, request);
   }
 
   /**
@@ -4491,7 +4722,7 @@ export class OccupationsResource {
    * Creates one draft invoice for the customer with the first Extend occupation period product (sorted by name) and one anchor line per occupation id (same order as the request). Invoice-bundle children are resolved server-side per anchor. When requested, appends billable meter consumption for all meters on those occupations' terrains to the same draft. All occupation ids must belong to the same customer.
    */
   createExtendDraftInvoices(body: T.OccupationsCreateExtendDraftInvoicesBody, request?: RequestOptions): Promise<T.OccupationsCreateExtendDraftInvoicesResponse> {
-    return this.ctx.send(OPS[318], [], undefined, body, request);
+    return this.ctx.send(OPS[321], [], undefined, body, request);
   }
 }
 
@@ -4506,7 +4737,7 @@ export class ControllersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllersListQuery, request?: RequestOptions): Promise<Page<T.ControllerWithRelations>> {
-    return this.ctx.page(OPS[319], [], query, undefined, request);
+    return this.ctx.page(OPS[322], [], query, undefined, request);
   }
 
   /**
@@ -4516,7 +4747,7 @@ export class ControllersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllersListQuery, request?: RequestOptions): PageIterator<T.ControllerWithRelations> {
-    return this.ctx.iterate(OPS[319], [], query, undefined, request);
+    return this.ctx.iterate(OPS[322], [], query, undefined, request);
   }
 
   /**
@@ -4525,7 +4756,7 @@ export class ControllersResource {
    * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
    */
   get(id: string, query?: T.ControllersGetQuery, request?: RequestOptions): Promise<T.ControllerWithRelations> {
-    return this.ctx.send(OPS[320], [id], query, undefined, request);
+    return this.ctx.send(OPS[323], [id], query, undefined, request);
   }
 
   /**
@@ -4534,7 +4765,7 @@ export class ControllersResource {
    * Updates a controller's properties. settings.targetVersion is only applied for super admins.
    */
   update(id: string, body?: T.ControllersUpdateBody, request?: RequestOptions): Promise<T.ControllersUpdateResponse> {
-    return this.ctx.send(OPS[321], [id], undefined, body, request);
+    return this.ctx.send(OPS[324], [id], undefined, body, request);
   }
 
   /**
@@ -4543,7 +4774,7 @@ export class ControllersResource {
    * Deletes a controller. The controller can request adoption again to be re-added.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllersDeleteResponse> {
-    return this.ctx.send(OPS[322], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[325], [id], undefined, undefined, request);
   }
 }
 
@@ -4558,7 +4789,7 @@ export class ControllerGroupsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerGroupsListQuery, request?: RequestOptions): Promise<Page<T.ControllerGroupWithRelations>> {
-    return this.ctx.page(OPS[323], [], query, undefined, request);
+    return this.ctx.page(OPS[326], [], query, undefined, request);
   }
 
   /**
@@ -4568,7 +4799,7 @@ export class ControllerGroupsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerGroupsListQuery, request?: RequestOptions): PageIterator<T.ControllerGroupWithRelations> {
-    return this.ctx.iterate(OPS[323], [], query, undefined, request);
+    return this.ctx.iterate(OPS[326], [], query, undefined, request);
   }
 
   /**
@@ -4577,7 +4808,7 @@ export class ControllerGroupsResource {
    * Creates a controller group used for NFC authorized-groups and controller assignment.
    */
   create(body: T.ControllerGroupsCreateBody, request?: RequestOptions): Promise<T.ControllerGroupsCreateResponse> {
-    return this.ctx.send(OPS[324], [], undefined, body, request);
+    return this.ctx.send(OPS[327], [], undefined, body, request);
   }
 
   /**
@@ -4586,7 +4817,7 @@ export class ControllerGroupsResource {
    * Gets a controller group by its ID.
    */
   get(id: string, query?: T.ControllerGroupsGetQuery, request?: RequestOptions): Promise<T.ControllerGroupWithRelations> {
-    return this.ctx.send(OPS[325], [id], query, undefined, request);
+    return this.ctx.send(OPS[328], [id], query, undefined, request);
   }
 
   /**
@@ -4595,7 +4826,7 @@ export class ControllerGroupsResource {
    * Deletes a controller group. Controllers in the group are unassigned, not deleted.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerGroupsDeleteResponse> {
-    return this.ctx.send(OPS[326], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[329], [id], undefined, undefined, request);
   }
 
   /**
@@ -4604,7 +4835,7 @@ export class ControllerGroupsResource {
    * Updates a controller group's name.
    */
   update(id: string, body: T.ControllerGroupsUpdateBody, request?: RequestOptions): Promise<T.ControllerGroupsUpdateResponse> {
-    return this.ctx.send(OPS[327], [id], undefined, body, request);
+    return this.ctx.send(OPS[330], [id], undefined, body, request);
   }
 }
 
@@ -4619,7 +4850,7 @@ export class ControllerTariffPlansResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerTariffPlansListQuery, request?: RequestOptions): Promise<Page<T.ControllerTariffPlansListItem>> {
-    return this.ctx.page(OPS[328], [], query, undefined, request);
+    return this.ctx.page(OPS[331], [], query, undefined, request);
   }
 
   /**
@@ -4629,7 +4860,7 @@ export class ControllerTariffPlansResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerTariffPlansListQuery, request?: RequestOptions): PageIterator<T.ControllerTariffPlansListItem> {
-    return this.ctx.iterate(OPS[328], [], query, undefined, request);
+    return this.ctx.iterate(OPS[331], [], query, undefined, request);
   }
 
   /**
@@ -4638,7 +4869,7 @@ export class ControllerTariffPlansResource {
    * Creates a tariff plan with the price of one start.
    */
   create(body: T.ControllerTariffPlansCreateBody, request?: RequestOptions): Promise<T.ControllerTariffPlansCreateResponse> {
-    return this.ctx.send(OPS[329], [], undefined, body, request);
+    return this.ctx.send(OPS[332], [], undefined, body, request);
   }
 
   /**
@@ -4647,7 +4878,7 @@ export class ControllerTariffPlansResource {
    * Gets a controller tariff plan by its ID.
    */
   get(id: string, query?: T.ControllerTariffPlansGetQuery, request?: RequestOptions): Promise<T.ControllerTariffPlansGetResponse> {
-    return this.ctx.send(OPS[330], [id], query, undefined, request);
+    return this.ctx.send(OPS[333], [id], query, undefined, request);
   }
 
   /**
@@ -4656,7 +4887,7 @@ export class ControllerTariffPlansResource {
    * Deletes a tariff plan. Controllers on it lose their price and can no longer be paid for until they get another plan.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerTariffPlansDeleteResponse> {
-    return this.ctx.send(OPS[331], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[334], [id], undefined, undefined, request);
   }
 
   /**
@@ -4665,7 +4896,7 @@ export class ControllerTariffPlansResource {
    * Updates a tariff plan. Controllers on the plan are asked to fetch the new price.
    */
   update(id: string, body: T.ControllerTariffPlansUpdateBody, request?: RequestOptions): Promise<T.ControllerTariffPlansUpdateResponse> {
-    return this.ctx.send(OPS[332], [id], undefined, body, request);
+    return this.ctx.send(OPS[335], [id], undefined, body, request);
   }
 }
 
@@ -4680,7 +4911,7 @@ export class ControllerPaymentPointsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerPaymentPointsListQuery, request?: RequestOptions): Promise<Page<T.ControllerPaymentPointsListItem>> {
-    return this.ctx.page(OPS[333], [], query, undefined, request);
+    return this.ctx.page(OPS[336], [], query, undefined, request);
   }
 
   /**
@@ -4690,7 +4921,7 @@ export class ControllerPaymentPointsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerPaymentPointsListQuery, request?: RequestOptions): PageIterator<T.ControllerPaymentPointsListItem> {
-    return this.ctx.iterate(OPS[333], [], query, undefined, request);
+    return this.ctx.iterate(OPS[336], [], query, undefined, request);
   }
 
   /**
@@ -4699,7 +4930,7 @@ export class ControllerPaymentPointsResource {
    * Creates a payment point with the controllers a guest can pick from. A controller sits on one payment point at most.
    */
   create(body: T.ControllerPaymentPointsCreateBody, request?: RequestOptions): Promise<T.ControllerPaymentPointsCreateResponse> {
-    return this.ctx.send(OPS[334], [], undefined, body, request);
+    return this.ctx.send(OPS[337], [], undefined, body, request);
   }
 
   /**
@@ -4708,7 +4939,7 @@ export class ControllerPaymentPointsResource {
    * Gets a controller payment point by its ID.
    */
   get(id: string, query?: T.ControllerPaymentPointsGetQuery, request?: RequestOptions): Promise<T.ControllerPaymentPointsGetResponse> {
-    return this.ctx.send(OPS[335], [id], query, undefined, request);
+    return this.ctx.send(OPS[338], [id], query, undefined, request);
   }
 
   /**
@@ -4717,7 +4948,7 @@ export class ControllerPaymentPointsResource {
    * Deletes a payment point. Its controllers keep working and keep their own QR code; the payment point's QR code stops working.
    */
   delete(id: string, request?: RequestOptions): Promise<T.ControllerPaymentPointsDeleteResponse> {
-    return this.ctx.send(OPS[336], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[339], [id], undefined, undefined, request);
   }
 
   /**
@@ -4726,7 +4957,7 @@ export class ControllerPaymentPointsResource {
    * Updates a payment point's name and controllers. Its QR code and short link stay the same.
    */
   update(id: string, body: T.ControllerPaymentPointsUpdateBody, request?: RequestOptions): Promise<T.ControllerPaymentPointsUpdateResponse> {
-    return this.ctx.send(OPS[337], [id], undefined, body, request);
+    return this.ctx.send(OPS[340], [id], undefined, body, request);
   }
 }
 
@@ -4741,7 +4972,7 @@ export class ControllerStartsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ControllerStartsListQuery, request?: RequestOptions): Promise<Page<T.ControllerStartsListItem>> {
-    return this.ctx.page(OPS[338], [], query, undefined, request);
+    return this.ctx.page(OPS[341], [], query, undefined, request);
   }
 
   /**
@@ -4751,7 +4982,7 @@ export class ControllerStartsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ControllerStartsListQuery, request?: RequestOptions): PageIterator<T.ControllerStartsListItem> {
-    return this.ctx.iterate(OPS[338], [], query, undefined, request);
+    return this.ctx.iterate(OPS[341], [], query, undefined, request);
   }
 }
 
@@ -4765,7 +4996,7 @@ export class ControllerShortLinksResource {
    * Gets the permanent short link (/c/<code>) and its QR code (PNG, base64) of a controller or a payment point. The code never changes, also not when the controller's hardware is replaced.
    */
   get(targetType: string, targetId: string, request?: RequestOptions): Promise<T.ControllerShortLinksGetResponse> {
-    return this.ctx.send(OPS[339], [targetType, targetId], undefined, undefined, request);
+    return this.ctx.send(OPS[342], [targetType, targetId], undefined, undefined, request);
   }
 }
 
@@ -4780,7 +5011,7 @@ export class ProductsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ProductsListQuery, request?: RequestOptions): Promise<Page<T.ProductWithRelations>> {
-    return this.ctx.page(OPS[340], [], query, undefined, request);
+    return this.ctx.page(OPS[343], [], query, undefined, request);
   }
 
   /**
@@ -4790,7 +5021,7 @@ export class ProductsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ProductsListQuery, request?: RequestOptions): PageIterator<T.ProductWithRelations> {
-    return this.ctx.iterate(OPS[340], [], query, undefined, request);
+    return this.ctx.iterate(OPS[343], [], query, undefined, request);
   }
 
   /**
@@ -4799,7 +5030,7 @@ export class ProductsResource {
    * Creates a new product.
    */
   create(body: T.ProductsCreateBody, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[341], [], undefined, body, request);
+    return this.ctx.send(OPS[344], [], undefined, body, request);
   }
 
   /**
@@ -4808,7 +5039,7 @@ export class ProductsResource {
    * Retrieves a product by its ID.
    */
   get(id: string, query?: T.ProductsGetQuery, request?: RequestOptions): Promise<T.ProductWithRelations> {
-    return this.ctx.send(OPS[342], [id], query, undefined, request);
+    return this.ctx.send(OPS[345], [id], query, undefined, request);
   }
 
   /**
@@ -4817,7 +5048,7 @@ export class ProductsResource {
    * Updates an existing product.
    */
   update(id: string, body: T.ProductsUpdateBody, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[343], [id], undefined, body, request);
+    return this.ctx.send(OPS[346], [id], undefined, body, request);
   }
 
   /**
@@ -4826,7 +5057,7 @@ export class ProductsResource {
    * Deletes a product by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Product> {
-    return this.ctx.send(OPS[344], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[347], [id], undefined, undefined, request);
   }
 }
 
@@ -4840,7 +5071,7 @@ export class ProductPriceChangesResource {
    * Lists the queued and applied price changes of a product, newest date first. `effectiveFrom` is a date in the organization's time zone; `appliedAt` is set once the price was copied onto the product.
    */
   list(productId: string, request?: RequestOptions): Promise<T.ProductPriceChangesListResponse> {
-    return this.ctx.send(OPS[345], [productId], undefined, undefined, request);
+    return this.ctx.send(OPS[348], [productId], undefined, undefined, request);
   }
 
   /**
@@ -4849,7 +5080,7 @@ export class ProductPriceChangesResource {
    * Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
    */
   create(productId: string, body: T.ProductPriceChangesCreateBody, request?: RequestOptions): Promise<T.ProductPriceChange> {
-    return this.ctx.send(OPS[346], [productId], undefined, body, request);
+    return this.ctx.send(OPS[349], [productId], undefined, body, request);
   }
 
   /**
@@ -4858,7 +5089,7 @@ export class ProductPriceChangesResource {
    * Removes a pending price change. Applied changes are history and cannot be deleted, except by a super admin with `force`.
    */
   delete(productId: string, id: string, body?: T.ProductPriceChangesDeleteBody, request?: RequestOptions): Promise<T.ProductPriceChange> {
-    return this.ctx.send(OPS[347], [productId, id], undefined, body, request);
+    return this.ctx.send(OPS[350], [productId, id], undefined, body, request);
   }
 }
 
@@ -4873,7 +5104,7 @@ export class ThermostatsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ThermostatsListQuery, request?: RequestOptions): Promise<Page<T.ThermostatWithRelations>> {
-    return this.ctx.page(OPS[348], [], query, undefined, request);
+    return this.ctx.page(OPS[351], [], query, undefined, request);
   }
 
   /**
@@ -4883,7 +5114,7 @@ export class ThermostatsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ThermostatsListQuery, request?: RequestOptions): PageIterator<T.ThermostatWithRelations> {
-    return this.ctx.iterate(OPS[348], [], query, undefined, request);
+    return this.ctx.iterate(OPS[351], [], query, undefined, request);
   }
 
   /**
@@ -4892,7 +5123,7 @@ export class ThermostatsResource {
    * Registers a LoRaWAN thermostat by its DevEUI.
    */
   create(body: T.ThermostatsCreateBody, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[349], [], undefined, body, request);
+    return this.ctx.send(OPS[352], [], undefined, body, request);
   }
 
   /**
@@ -4901,7 +5132,7 @@ export class ThermostatsResource {
    * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
    */
   get(id: string, query?: T.ThermostatsGetQuery, request?: RequestOptions): Promise<T.ThermostatWithRelations> {
-    return this.ctx.send(OPS[350], [id], query, undefined, request);
+    return this.ctx.send(OPS[353], [id], query, undefined, request);
   }
 
   /**
@@ -4910,7 +5141,7 @@ export class ThermostatsResource {
    * Deletes a thermostat. The device itself keeps its settings.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[351], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[354], [id], undefined, undefined, request);
   }
 
   /**
@@ -4919,7 +5150,25 @@ export class ThermostatsResource {
    * Renames a thermostat, or assigns it to a terrain or removes it from one.
    */
   update(id: string, body?: T.ThermostatsUpdateBody, request?: RequestOptions): Promise<T.Thermostat> {
-    return this.ctx.send(OPS[352], [id], undefined, body, request);
+    return this.ctx.send(OPS[355], [id], undefined, body, request);
+  }
+
+  /**
+   * Send Thermostat Command
+   *
+   * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
+   */
+  sendCommand(id: string, body: T.ThermostatsSendCommandBody, request?: RequestOptions): Promise<T.ThermostatsSendCommandResponse> {
+    return this.ctx.send(OPS[356], [id], undefined, body, request);
+  }
+
+  /**
+   * Discard Thermostat Command
+   *
+   * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
+   */
+  cancelCommand(id: string, commandId: string, request?: RequestOptions): Promise<T.ThermostatCommand> {
+    return this.ctx.send(OPS[357], [id, commandId], undefined, undefined, request);
   }
 }
 
@@ -4934,7 +5183,7 @@ export class ThermostatCommandsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(id: string, query?: T.ThermostatCommandsListQuery, request?: RequestOptions): Promise<Page<T.ThermostatCommandsListItem>> {
-    return this.ctx.page(OPS[353], [id], query, undefined, request);
+    return this.ctx.page(OPS[358], [id], query, undefined, request);
   }
 
   /**
@@ -4944,25 +5193,7 @@ export class ThermostatCommandsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(id: string, query?: T.ThermostatCommandsListQuery, request?: RequestOptions): PageIterator<T.ThermostatCommandsListItem> {
-    return this.ctx.iterate(OPS[353], [id], query, undefined, request);
-  }
-
-  /**
-   * Send Thermostat Command
-   *
-   * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
-   */
-  send(id: string, body: T.ThermostatCommandsSendBody, request?: RequestOptions): Promise<T.ThermostatCommandsSendResponse> {
-    return this.ctx.send(OPS[354], [id], undefined, body, request);
-  }
-
-  /**
-   * Discard Thermostat Command
-   *
-   * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
-   */
-  cancel(id: string, commandId: string, request?: RequestOptions): Promise<T.ThermostatCommand> {
-    return this.ctx.send(OPS[355], [id, commandId], undefined, undefined, request);
+    return this.ctx.iterate(OPS[358], [id], query, undefined, request);
   }
 }
 
@@ -4977,7 +5208,7 @@ export class MeterCabinetsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MeterCabinetsListQuery, request?: RequestOptions): Promise<Page<T.MeterCabinetWithRelations>> {
-    return this.ctx.page(OPS[356], [], query, undefined, request);
+    return this.ctx.page(OPS[359], [], query, undefined, request);
   }
 
   /**
@@ -4987,7 +5218,7 @@ export class MeterCabinetsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MeterCabinetsListQuery, request?: RequestOptions): PageIterator<T.MeterCabinetWithRelations> {
-    return this.ctx.iterate(OPS[356], [], query, undefined, request);
+    return this.ctx.iterate(OPS[359], [], query, undefined, request);
   }
 
   /**
@@ -4996,7 +5227,7 @@ export class MeterCabinetsResource {
    * Creates a new meter cabinet.
    */
   create(body: T.MeterCabinetsCreateBody, request?: RequestOptions): Promise<T.MeterCabinetsCreateResponse> {
-    return this.ctx.send(OPS[357], [], undefined, body, request);
+    return this.ctx.send(OPS[360], [], undefined, body, request);
   }
 
   /**
@@ -5005,7 +5236,7 @@ export class MeterCabinetsResource {
    * Retrieves a meter cabinet by its ID.
    */
   get(id: string, query?: T.MeterCabinetsGetQuery, request?: RequestOptions): Promise<T.MeterCabinetWithRelations> {
-    return this.ctx.send(OPS[358], [id], query, undefined, request);
+    return this.ctx.send(OPS[361], [id], query, undefined, request);
   }
 
   /**
@@ -5014,7 +5245,7 @@ export class MeterCabinetsResource {
    * Updates an existing meter cabinet.
    */
   update(id: string, body: T.MeterCabinetsUpdateBody, request?: RequestOptions): Promise<T.MeterCabinetsUpdateResponse> {
-    return this.ctx.send(OPS[359], [id], undefined, body, request);
+    return this.ctx.send(OPS[362], [id], undefined, body, request);
   }
 
   /**
@@ -5023,7 +5254,7 @@ export class MeterCabinetsResource {
    * Deletes a meter cabinet by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<T.MeterCabinetsDeleteResponse> {
-    return this.ctx.send(OPS[360], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[363], [id], undefined, undefined, request);
   }
 }
 
@@ -5038,7 +5269,7 @@ export class ReservationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.ReservationsListQuery, request?: RequestOptions): Promise<Page<T.ReservationWithRelations>> {
-    return this.ctx.page(OPS[361], [], query, undefined, request);
+    return this.ctx.page(OPS[364], [], query, undefined, request);
   }
 
   /**
@@ -5048,7 +5279,7 @@ export class ReservationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.ReservationsListQuery, request?: RequestOptions): PageIterator<T.ReservationWithRelations> {
-    return this.ctx.iterate(OPS[361], [], query, undefined, request);
+    return this.ctx.iterate(OPS[364], [], query, undefined, request);
   }
 
   /**
@@ -5057,7 +5288,7 @@ export class ReservationsResource {
    * Creates a new reservation.
    */
   create(body: T.ReservationsCreateBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[362], [], undefined, body, request);
+    return this.ctx.send(OPS[365], [], undefined, body, request);
   }
 
   /**
@@ -5066,7 +5297,7 @@ export class ReservationsResource {
    * Gets a reservation by its ID.
    */
   get(id: string, query?: T.ReservationsGetQuery, request?: RequestOptions): Promise<T.ReservationWithRelations> {
-    return this.ctx.send(OPS[363], [id], query, undefined, request);
+    return this.ctx.send(OPS[366], [id], query, undefined, request);
   }
 
   /**
@@ -5074,8 +5305,8 @@ export class ReservationsResource {
    *
    * Replaces an existing reservation.
    */
-  replace(id: string, body: T.ReservationsReplaceBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[364], [id], undefined, body, request);
+  update(id: string, body: T.ReservationsUpdateBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
+    return this.ctx.send(OPS[367], [id], undefined, body, request);
   }
 
   /**
@@ -5084,7 +5315,7 @@ export class ReservationsResource {
    * Records check-in (status → checked in).
    */
   checkIn(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[365], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[368], [id], undefined, undefined, request);
   }
 
   /**
@@ -5093,7 +5324,7 @@ export class ReservationsResource {
    * Records check-out (status → checked out).
    */
   checkOut(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[366], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[369], [id], undefined, undefined, request);
   }
 
   /**
@@ -5102,7 +5333,7 @@ export class ReservationsResource {
    * Clears check-out timestamp and sets status back to checked in (accidental check-out).
    */
   revertCheckOut(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[367], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[370], [id], undefined, undefined, request);
   }
 
   /**
@@ -5111,7 +5342,7 @@ export class ReservationsResource {
    * Clears check-in timestamp and sets status back to booked (accidental check-in). Not allowed when already checked out.
    */
   revertCheckIn(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[368], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[371], [id], undefined, undefined, request);
   }
 
   /**
@@ -5120,7 +5351,7 @@ export class ReservationsResource {
    * Records cancellation (status → canceled). Only allowed while the reservation is still booked (not checked in).
    */
   cancel(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[369], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[372], [id], undefined, undefined, request);
   }
 
   /**
@@ -5129,7 +5360,7 @@ export class ReservationsResource {
    * Clears cancellation and sets status back to booked (accidental cancellation). Only allowed when the reservation was canceled before check-in.
    */
   revertCancel(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[370], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[373], [id], undefined, undefined, request);
   }
 
   /**
@@ -5137,8 +5368,8 @@ export class ReservationsResource {
    *
    * Null when the reservation is not part of a group.
    */
-  getGroupFor(id: string, request?: RequestOptions): Promise<T.ReservationsGetGroupForResponse> {
-    return this.ctx.send(OPS[371], [id], undefined, undefined, request);
+  getGroup(id: string, request?: RequestOptions): Promise<T.ReservationsGetGroupResponse> {
+    return this.ctx.send(OPS[374], [id], undefined, undefined, request);
   }
 }
 
@@ -5153,7 +5384,7 @@ export class CustomerReservationsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerReservationsListQuery, request?: RequestOptions): Promise<Page<T.ReservationWithRelations>> {
-    return this.ctx.page(OPS[372], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[375], [customerId], query, undefined, request);
   }
 
   /**
@@ -5163,7 +5394,7 @@ export class CustomerReservationsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerReservationsListQuery, request?: RequestOptions): PageIterator<T.ReservationWithRelations> {
-    return this.ctx.iterate(OPS[372], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[375], [customerId], query, undefined, request);
   }
 }
 
@@ -5177,7 +5408,7 @@ export class ReservationGuestSegmentsResource {
    * Periods of the stay where a different party is present.
    */
   list(reservationId: string, request?: RequestOptions): Promise<T.ReservationGuestSegmentsListResponse> {
-    return this.ctx.send(OPS[373], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[376], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5186,7 +5417,7 @@ export class ReservationGuestSegmentsResource {
    * Sets who is there for part of the stay; the segment must lie inside the stay and not overlap another.
    */
   upsert(reservationId: string, body: T.ReservationGuestSegmentsUpsertBody, request?: RequestOptions): Promise<T.ReservationGuestSegment> {
-    return this.ctx.send(OPS[374], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[377], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5195,7 +5426,7 @@ export class ReservationGuestSegmentsResource {
    * The reservation's own counts apply again on those nights.
    */
   delete(reservationId: string, id: string, request?: RequestOptions): Promise<T.ReservationGuestSegmentsDeleteResponse> {
-    return this.ctx.send(OPS[375], [reservationId, id], undefined, undefined, request);
+    return this.ctx.send(OPS[378], [reservationId, id], undefined, undefined, request);
   }
 }
 
@@ -5209,7 +5440,7 @@ export class ReservationExtrasResource {
    * Add-ons on the reservation with their agreed price.
    */
   list(reservationId: string, request?: RequestOptions): Promise<T.ReservationExtrasListResponse> {
-    return this.ctx.send(OPS[376], [reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[379], [reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5218,7 +5449,7 @@ export class ReservationExtrasResource {
    * From the booking catalog or typed in; a period limits per-night extras to part of the stay.
    */
   upsert(reservationId: string, body: T.ReservationExtrasUpsertBody, request?: RequestOptions): Promise<T.ReservationExtra> {
-    return this.ctx.send(OPS[377], [reservationId], undefined, body, request);
+    return this.ctx.send(OPS[380], [reservationId], undefined, body, request);
   }
 
   /**
@@ -5227,7 +5458,7 @@ export class ReservationExtrasResource {
    * Removes the add-on from the reservation.
    */
   delete(reservationId: string, id: string, request?: RequestOptions): Promise<T.ReservationExtrasDeleteResponse> {
-    return this.ctx.send(OPS[378], [reservationId, id], undefined, undefined, request);
+    return this.ctx.send(OPS[381], [reservationId, id], undefined, undefined, request);
   }
 }
 
@@ -5235,13 +5466,17 @@ export class ReservationGroupsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get stays(): ReservationGroupsStaysResource {
+    return this.ctx.resource("ReservationGroupsResource.stays", () => new ReservationGroupsStaysResource(this.ctx));
+  }
+
   /**
    * Get a group booking
    *
    * The lead customer, the invoice and every stay in the group with its guests and extras.
    */
   get(reservationGroupId: string, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[379], [reservationGroupId], undefined, undefined, request);
+    return this.ctx.send(OPS[382], [reservationGroupId], undefined, undefined, request);
   }
 
   /**
@@ -5250,7 +5485,7 @@ export class ReservationGroupsResource {
    * Name and note of the group.
    */
   update(reservationGroupId: string, body?: T.ReservationGroupsUpdateBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[380], [reservationGroupId], undefined, body, request);
+    return this.ctx.send(OPS[383], [reservationGroupId], undefined, body, request);
   }
 
   /**
@@ -5259,7 +5494,7 @@ export class ReservationGroupsResource {
    * The reservation becomes the group's first stay and its customer the lead.
    */
   create(body: T.ReservationGroupsCreateBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[381], [], undefined, body, request);
+    return this.ctx.send(OPS[384], [], undefined, body, request);
   }
 
   /**
@@ -5268,11 +5503,11 @@ export class ReservationGroupsResource {
    * Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
    */
   listCandidates(reservationGroupId: string, query?: T.ReservationGroupsListCandidatesQuery, request?: RequestOptions): Promise<T.ReservationGroupsListCandidatesResponse> {
-    return this.ctx.send(OPS[382], [reservationGroupId], query, undefined, request);
+    return this.ctx.send(OPS[385], [reservationGroupId], query, undefined, request);
   }
 }
 
-export class ReservationGroupStaysResource {
+export class ReservationGroupsStaysResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
@@ -5281,8 +5516,8 @@ export class ReservationGroupStaysResource {
    *
    * Creates another reservation (own terrain, dates and guests) in the group.
    */
-  add(reservationGroupId: string, body: T.ReservationGroupStaysAddBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[383], [reservationGroupId], undefined, body, request);
+  add(reservationGroupId: string, body: T.ReservationGroupsStaysAddBody, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
+    return this.ctx.send(OPS[386], [reservationGroupId], undefined, body, request);
   }
 
   /**
@@ -5291,7 +5526,7 @@ export class ReservationGroupStaysResource {
    * Adds a reservation of any customer to the group; it keeps its own customer, so every stay can pay its own part.
    */
   link(reservationGroupId: string, reservationId: string, request?: RequestOptions): Promise<T.ReservationGroupWithInvoiceAndLeadCustomerAndReservations> {
-    return this.ctx.send(OPS[384], [reservationGroupId, reservationId], undefined, undefined, request);
+    return this.ctx.send(OPS[387], [reservationGroupId, reservationId], undefined, undefined, request);
   }
 
   /**
@@ -5299,8 +5534,8 @@ export class ReservationGroupStaysResource {
    *
    * The reservation stays; an emptied group is removed.
    */
-  remove(reservationGroupId: string, reservationId: string, request?: RequestOptions): Promise<T.ReservationGroupStaysRemoveResponse> {
-    return this.ctx.send(OPS[385], [reservationGroupId, reservationId], undefined, undefined, request);
+  remove(reservationGroupId: string, reservationId: string, request?: RequestOptions): Promise<T.ReservationGroupsStaysRemoveResponse> {
+    return this.ctx.send(OPS[388], [reservationGroupId, reservationId], undefined, undefined, request);
   }
 }
 
@@ -5314,7 +5549,7 @@ export class HolidaysResource {
    * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
    */
   list(query: T.HolidaysListQuery, request?: RequestOptions): Promise<T.HolidaysListResponse> {
-    return this.ctx.send(OPS[386], [], query, undefined, request);
+    return this.ctx.send(OPS[389], [], query, undefined, request);
   }
 }
 
@@ -5322,13 +5557,41 @@ export class BookingResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get accommodations(): BookingAccommodationsResource {
+    return this.ctx.resource("BookingResource.accommodations", () => new BookingAccommodationsResource(this.ctx));
+  }
+
+  get rates(): BookingRatesResource {
+    return this.ctx.resource("BookingResource.rates", () => new BookingRatesResource(this.ctx));
+  }
+
+  get extras(): BookingExtrasResource {
+    return this.ctx.resource("BookingResource.extras", () => new BookingExtrasResource(this.ctx));
+  }
+
+  get promoCodes(): BookingPromoCodesResource {
+    return this.ctx.resource("BookingResource.promoCodes", () => new BookingPromoCodesResource(this.ctx));
+  }
+
+  get closures(): BookingClosuresResource {
+    return this.ctx.resource("BookingResource.closures", () => new BookingClosuresResource(this.ctx));
+  }
+
+  get requests(): BookingRequestsResource {
+    return this.ctx.resource("BookingResource.requests", () => new BookingRequestsResource(this.ctx));
+  }
+
+  get reservations(): BookingReservationsResource {
+    return this.ctx.resource("BookingResource.reservations", () => new BookingReservationsResource(this.ctx));
+  }
+
   /**
    * Get booking widget embed snippet
    *
    * Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
    */
   getEmbed(request?: RequestOptions): Promise<T.BookingGetEmbedResponse> {
-    return this.ctx.send(OPS[387], [], undefined, undefined, request);
+    return this.ctx.send(OPS[390], [], undefined, undefined, request);
   }
 
   /**
@@ -5337,25 +5600,35 @@ export class BookingResource {
    * Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
    */
   getCatalog(request?: RequestOptions): Promise<T.BookingGetCatalogResponse> {
-    return this.ctx.send(OPS[388], [], undefined, undefined, request);
+    return this.ctx.send(OPS[391], [], undefined, undefined, request);
   }
+}
+
+export class BookingAccommodationsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Update accommodation booking settings
    *
    * How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
    */
-  updateTerrainTypeSettings(id: string, body: T.BookingUpdateTerrainTypeSettingsBody, request?: RequestOptions): Promise<T.TerrainType> {
-    return this.ctx.send(OPS[389], [id], undefined, body, request);
+  update(id: string, body: T.BookingAccommodationsUpdateBody, request?: RequestOptions): Promise<T.TerrainType> {
+    return this.ctx.send(OPS[392], [id], undefined, body, request);
   }
+}
+
+export class BookingRatesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Create booking rate
    *
    * Adds a seasonal price per night for an accommodation type.
    */
-  createRate(body: T.BookingCreateRateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[390], [], undefined, body, request);
+  create(body: T.BookingRatesCreateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
+    return this.ctx.send(OPS[393], [], undefined, body, request);
   }
 
   /**
@@ -5363,8 +5636,8 @@ export class BookingResource {
    *
    * Changes a seasonal rate.
    */
-  updateRate(id: string, body: T.BookingUpdateRateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[391], [id], undefined, body, request);
+  update(id: string, body: T.BookingRatesUpdateBody, request?: RequestOptions): Promise<T.BookingRateWithType> {
+    return this.ctx.send(OPS[394], [id], undefined, body, request);
   }
 
   /**
@@ -5372,17 +5645,22 @@ export class BookingResource {
    *
    * Removes a seasonal rate.
    */
-  deleteRate(id: string, request?: RequestOptions): Promise<T.BookingRateWithType> {
-    return this.ctx.send(OPS[392], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.BookingRateWithType> {
+    return this.ctx.send(OPS[395], [id], undefined, undefined, request);
   }
+}
+
+export class BookingExtrasResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Create booking extra
    *
    * Adds an optional add-on guests can pick while booking.
    */
-  createExtra(body: T.BookingCreateExtraBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[393], [], undefined, body, request);
+  create(body: T.BookingExtrasCreateBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
+    return this.ctx.send(OPS[396], [], undefined, body, request);
   }
 
   /**
@@ -5390,8 +5668,8 @@ export class BookingResource {
    *
    * Changes an add-on.
    */
-  updateExtra(id: string, body: T.BookingUpdateExtraBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[394], [id], undefined, body, request);
+  update(id: string, body: T.BookingExtrasUpdateBody, request?: RequestOptions): Promise<T.CreateBookingExtra> {
+    return this.ctx.send(OPS[397], [id], undefined, body, request);
   }
 
   /**
@@ -5399,8 +5677,17 @@ export class BookingResource {
    *
    * Removes an add-on.
    */
-  deleteExtra(id: string, request?: RequestOptions): Promise<T.CreateBookingExtra> {
-    return this.ctx.send(OPS[395], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.CreateBookingExtra> {
+    return this.ctx.send(OPS[398], [id], undefined, undefined, request);
+  }
+}
+
+export class BookingPromoCodesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  get redemptions(): BookingPromoCodesRedemptionsResource {
+    return this.ctx.resource("BookingPromoCodesResource.redemptions", () => new BookingPromoCodesRedemptionsResource(this.ctx));
   }
 
   /**
@@ -5408,8 +5695,8 @@ export class BookingResource {
    *
    * Adds a discount code for the booking widget.
    */
-  createPromoCode(body: T.BookingCreatePromoCodeBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[396], [], undefined, body, request);
+  create(body: T.BookingPromoCodesCreateBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
+    return this.ctx.send(OPS[399], [], undefined, body, request);
   }
 
   /**
@@ -5417,8 +5704,8 @@ export class BookingResource {
    *
    * Changes a discount code.
    */
-  updatePromoCode(id: string, body: T.BookingUpdatePromoCodeBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[397], [id], undefined, body, request);
+  update(id: string, body: T.BookingPromoCodesUpdateBody, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
+    return this.ctx.send(OPS[400], [id], undefined, body, request);
   }
 
   /**
@@ -5426,17 +5713,36 @@ export class BookingResource {
    *
    * Removes a discount code.
    */
-  deletePromoCode(id: string, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
-    return this.ctx.send(OPS[398], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.CreateBookingPromoCode> {
+    return this.ctx.send(OPS[401], [id], undefined, undefined, request);
   }
+}
+
+export class BookingPromoCodesRedemptionsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * List promo code redemptions
+   *
+   * The reservations that used a code, newest first.
+   */
+  list(id: string, request?: RequestOptions): Promise<T.BookingPromoCodesRedemptionsListResponse> {
+    return this.ctx.send(OPS[402], [id], undefined, undefined, request);
+  }
+}
+
+export class BookingClosuresResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Create booking closure
    *
    * Blocks online bookings for a period, for one accommodation type or the whole park.
    */
-  createClosure(body: T.BookingCreateClosureBody, request?: RequestOptions): Promise<T.BookingCreateClosureResponse> {
-    return this.ctx.send(OPS[399], [], undefined, body, request);
+  create(body: T.BookingClosuresCreateBody, request?: RequestOptions): Promise<T.BookingClosuresCreateResponse> {
+    return this.ctx.send(OPS[403], [], undefined, body, request);
   }
 
   /**
@@ -5444,8 +5750,8 @@ export class BookingResource {
    *
    * Changes a closure.
    */
-  updateClosure(id: string, body: T.BookingUpdateClosureBody, request?: RequestOptions): Promise<T.BookingUpdateClosureResponse> {
-    return this.ctx.send(OPS[400], [id], undefined, body, request);
+  update(id: string, body: T.BookingClosuresUpdateBody, request?: RequestOptions): Promise<T.BookingClosuresUpdateResponse> {
+    return this.ctx.send(OPS[404], [id], undefined, body, request);
   }
 
   /**
@@ -5453,71 +5759,22 @@ export class BookingResource {
    *
    * Removes a closure.
    */
-  deleteClosure(id: string, request?: RequestOptions): Promise<T.BookingDeleteClosureResponse> {
-    return this.ctx.send(OPS[401], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.BookingClosuresDeleteResponse> {
+    return this.ctx.send(OPS[405], [id], undefined, undefined, request);
   }
+}
+
+export class BookingRequestsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * List website bookings
    *
    * Reservations that came in through the website, newest first; filter by status to see open requests.
    */
-  listRequests(query?: T.BookingListRequestsQuery, request?: RequestOptions): Promise<T.BookingListRequestsResponse> {
-    return this.ctx.send(OPS[402], [], query, undefined, request);
-  }
-
-  /**
-   * Price a reservation
-   *
-   * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
-   */
-  getReservationQuote(reservationId: string, request?: RequestOptions): Promise<T.BookingGetReservationQuoteResponse> {
-    return this.ctx.send(OPS[403], [reservationId], undefined, undefined, request);
-  }
-
-  /**
-   * Apply a promo code to a reservation
-   *
-   * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
-   */
-  applyReservationPromoCode(reservationId: string, body: T.BookingApplyReservationPromoCodeBody, request?: RequestOptions): Promise<T.BookingApplyReservationPromoCodeResponse> {
-    return this.ctx.send(OPS[404], [reservationId], undefined, body, request);
-  }
-
-  /**
-   * Remove the promo code from a reservation
-   *
-   * Releases the code's use and returns the price without it.
-   */
-  removeReservationPromoCode(reservationId: string, request?: RequestOptions): Promise<T.BookingRemoveReservationPromoCodeResponse> {
-    return this.ctx.send(OPS[405], [reservationId], undefined, undefined, request);
-  }
-
-  /**
-   * List promo code redemptions
-   *
-   * The reservations that used a code, newest first.
-   */
-  listPromoCodeRedemptions(id: string, request?: RequestOptions): Promise<T.BookingListPromoCodeRedemptionsResponse> {
-    return this.ctx.send(OPS[406], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Create a draft invoice for a reservation
-   *
-   * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
-   */
-  createReservationInvoice(reservationId: string, body?: T.BookingCreateReservationInvoiceBody, request?: RequestOptions): Promise<T.BookingCreateReservationInvoiceResponse> {
-    return this.ctx.send(OPS[407], [reservationId], undefined, body, request);
-  }
-
-  /**
-   * Invoice a reservation's price change
-   *
-   * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
-   */
-  createReservationInvoiceAdjustment(reservationId: string, request?: RequestOptions): Promise<T.BookingCreateReservationInvoiceAdjustmentResponse> {
-    return this.ctx.send(OPS[408], [reservationId], undefined, undefined, request);
+  list(query?: T.BookingRequestsListQuery, request?: RequestOptions): Promise<T.BookingRequestsListResponse> {
+    return this.ctx.send(OPS[406], [], query, undefined, request);
   }
 
   /**
@@ -5525,8 +5782,8 @@ export class BookingResource {
    *
    * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
    */
-  confirmRequest(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[409], [id], undefined, undefined, request);
+  confirm(id: string, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
+    return this.ctx.send(OPS[407], [id], undefined, undefined, request);
   }
 
   /**
@@ -5534,8 +5791,8 @@ export class BookingResource {
    *
    * Cancels a requested or unpaid stay and tells the guest, with an optional message.
    */
-  declineRequest(id: string, body?: T.BookingDeclineRequestBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[410], [id], undefined, body, request);
+  decline(id: string, body?: T.BookingRequestsDeclineBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
+    return this.ctx.send(OPS[408], [id], undefined, body, request);
   }
 
   /**
@@ -5543,8 +5800,58 @@ export class BookingResource {
    *
    * Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
    */
-  declineCancellationRequest(id: string, body?: T.BookingDeclineCancellationRequestBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
-    return this.ctx.send(OPS[411], [id], undefined, body, request);
+  declineCancellation(id: string, body?: T.BookingRequestsDeclineCancellationBody, request?: RequestOptions): Promise<T.ReservationWithCustomer> {
+    return this.ctx.send(OPS[409], [id], undefined, body, request);
+  }
+}
+
+export class BookingReservationsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Price a reservation
+   *
+   * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
+   */
+  getQuote(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsGetQuoteResponse> {
+    return this.ctx.send(OPS[410], [reservationId], undefined, undefined, request);
+  }
+
+  /**
+   * Apply a promo code to a reservation
+   *
+   * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
+   */
+  applyPromoCode(reservationId: string, body: T.BookingReservationsApplyPromoCodeBody, request?: RequestOptions): Promise<T.BookingReservationsApplyPromoCodeResponse> {
+    return this.ctx.send(OPS[411], [reservationId], undefined, body, request);
+  }
+
+  /**
+   * Remove the promo code from a reservation
+   *
+   * Releases the code's use and returns the price without it.
+   */
+  removePromoCode(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsRemovePromoCodeResponse> {
+    return this.ctx.send(OPS[412], [reservationId], undefined, undefined, request);
+  }
+
+  /**
+   * Create a draft invoice for a reservation
+   *
+   * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
+   */
+  createInvoice(reservationId: string, body?: T.BookingReservationsCreateInvoiceBody, request?: RequestOptions): Promise<T.BookingReservationsCreateInvoiceResponse> {
+    return this.ctx.send(OPS[413], [reservationId], undefined, body, request);
+  }
+
+  /**
+   * Invoice a reservation's price change
+   *
+   * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
+   */
+  createInvoiceAdjustment(reservationId: string, request?: RequestOptions): Promise<T.BookingReservationsCreateInvoiceAdjustmentResponse> {
+    return this.ctx.send(OPS[414], [reservationId], undefined, undefined, request);
   }
 }
 
@@ -5558,7 +5865,7 @@ export class WeatherResource {
    * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
    */
   listDaily(query: T.WeatherListDailyQuery, request?: RequestOptions): Promise<T.WeatherListDailyResponse> {
-    return this.ctx.send(OPS[412], [], query, undefined, request);
+    return this.ctx.send(OPS[415], [], query, undefined, request);
   }
 }
 
@@ -5572,7 +5879,7 @@ export class AddressesResource {
    * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
    */
   listSuggestions(query: T.AddressesListSuggestionsQuery, request?: RequestOptions): Promise<T.AddressesListSuggestionsResponse> {
-    return this.ctx.send(OPS[413], [], query, undefined, request);
+    return this.ctx.send(OPS[416], [], query, undefined, request);
   }
 }
 
@@ -5587,7 +5894,7 @@ export class DocumentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.DocumentsListQuery, request?: RequestOptions): Promise<Page<T.DocumentWithRelations>> {
-    return this.ctx.page(OPS[414], [], query, undefined, request);
+    return this.ctx.page(OPS[417], [], query, undefined, request);
   }
 
   /**
@@ -5597,7 +5904,7 @@ export class DocumentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.DocumentsListQuery, request?: RequestOptions): PageIterator<T.DocumentWithRelations> {
-    return this.ctx.iterate(OPS[414], [], query, undefined, request);
+    return this.ctx.iterate(OPS[417], [], query, undefined, request);
   }
 
   /**
@@ -5606,7 +5913,7 @@ export class DocumentsResource {
    * Retrieves a document by its ID.
    */
   get(id: string, query?: T.DocumentsGetQuery, request?: RequestOptions): Promise<T.DocumentWithRelations> {
-    return this.ctx.send(OPS[415], [id], query, undefined, request);
+    return this.ctx.send(OPS[418], [id], query, undefined, request);
   }
 
   /**
@@ -5615,7 +5922,7 @@ export class DocumentsResource {
    * Updates a document by its ID.
    */
   update(id: string, body?: T.DocumentsUpdateBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[416], [id], undefined, body, request);
+    return this.ctx.send(OPS[419], [id], undefined, body, request);
   }
 
   /**
@@ -5624,7 +5931,7 @@ export class DocumentsResource {
    * Deletes a document by its ID.
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[417], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[420], [id], undefined, undefined, request);
   }
 
   /**
@@ -5634,7 +5941,7 @@ export class DocumentsResource {
    * @returns The file the API redirects to. Credentials are not sent to its host.
    */
   getPdf(documentId: string, query?: T.DocumentsGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[418], [documentId], query, undefined, request);
+    return this.ctx.send(OPS[421], [documentId], query, undefined, request);
   }
 
   /**
@@ -5643,8 +5950,8 @@ export class DocumentsResource {
    * Retrieves the original document file for download.
    * @returns The file the API redirects to. Credentials are not sent to its host.
    */
-  getDownload(documentId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[419], [documentId], undefined, undefined, request);
+  download(documentId: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[422], [documentId], undefined, undefined, request);
   }
 
   /**
@@ -5653,7 +5960,7 @@ export class DocumentsResource {
    * Returns how to show the document in a browser (image or PDF rendition). Starts PDF generation when a rendition is missing; poll while the status is `generating`.
    */
   ensurePreview(documentId: string, request?: RequestOptions): Promise<T.DocumentsEnsurePreviewResponse> {
-    return this.ctx.send(OPS[420], [documentId], undefined, undefined, request);
+    return this.ctx.send(OPS[423], [documentId], undefined, undefined, request);
   }
 
   /**
@@ -5662,7 +5969,7 @@ export class DocumentsResource {
    * Archives a document so it is hidden from active document lists.
    */
   archive(id: string, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[421], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[424], [id], undefined, undefined, request);
   }
 
   /**
@@ -5671,7 +5978,7 @@ export class DocumentsResource {
    * Restores an archived document to the active document lists.
    */
   unarchive(id: string, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[422], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[425], [id], undefined, undefined, request);
   }
 
   /**
@@ -5680,7 +5987,7 @@ export class DocumentsResource {
    * Uploads a new document.
    */
   upload(body: T.DocumentsUploadBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[423], [], undefined, body, request);
+    return this.ctx.send(OPS[426], [], undefined, body, request);
   }
 
   /**
@@ -5689,7 +5996,7 @@ export class DocumentsResource {
    * Recreates a deleted document from its temp-folder copy (tempKey from the deletion notification).
    */
   restoreFromTemp(body: T.DocumentsRestoreFromTempBody, request?: RequestOptions): Promise<T.Document> {
-    return this.ctx.send(OPS[424], [], undefined, body, request);
+    return this.ctx.send(OPS[427], [], undefined, body, request);
   }
 }
 
@@ -5704,7 +6011,7 @@ export class CustomerDocumentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerDocumentsListQuery, request?: RequestOptions): Promise<Page<T.DocumentWithRelations>> {
-    return this.ctx.page(OPS[425], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[428], [customerId], query, undefined, request);
   }
 
   /**
@@ -5714,13 +6021,17 @@ export class CustomerDocumentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerDocumentsListQuery, request?: RequestOptions): PageIterator<T.DocumentWithRelations> {
-    return this.ctx.iterate(OPS[425], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[428], [customerId], query, undefined, request);
   }
 }
 
 export class SignatureRequestsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get signers(): SignatureRequestsSignersResource {
+    return this.ctx.resource("SignatureRequestsResource.signers", () => new SignatureRequestsSignersResource(this.ctx));
+  }
 
   /**
    * List Signature Requests
@@ -5729,7 +6040,7 @@ export class SignatureRequestsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.SignatureRequestsListQuery, request?: RequestOptions): Promise<Page<T.SignatureRequestWithRelations>> {
-    return this.ctx.page(OPS[426], [], query, undefined, request);
+    return this.ctx.page(OPS[429], [], query, undefined, request);
   }
 
   /**
@@ -5739,7 +6050,7 @@ export class SignatureRequestsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.SignatureRequestsListQuery, request?: RequestOptions): PageIterator<T.SignatureRequestWithRelations> {
-    return this.ctx.iterate(OPS[426], [], query, undefined, request);
+    return this.ctx.iterate(OPS[429], [], query, undefined, request);
   }
 
   /**
@@ -5748,7 +6059,7 @@ export class SignatureRequestsResource {
    * Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
    */
   create(body: T.SignatureRequestsCreateBody, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[427], [], undefined, body, request);
+    return this.ctx.send(OPS[430], [], undefined, body, request);
   }
 
   /**
@@ -5757,7 +6068,7 @@ export class SignatureRequestsResource {
    * Returns one signature request, optionally with its customer, documents, signers or fields.
    */
   get(requestId: string, query?: T.SignatureRequestsGetQuery, request?: RequestOptions): Promise<T.SignatureRequestWithRelations> {
-    return this.ctx.send(OPS[428], [requestId], query, undefined, request);
+    return this.ctx.send(OPS[431], [requestId], query, undefined, request);
   }
 
   /**
@@ -5765,8 +6076,8 @@ export class SignatureRequestsResource {
    *
    * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
    */
-  deleteDraft(requestId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[429], [requestId], undefined, undefined, request);
+  delete(requestId: string, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[432], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -5774,8 +6085,8 @@ export class SignatureRequestsResource {
    *
    * Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
    */
-  updateDraft(requestId: string, body: T.SignatureRequestsUpdateDraftBody, request?: RequestOptions): Promise<T.SignatureRequestWithCustomerAndFieldsAndSigners> {
-    return this.ctx.send(OPS[430], [requestId], undefined, body, request);
+  update(requestId: string, body: T.SignatureRequestsUpdateBody, request?: RequestOptions): Promise<T.SignatureRequestWithCustomerAndFieldsAndSigners> {
+    return this.ctx.send(OPS[433], [requestId], undefined, body, request);
   }
 
   /**
@@ -5784,7 +6095,7 @@ export class SignatureRequestsResource {
    * Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
    */
   send(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[431], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[434], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -5793,7 +6104,7 @@ export class SignatureRequestsResource {
    * Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
    */
   revertToDraft(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[432], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[435], [requestId], undefined, undefined, request);
   }
 
   /**
@@ -5802,16 +6113,21 @@ export class SignatureRequestsResource {
    * Withdraws a request that has not completed; its signing links stop working.
    */
   cancel(requestId: string, request?: RequestOptions): Promise<T.SignatureRequest> {
-    return this.ctx.send(OPS[433], [requestId], undefined, undefined, request);
+    return this.ctx.send(OPS[436], [requestId], undefined, undefined, request);
   }
+}
+
+export class SignatureRequestsSignersResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Remind Signer
    *
    * Sends the signer whose turn it is a new signing link; the previous link stops working.
    */
-  remindSigner(signerId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[434], [signerId], undefined, undefined, request);
+  remind(signerId: string, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[437], [signerId], undefined, undefined, request);
   }
 
   /**
@@ -5819,8 +6135,8 @@ export class SignatureRequestsResource {
    *
    * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
    */
-  sendSignerToTablet(signerId: string, body?: T.SignatureRequestsSendSignerToTabletBody, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[435], [signerId], undefined, body, request);
+  sendToTablet(signerId: string, body?: T.SignatureRequestsSignersSendToTabletBody, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[438], [signerId], undefined, body, request);
   }
 
   /**
@@ -5828,8 +6144,8 @@ export class SignatureRequestsResource {
    *
    * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
    */
-  startTabletSigningSession(signerId: string, request?: RequestOptions): Promise<T.SignatureRequestsStartTabletSigningSessionResponse> {
-    return this.ctx.send(OPS[436], [signerId], undefined, undefined, request);
+  startTabletSession(signerId: string, request?: RequestOptions): Promise<T.SignatureRequestsSignersStartTabletSessionResponse> {
+    return this.ctx.send(OPS[439], [signerId], undefined, undefined, request);
   }
 }
 
@@ -5843,7 +6159,7 @@ export class ViesResource {
    * Validates a VAT number using the VIES system.
    */
   validateVatNumber(body: T.ViesValidateVatNumberBody, request?: RequestOptions): Promise<T.ViesValidateVatNumberResponse> {
-    return this.ctx.send(OPS[437], [], undefined, body, request);
+    return this.ctx.send(OPS[440], [], undefined, body, request);
   }
 }
 
@@ -5857,7 +6173,7 @@ export class PaymentsResource {
    * Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
    */
   listMethodStatuses(request?: RequestOptions): Promise<T.PaymentsListMethodStatusesResponse> {
-    return this.ctx.send(OPS[438], [], undefined, undefined, request);
+    return this.ctx.send(OPS[441], [], undefined, undefined, request);
   }
 
   /**
@@ -5866,7 +6182,7 @@ export class PaymentsResource {
    * Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
    */
   getPdf(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[439], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[442], [id], undefined, undefined, request);
   }
 
   /**
@@ -5875,7 +6191,7 @@ export class PaymentsResource {
    * Generates the payment evidence PDF and sends it to iPad devices.
    */
   sendPdfToIpad(id: string, request?: RequestOptions): Promise<T.PaymentsSendPdfToIpadResponse> {
-    return this.ctx.send(OPS[440], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[443], [id], undefined, undefined, request);
   }
 
   /**
@@ -5884,7 +6200,7 @@ export class PaymentsResource {
    * Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
    */
   sendManualBankTransferReminder(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[441], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[444], [id], undefined, undefined, request);
   }
 
   /**
@@ -5894,7 +6210,7 @@ export class PaymentsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.PaymentsListQuery, request?: RequestOptions): Promise<Page<T.PaymentWithRelations>> {
-    return this.ctx.page(OPS[442], [], query, undefined, request);
+    return this.ctx.page(OPS[445], [], query, undefined, request);
   }
 
   /**
@@ -5904,7 +6220,7 @@ export class PaymentsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.PaymentsListQuery, request?: RequestOptions): PageIterator<T.PaymentWithRelations> {
-    return this.ctx.iterate(OPS[442], [], query, undefined, request);
+    return this.ctx.iterate(OPS[445], [], query, undefined, request);
   }
 
   /**
@@ -5913,7 +6229,7 @@ export class PaymentsResource {
    * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
    */
   get(id: string, query?: T.PaymentsGetQuery, request?: RequestOptions): Promise<T.PaymentWithRelations> {
-    return this.ctx.send(OPS[443], [id], query, undefined, request);
+    return this.ctx.send(OPS[446], [id], query, undefined, request);
   }
 
   /**
@@ -5922,7 +6238,7 @@ export class PaymentsResource {
    * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
    */
   getCreditRefundEpcQr(paymentId: string, query: T.PaymentsGetCreditRefundEpcQrQuery, request?: RequestOptions): Promise<T.PaymentsGetCreditRefundEpcQrResponse> {
-    return this.ctx.send(OPS[444], [paymentId], query, undefined, request);
+    return this.ctx.send(OPS[447], [paymentId], query, undefined, request);
   }
 
   /**
@@ -5931,7 +6247,7 @@ export class PaymentsResource {
    * For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
    */
   sync(paymentId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[445], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[448], [paymentId], undefined, undefined, request);
   }
 
   /**
@@ -5940,7 +6256,7 @@ export class PaymentsResource {
    * Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
    */
   ingestExternal(body: T.PaymentsIngestExternalBody, request?: RequestOptions): Promise<T.PaymentsIngestExternalResponse> {
-    return this.ctx.send(OPS[446], [], undefined, body, request);
+    return this.ctx.send(OPS[449], [], undefined, body, request);
   }
 
   /**
@@ -5949,7 +6265,7 @@ export class PaymentsResource {
    * Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
    */
   deleteExternal(externalId: string, request?: RequestOptions): Promise<T.PaymentsDeleteExternalResponse> {
-    return this.ctx.send(OPS[447], [externalId], undefined, undefined, request);
+    return this.ctx.send(OPS[450], [externalId], undefined, undefined, request);
   }
 
   /**
@@ -5958,7 +6274,7 @@ export class PaymentsResource {
    * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
    */
   listUnassigned(query?: T.PaymentsListUnassignedQuery, request?: RequestOptions): Promise<T.PaymentsListUnassignedResponse> {
-    return this.ctx.send(OPS[448], [], query, undefined, request);
+    return this.ctx.send(OPS[451], [], query, undefined, request);
   }
 
   /**
@@ -5967,7 +6283,7 @@ export class PaymentsResource {
    * Updates the invoice assignment for a transferrable payment. When an invoice is assigned, the payment's customerId is automatically set from the invoice. Passing invoiceId null unassigns the payment. Payments that belong to a payment group cannot be changed here. With force: true, super admins may reassign non-transferrable Mollie payments.
    */
   updateInvoiceAssignment(paymentId: string, body: T.PaymentsUpdateInvoiceAssignmentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[449], [paymentId], undefined, body, request);
+    return this.ctx.send(OPS[452], [paymentId], undefined, body, request);
   }
 
   /**
@@ -5976,7 +6292,7 @@ export class PaymentsResource {
    * Creates a new manual payment.
    */
   create(body: T.PaymentsCreateBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[450], [], undefined, body, request);
+    return this.ctx.send(OPS[453], [], undefined, body, request);
   }
 
   /**
@@ -5985,7 +6301,7 @@ export class PaymentsResource {
    * Deletes a manual payment.
    */
   delete(id: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[451], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[454], [id], undefined, undefined, request);
   }
 
   /**
@@ -5994,7 +6310,7 @@ export class PaymentsResource {
    * Sends a delayed mandate payment to the bank immediately.
    */
   skipDelay(paymentId: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[452], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[455], [paymentId], undefined, undefined, request);
   }
 }
 
@@ -6002,13 +6318,17 @@ export class TerminalsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get payments(): TerminalsPaymentsResource {
+    return this.ctx.resource("TerminalsResource.payments", () => new TerminalsPaymentsResource(this.ctx));
+  }
+
   /**
    * List Terminals
    *
    * Lists all payment terminals.
    */
   list(query?: T.TerminalsListQuery, request?: RequestOptions): Promise<T.TerminalsListResponse> {
-    return this.ctx.send(OPS[453], [], query, undefined, request);
+    return this.ctx.send(OPS[456], [], query, undefined, request);
   }
 
   /**
@@ -6017,16 +6337,7 @@ export class TerminalsResource {
    * Executes a payment using a terminal.
    */
   executePayment(terminalId: string, body: T.TerminalsExecutePaymentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[454], [terminalId], undefined, body, request);
-  }
-
-  /**
-   * Cancel Terminal Payment
-   *
-   * Cancels a terminal payment.
-   */
-  cancelPayment(paymentId: string, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[455], [paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[457], [terminalId], undefined, body, request);
   }
 
   /**
@@ -6035,7 +6346,21 @@ export class TerminalsResource {
    * Prints the invoice on A4 and/or mails it once the terminal payment succeeds, even if the client disconnects.
    */
   setPaymentFollowUps(paymentId: string, body: T.TerminalsSetPaymentFollowUpsBody, request?: RequestOptions): Promise<T.TerminalsSetPaymentFollowUpsResponse> {
-    return this.ctx.send(OPS[456], [paymentId], undefined, body, request);
+    return this.ctx.send(OPS[458], [paymentId], undefined, body, request);
+  }
+}
+
+export class TerminalsPaymentsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Cancel Terminal Payment
+   *
+   * Cancels a terminal payment.
+   */
+  cancel(paymentId: string, request?: RequestOptions): Promise<T.Payment> {
+    return this.ctx.send(OPS[459], [paymentId], undefined, undefined, request);
   }
 }
 
@@ -6050,7 +6375,7 @@ export class CustomerMandatesResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(customerId: string, query?: T.CustomerMandatesListQuery, request?: RequestOptions): Promise<Page<T.CustomerMandatesListItem>> {
-    return this.ctx.page(OPS[457], [customerId], query, undefined, request);
+    return this.ctx.page(OPS[460], [customerId], query, undefined, request);
   }
 
   /**
@@ -6060,7 +6385,7 @@ export class CustomerMandatesResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(customerId: string, query?: T.CustomerMandatesListQuery, request?: RequestOptions): PageIterator<T.CustomerMandatesListItem> {
-    return this.ctx.iterate(OPS[457], [customerId], query, undefined, request);
+    return this.ctx.iterate(OPS[460], [customerId], query, undefined, request);
   }
 
   /**
@@ -6069,7 +6394,7 @@ export class CustomerMandatesResource {
    * Creates a new mandate for a customer.
    */
   create(customerId: string, body?: T.CustomerMandatesCreateBody, request?: RequestOptions): Promise<T.CustomerMandatesCreateResponse> {
-    return this.ctx.send(OPS[458], [customerId], undefined, body, request);
+    return this.ctx.send(OPS[461], [customerId], undefined, body, request);
   }
 }
 
@@ -6082,8 +6407,8 @@ export class MandatesResource {
    *
    * Gets the supported mandate methods.
    */
-  supportedMethods(request?: RequestOptions): Promise<T.MandatesSupportedMethodsResponse> {
-    return this.ctx.send(OPS[459], [], undefined, undefined, request);
+  listSupportedMethods(request?: RequestOptions): Promise<T.MandatesListSupportedMethodsResponse> {
+    return this.ctx.send(OPS[462], [], undefined, undefined, request);
   }
 
   /**
@@ -6092,7 +6417,7 @@ export class MandatesResource {
    * Gets a mandate by its ID.
    */
   get(mandateId: string, request?: RequestOptions): Promise<T.Mandate> {
-    return this.ctx.send(OPS[460], [mandateId], undefined, undefined, request);
+    return this.ctx.send(OPS[463], [mandateId], undefined, undefined, request);
   }
 
   /**
@@ -6101,7 +6426,7 @@ export class MandatesResource {
    * Deletes a mandate for a customer.
    */
   delete(mandateId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[461], [mandateId], undefined, undefined, request);
+    return this.ctx.send(OPS[464], [mandateId], undefined, undefined, request);
   }
 
   /**
@@ -6110,7 +6435,7 @@ export class MandatesResource {
    * Creates or executes a mandate payment. Pass delayDays (0-7) to wait before sending to the bank.
    */
   executePayment(mandateId: string, body: T.MandatesExecutePaymentBody, request?: RequestOptions): Promise<T.Payment> {
-    return this.ctx.send(OPS[462], [mandateId], undefined, body, request);
+    return this.ctx.send(OPS[465], [mandateId], undefined, body, request);
   }
 }
 
@@ -6125,7 +6450,7 @@ export class MandateAgreementsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.MandateAgreementsListQuery, request?: RequestOptions): Promise<Page<T.MandateAgreementWithCustomerAndMandateAndSignedDocument>> {
-    return this.ctx.page(OPS[463], [], query, undefined, request);
+    return this.ctx.page(OPS[466], [], query, undefined, request);
   }
 
   /**
@@ -6135,7 +6460,7 @@ export class MandateAgreementsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.MandateAgreementsListQuery, request?: RequestOptions): PageIterator<T.MandateAgreementWithCustomerAndMandateAndSignedDocument> {
-    return this.ctx.iterate(OPS[463], [], query, undefined, request);
+    return this.ctx.iterate(OPS[466], [], query, undefined, request);
   }
 
   /**
@@ -6144,7 +6469,7 @@ export class MandateAgreementsResource {
    * Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
    */
   create(body: T.MandateAgreementsCreateBody, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[464], [], undefined, body, request);
+    return this.ctx.send(OPS[467], [], undefined, body, request);
   }
 
   /**
@@ -6153,7 +6478,7 @@ export class MandateAgreementsResource {
    * Returns one mandate agreement, optionally with its customer, mandate or document.
    */
   get(id: string, query?: T.MandateAgreementsGetQuery, request?: RequestOptions): Promise<T.MandateAgreementWithCustomerAndMandateAndSignedDocument> {
-    return this.ctx.send(OPS[465], [id], query, undefined, request);
+    return this.ctx.send(OPS[468], [id], query, undefined, request);
   }
 
   /**
@@ -6162,7 +6487,7 @@ export class MandateAgreementsResource {
    * Issues a fresh signing link for an agreement that is still unsigned or expired.
    */
   resend(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[466], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[469], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6171,7 +6496,7 @@ export class MandateAgreementsResource {
    * Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
    */
   sendReminder(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[467], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[470], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6180,7 +6505,7 @@ export class MandateAgreementsResource {
    * Withdraws a mandate request the customer has not signed.
    */
   cancel(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[468], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[471], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6189,7 +6514,7 @@ export class MandateAgreementsResource {
    * Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
    */
   revoke(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreement> {
-    return this.ctx.send(OPS[469], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[472], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6198,7 +6523,7 @@ export class MandateAgreementsResource {
    * Returns a link to the signed mandate PDF, or null while it is unsigned.
    */
   getSignedDocumentUrl(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetSignedDocumentUrlResponse> {
-    return this.ctx.send(OPS[470], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[473], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6206,8 +6531,8 @@ export class MandateAgreementsResource {
    *
    * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
    */
-  signingDeviceAvailable(request?: RequestOptions): Promise<T.MandateAgreementsSigningDeviceAvailableResponse> {
-    return this.ctx.send(OPS[471], [], undefined, undefined, request);
+  getSigningDeviceAvailability(request?: RequestOptions): Promise<T.MandateAgreementsGetSigningDeviceAvailabilityResponse> {
+    return this.ctx.send(OPS[474], [], undefined, undefined, request);
   }
 
   /**
@@ -6216,7 +6541,7 @@ export class MandateAgreementsResource {
    * Shows an unsigned mandate on the reception iPad so the customer signs it there.
    */
   sendToDevice(agreementId: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[472], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[475], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6225,7 +6550,7 @@ export class MandateAgreementsResource {
    * What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
    */
   getForDevice(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetForDeviceResponse> {
-    return this.ctx.send(OPS[473], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[476], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6234,7 +6559,7 @@ export class MandateAgreementsResource {
    * Texts the customer the code that confirms an IBAN mandate signed on the iPad.
    */
   sendDeviceVerificationCode(agreementId: string, request?: RequestOptions): Promise<T.MandateAgreementsSendDeviceVerificationCodeResponse> {
-    return this.ctx.send(OPS[474], [agreementId], undefined, undefined, request);
+    return this.ctx.send(OPS[477], [agreementId], undefined, undefined, request);
   }
 
   /**
@@ -6243,7 +6568,7 @@ export class MandateAgreementsResource {
    * Signs an IBAN mandate on the reception iPad with the SMS code and the drawn signature; the signed PDF records the device user.
    */
   signOnDevice(agreementId: string, body: T.MandateAgreementsSignOnDeviceBody, request?: RequestOptions): Promise<T.MandateAgreementsSignOnDeviceResponse> {
-    return this.ctx.send(OPS[475], [agreementId], undefined, body, request);
+    return this.ctx.send(OPS[478], [agreementId], undefined, body, request);
   }
 
   /**
@@ -6252,7 +6577,7 @@ export class MandateAgreementsResource {
    * Signs the mandate on the reception iPad (unless already signed) and starts the first payment; the response always carries a QR the customer scans to pay on their phone.
    */
   startDeviceCheckout(agreementId: string, body: T.MandateAgreementsStartDeviceCheckoutBody, request?: RequestOptions): Promise<T.MandateAgreementsStartDeviceCheckoutResponse> {
-    return this.ctx.send(OPS[476], [agreementId], undefined, body, request);
+    return this.ctx.send(OPS[479], [agreementId], undefined, body, request);
   }
 
   /**
@@ -6261,7 +6586,7 @@ export class MandateAgreementsResource {
    * Where a first payment started from the reception iPad stands.
    */
   getDeviceCheckoutState(agreementId: string, paymentId: string, request?: RequestOptions): Promise<T.MandateAgreementsGetDeviceCheckoutStateResponse> {
-    return this.ctx.send(OPS[477], [agreementId, paymentId], undefined, undefined, request);
+    return this.ctx.send(OPS[480], [agreementId, paymentId], undefined, undefined, request);
   }
 }
 
@@ -6275,8 +6600,8 @@ export class BankTransactionsResource {
    * Lists bank account transactions with filtering, sorting, and pagination
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listBankAccountTransactions(query?: T.BankTransactionsListBankAccountTransactionsQuery, request?: RequestOptions): Promise<Page<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>> {
-    return this.ctx.page(OPS[478], [], query, undefined, request);
+  page(query?: T.BankTransactionsListQuery, request?: RequestOptions): Promise<Page<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks>> {
+    return this.ctx.page(OPS[481], [], query, undefined, request);
   }
 
   /**
@@ -6285,8 +6610,8 @@ export class BankTransactionsResource {
    * Lists bank account transactions with filtering, sorting, and pagination
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateBankAccountTransactions(query?: T.BankTransactionsListBankAccountTransactionsQuery, request?: RequestOptions): PageIterator<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
-    return this.ctx.iterate(OPS[478], [], query, undefined, request);
+  iterate(query?: T.BankTransactionsListQuery, request?: RequestOptions): PageIterator<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
+    return this.ctx.iterate(OPS[481], [], query, undefined, request);
   }
 
   /**
@@ -6294,8 +6619,8 @@ export class BankTransactionsResource {
    *
    * Get a bank account transaction by ID
    */
-  getBankAccountTransaction(id: string, query?: T.BankTransactionsGetBankAccountTransactionQuery, request?: RequestOptions): Promise<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
-    return this.ctx.send(OPS[479], [id], query, undefined, request);
+  get(id: string, query?: T.BankTransactionsGetQuery, request?: RequestOptions): Promise<T.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> {
+    return this.ctx.send(OPS[482], [id], query, undefined, request);
   }
 
   /**
@@ -6303,8 +6628,8 @@ export class BankTransactionsResource {
    *
    * Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
    */
-  syncBankAccountTransactions(request?: RequestOptions): Promise<T.BankTransactionsSyncBankAccountTransactionsResponse> {
-    return this.ctx.send(OPS[480], [], undefined, undefined, request);
+  sync(request?: RequestOptions): Promise<T.BankTransactionsSyncResponse> {
+    return this.ctx.send(OPS[483], [], undefined, undefined, request);
   }
 
   /**
@@ -6312,8 +6637,8 @@ export class BankTransactionsResource {
    *
    * Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.
    */
-  assignBankAccountTransactionToInvoice(id: string, body: T.BankTransactionsAssignBankAccountTransactionToInvoiceBody, request?: RequestOptions): Promise<T.BankTransactionsAssignBankAccountTransactionToInvoiceResponse> {
-    return this.ctx.send(OPS[481], [id], undefined, body, request);
+  assignToInvoice(id: string, body: T.BankTransactionsAssignToInvoiceBody, request?: RequestOptions): Promise<T.BankTransactionsAssignToInvoiceResponse> {
+    return this.ctx.send(OPS[484], [id], undefined, body, request);
   }
 }
 
@@ -6327,7 +6652,7 @@ export class BankAccountsResource {
    * Lists the bank accounts linked through the Bank Accounts integration, with the bank, the state of its consent and how many transactions Tillor imported for each.
    */
   list(request?: RequestOptions): Promise<T.BankAccountsListResponse> {
-    return this.ctx.send(OPS[482], [], undefined, undefined, request);
+    return this.ctx.send(OPS[485], [], undefined, undefined, request);
   }
 }
 
@@ -6335,22 +6660,31 @@ export class MqttResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get staticCredentials(): MqttStaticCredentialsResource {
+    return this.ctx.resource("MqttResource.staticCredentials", () => new MqttStaticCredentialsResource(this.ctx));
+  }
+
   /**
    * Get MQTT Credentials
    *
    * Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
    */
-  getCredentials(body?: T.MqttGetCredentialsBody, request?: RequestOptions): Promise<T.MqttGetCredentialsResponse> {
-    return this.ctx.send(OPS[483], [], undefined, body, request);
+  createCredentials(body?: T.MqttCreateCredentialsBody, request?: RequestOptions): Promise<T.MqttCreateCredentialsResponse> {
+    return this.ctx.send(OPS[486], [], undefined, body, request);
   }
+}
+
+export class MqttStaticCredentialsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * List MQTT Static Credentials
    *
    * Lists static (long-lived) MQTT credentials for this organization.
    */
-  listStaticCredentials(request?: RequestOptions): Promise<T.MqttListStaticCredentialsResponse> {
-    return this.ctx.send(OPS[484], [], undefined, undefined, request);
+  list(request?: RequestOptions): Promise<T.MqttStaticCredentialsListResponse> {
+    return this.ctx.send(OPS[487], [], undefined, undefined, request);
   }
 
   /**
@@ -6358,8 +6692,8 @@ export class MqttResource {
    *
    * Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
    */
-  createStaticCredentials(body: T.MqttCreateStaticCredentialsBody, request?: RequestOptions): Promise<T.MqttCreateStaticCredentialsResponse> {
-    return this.ctx.send(OPS[485], [], undefined, body, request);
+  create(body: T.MqttStaticCredentialsCreateBody, request?: RequestOptions): Promise<T.MqttStaticCredentialsCreateResponse> {
+    return this.ctx.send(OPS[488], [], undefined, body, request);
   }
 
   /**
@@ -6367,8 +6701,8 @@ export class MqttResource {
    *
    * Deletes static MQTT credentials and disconnects the client if it is connected.
    */
-  deleteStaticCredentials(id: string, request?: RequestOptions): Promise<T.MqttDeleteStaticCredentialsResponse> {
-    return this.ctx.send(OPS[486], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<T.MqttStaticCredentialsDeleteResponse> {
+    return this.ctx.send(OPS[489], [id], undefined, undefined, request);
   }
 }
 
@@ -6382,7 +6716,7 @@ export class ConnectorsResource {
    * Returns the organization's connectors (edge devices), oldest first, with their last heartbeat and label-printer availability. Used by the app to detect a live connector and whether label printing is possible.
    */
   list(request?: RequestOptions): Promise<T.ConnectorsListResponse> {
-    return this.ctx.send(OPS[487], [], undefined, undefined, request);
+    return this.ctx.send(OPS[490], [], undefined, undefined, request);
   }
 }
 
@@ -6396,7 +6730,7 @@ export class ConnectorResource {
    * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
    */
   getCredentials(query?: T.ConnectorGetCredentialsQuery, request?: RequestOptions): Promise<T.ConnectorGetCredentialsResponse> {
-    return this.ctx.send(OPS[488], [], query, undefined, request);
+    return this.ctx.send(OPS[491], [], query, undefined, request);
   }
 
   /**
@@ -6405,7 +6739,7 @@ export class ConnectorResource {
    * Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
    */
   requestPendingPush(body: T.ConnectorRequestPendingPushBody, request?: RequestOptions): Promise<T.ConnectorRequestPendingPushResponse> {
-    return this.ctx.send(OPS[489], [], undefined, body, request);
+    return this.ctx.send(OPS[492], [], undefined, body, request);
   }
 
   /**
@@ -6413,8 +6747,8 @@ export class ConnectorResource {
    *
    * Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
    */
-  requestResetCache(body: T.ConnectorRequestResetCacheBody, request?: RequestOptions): Promise<T.ConnectorRequestResetCacheResponse> {
-    return this.ctx.send(OPS[490], [], undefined, body, request);
+  resetCache(body: T.ConnectorResetCacheBody, request?: RequestOptions): Promise<T.ConnectorResetCacheResponse> {
+    return this.ctx.send(OPS[493], [], undefined, body, request);
   }
 }
 
@@ -6429,7 +6763,7 @@ export class IdentityDocumentScansResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.IdentityDocumentScansListQuery, request?: RequestOptions): Promise<Page<T.IdentityDocumentScanWithRelations>> {
-    return this.ctx.page(OPS[491], [], query, undefined, request);
+    return this.ctx.page(OPS[494], [], query, undefined, request);
   }
 
   /**
@@ -6439,7 +6773,7 @@ export class IdentityDocumentScansResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.IdentityDocumentScansListQuery, request?: RequestOptions): PageIterator<T.IdentityDocumentScanWithRelations> {
-    return this.ctx.iterate(OPS[491], [], query, undefined, request);
+    return this.ctx.iterate(OPS[494], [], query, undefined, request);
   }
 
   /**
@@ -6448,7 +6782,7 @@ export class IdentityDocumentScansResource {
    * Gets an identity document scan by its ID.
    */
   get(id: string, query?: T.IdentityDocumentScansGetQuery, request?: RequestOptions): Promise<T.IdentityDocumentScanWithRelations> {
-    return this.ctx.send(OPS[492], [id], query, undefined, request);
+    return this.ctx.send(OPS[495], [id], query, undefined, request);
   }
 
   /**
@@ -6457,7 +6791,7 @@ export class IdentityDocumentScansResource {
    * Permanently deletes an identity document scan and its encrypted files from storage.
    */
   delete(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[493], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[496], [id], undefined, undefined, request);
   }
 
   /**
@@ -6465,8 +6799,17 @@ export class IdentityDocumentScansResource {
    *
    * Downloads all decrypted files for an identity document scan as a ZIP archive.
    */
-  downloadFiles(id: string, query?: T.IdentityDocumentScansDownloadFilesQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[494], [id], query, undefined, request);
+  download(id: string, query?: T.IdentityDocumentScansDownloadQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[497], [id], query, undefined, request);
+  }
+
+  /**
+   * Download Identity Document Scan Raster
+   *
+   * Downloads a decrypted raster image: document front, document back, or face portrait.
+   */
+  getRaster(id: string, kind: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[498], [id, kind], undefined, undefined, request);
   }
 
   /**
@@ -6474,8 +6817,8 @@ export class IdentityDocumentScansResource {
    *
    * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
    */
-  downloadPdf(id: string, query?: T.IdentityDocumentScansDownloadPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[495], [id], query, undefined, request);
+  getPdf(id: string, query?: T.IdentityDocumentScansGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[499], [id], query, undefined, request);
   }
 
   /**
@@ -6483,8 +6826,8 @@ export class IdentityDocumentScansResource {
    *
    * Queues the identity document scan PDF for the organization's A4 printer.
    */
-  sendPdfToPrinter(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansSendPdfToPrinterResponse> {
-    return this.ctx.send(OPS[496], [id], undefined, undefined, request);
+  printPdf(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansPrintPdfResponse> {
+    return this.ctx.send(OPS[500], [id], undefined, undefined, request);
   }
 
   /**
@@ -6493,7 +6836,7 @@ export class IdentityDocumentScansResource {
    * Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
    */
   getNameMatchSuggestions(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansGetNameMatchSuggestionsResponse> {
-    return this.ctx.send(OPS[497], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[501], [id], undefined, undefined, request);
   }
 
   /**
@@ -6502,7 +6845,7 @@ export class IdentityDocumentScansResource {
    * Links an identity document scan to an existing customer (primary guest). Clears any contact link.
    */
   assignToCustomer(id: string, body: T.IdentityDocumentScansAssignToCustomerBody, request?: RequestOptions): Promise<T.IdentityDocumentScansAssignToCustomerResponse> {
-    return this.ctx.send(OPS[498], [id], undefined, body, request);
+    return this.ctx.send(OPS[502], [id], undefined, body, request);
   }
 
   /**
@@ -6511,7 +6854,7 @@ export class IdentityDocumentScansResource {
    * Links an identity document scan to an existing contact and sets the scan's customer to that contact's customer.
    */
   assignToContact(id: string, body: T.IdentityDocumentScansAssignToContactBody, request?: RequestOptions): Promise<T.IdentityDocumentScansAssignToContactResponse> {
-    return this.ctx.send(OPS[499], [id], undefined, body, request);
+    return this.ctx.send(OPS[503], [id], undefined, body, request);
   }
 
   /**
@@ -6519,8 +6862,8 @@ export class IdentityDocumentScansResource {
    *
    * Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
    */
-  createCustomerFrom(id: string, request?: RequestOptions): Promise<T.Customer> {
-    return this.ctx.send(OPS[500], [id], undefined, undefined, request);
+  createCustomer(id: string, request?: RequestOptions): Promise<T.Customer> {
+    return this.ctx.send(OPS[504], [id], undefined, undefined, request);
   }
 
   /**
@@ -6528,8 +6871,8 @@ export class IdentityDocumentScansResource {
    *
    * Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.
    */
-  createContactFrom(id: string, body: T.IdentityDocumentScansCreateContactFromBody, request?: RequestOptions): Promise<T.Contact> {
-    return this.ctx.send(OPS[501], [id], undefined, body, request);
+  createContact(id: string, body: T.IdentityDocumentScansCreateContactBody, request?: RequestOptions): Promise<T.Contact> {
+    return this.ctx.send(OPS[505], [id], undefined, body, request);
   }
 
   /**
@@ -6538,21 +6881,7 @@ export class IdentityDocumentScansResource {
    * Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
    */
   unlink(id: string, request?: RequestOptions): Promise<T.IdentityDocumentScansUnlinkResponse> {
-    return this.ctx.send(OPS[502], [id], undefined, undefined, request);
-  }
-}
-
-export class IdentityDocumentScanRasterResource {
-  /** @internal */
-  constructor(private readonly ctx: ClientContext) {}
-
-  /**
-   * Download Identity Document Scan Raster
-   *
-   * Downloads a decrypted raster image: document front, document back, or face portrait.
-   */
-  download(id: string, kind: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[503], [id, kind], undefined, undefined, request);
+    return this.ctx.send(OPS[506], [id], undefined, undefined, request);
   }
 }
 
@@ -6560,31 +6889,21 @@ export class IdentityDocumentReaderResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get certificates(): IdentityDocumentReaderCertificatesResource {
+    return this.ctx.resource("IdentityDocumentReaderResource.certificates", () => new IdentityDocumentReaderCertificatesResource(this.ctx));
+  }
+
+  get webCertificates(): IdentityDocumentReaderWebCertificatesResource {
+    return this.ctx.resource("IdentityDocumentReaderResource.webCertificates", () => new IdentityDocumentReaderWebCertificatesResource(this.ctx));
+  }
+
   /**
    * Get the ID-card reader connection status
    *
    * Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
    */
   getConnection(request?: RequestOptions): Promise<T.IdentityDocumentReaderGetConnectionResponse> {
-    return this.ctx.send(OPS[504], [], undefined, undefined, request);
-  }
-
-  /**
-   * Issue an ID-card reader client certificate
-   *
-   * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
-   */
-  issueCertificate(body: T.IdentityDocumentReaderIssueCertificateBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[505], [], undefined, body, request);
-  }
-
-  /**
-   * Issue an HTTPS certificate for an ID-card reader's web interface
-   *
-   * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
-   */
-  issueWebCertificate(body: T.IdentityDocumentReaderIssueWebCertificateBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[506], [], undefined, body, request);
+    return this.ctx.send(OPS[507], [], undefined, undefined, request);
   }
 
   /**
@@ -6593,7 +6912,35 @@ export class IdentityDocumentReaderResource {
    * Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
    */
   replaceAuthority(request?: RequestOptions): Promise<T.IdentityDocumentReaderReplaceAuthorityResponse> {
-    return this.ctx.send(OPS[507], [], undefined, undefined, request);
+    return this.ctx.send(OPS[508], [], undefined, undefined, request);
+  }
+}
+
+export class IdentityDocumentReaderCertificatesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Issue an ID-card reader client certificate
+   *
+   * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
+   */
+  create(body: T.IdentityDocumentReaderCertificatesCreateBody, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[509], [], undefined, body, request);
+  }
+}
+
+export class IdentityDocumentReaderWebCertificatesResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Issue an HTTPS certificate for an ID-card reader's web interface
+   *
+   * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `<host>.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
+   */
+  create(body: T.IdentityDocumentReaderWebCertificatesCreateBody, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[510], [], undefined, body, request);
   }
 }
 
@@ -6607,8 +6954,8 @@ export class AccessLogsResource {
    * Lists access log entries with filtering, sorting, and pagination
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listEntries(query?: T.AccessLogsListEntriesQuery, request?: RequestOptions): Promise<Page<T.AccessLogEntryWithRelations>> {
-    return this.ctx.page(OPS[508], [], query, undefined, request);
+  page(query?: T.AccessLogsListQuery, request?: RequestOptions): Promise<Page<T.AccessLogEntryWithRelations>> {
+    return this.ctx.page(OPS[511], [], query, undefined, request);
   }
 
   /**
@@ -6617,8 +6964,8 @@ export class AccessLogsResource {
    * Lists access log entries with filtering, sorting, and pagination
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateEntries(query?: T.AccessLogsListEntriesQuery, request?: RequestOptions): PageIterator<T.AccessLogEntryWithRelations> {
-    return this.ctx.iterate(OPS[508], [], query, undefined, request);
+  iterate(query?: T.AccessLogsListQuery, request?: RequestOptions): PageIterator<T.AccessLogEntryWithRelations> {
+    return this.ctx.iterate(OPS[511], [], query, undefined, request);
   }
 
   /**
@@ -6626,8 +6973,8 @@ export class AccessLogsResource {
    *
    * Returns one access log entry by ID, with optional includes
    */
-  getEntry(id: string, query?: T.AccessLogsGetEntryQuery, request?: RequestOptions): Promise<T.AccessLogEntryWithRelations> {
-    return this.ctx.send(OPS[509], [id], query, undefined, request);
+  get(id: string, query?: T.AccessLogsGetQuery, request?: RequestOptions): Promise<T.AccessLogEntryWithRelations> {
+    return this.ctx.send(OPS[512], [id], query, undefined, request);
   }
 
   /**
@@ -6635,8 +6982,8 @@ export class AccessLogsResource {
    *
    * The camera frame at the entry's detection time. Without an offset it returns imageUrl, a short-lived Tillor URL to the stored frame (kept 12 months as a 960 px WebP; NFC/QR entries use their coupled LPR entry's frame); a frame not stored yet is fetched live through the on-site connector and stored first. With offsetSeconds it returns the live recording frame inline as imageDataUrl.
    */
-  getEntryCameraSnapshot(id: string, query?: T.AccessLogsGetEntryCameraSnapshotQuery, request?: RequestOptions): Promise<T.AccessLogsGetEntryCameraSnapshotResponse> {
-    return this.ctx.send(OPS[510], [id], query, undefined, request);
+  getCameraSnapshot(id: string, query?: T.AccessLogsGetCameraSnapshotQuery, request?: RequestOptions): Promise<T.AccessLogsGetCameraSnapshotResponse> {
+    return this.ctx.send(OPS[513], [id], query, undefined, request);
   }
 
   /**
@@ -6644,8 +6991,8 @@ export class AccessLogsResource {
    *
    * Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.
    */
-  readEntryPlateFromRecording(id: string, request?: RequestOptions): Promise<T.AccessLogsReadEntryPlateFromRecordingResponse> {
-    return this.ctx.send(OPS[511], [id], undefined, undefined, request);
+  readPlateFromRecording(id: string, request?: RequestOptions): Promise<T.AccessLogsReadPlateFromRecordingResponse> {
+    return this.ctx.send(OPS[514], [id], undefined, undefined, request);
   }
 
   /**
@@ -6653,8 +7000,8 @@ export class AccessLogsResource {
    *
    * The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.
    */
-  getEntrySecondReading(id: string, request?: RequestOptions): Promise<T.AccessLogsGetEntrySecondReadingResponse> {
-    return this.ctx.send(OPS[512], [id], undefined, undefined, request);
+  getSecondReading(id: string, request?: RequestOptions): Promise<T.AccessLogsGetSecondReadingResponse> {
+    return this.ctx.send(OPS[515], [id], undefined, undefined, request);
   }
 
   /**
@@ -6662,8 +7009,8 @@ export class AccessLogsResource {
    *
    * Generates an XLSX export of all access log entries.
    */
-  generateXlsxExport(body: T.AccessLogsGenerateXlsxExportBody, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[513], [], undefined, body, request);
+  export(body: T.AccessLogsExportBody, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[516], [], undefined, body, request);
   }
 
   /**
@@ -6671,8 +7018,8 @@ export class AccessLogsResource {
    *
    * Generates an XLSX export of access log entries for a specific customer.
    */
-  generateXlsxExportByCustomer(customerId: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[514], [customerId], undefined, undefined, request);
+  exportForCustomer(customerId: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[517], [customerId], undefined, undefined, request);
   }
 }
 
@@ -6686,7 +7033,7 @@ export class AccessPointsResource {
    * Opens an access point by ID
    */
   open(accessPointId: string, request?: RequestOptions): Promise<T.AccessPointsOpenResponse> {
-    return this.ctx.send(OPS[515], [accessPointId], undefined, undefined, request);
+    return this.ctx.send(OPS[518], [accessPointId], undefined, undefined, request);
   }
 
   /**
@@ -6695,7 +7042,7 @@ export class AccessPointsResource {
    * Closes an access point by ID (optional closeConfig required for CONNECTOR)
    */
   close(accessPointId: string, request?: RequestOptions): Promise<T.AccessPointsCloseResponse> {
-    return this.ctx.send(OPS[516], [accessPointId], undefined, undefined, request);
+    return this.ctx.send(OPS[519], [accessPointId], undefined, undefined, request);
   }
 
   /**
@@ -6705,7 +7052,7 @@ export class AccessPointsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessPointsListQuery, request?: RequestOptions): Promise<Page<T.AccessPointWithRelations>> {
-    return this.ctx.page(OPS[517], [], query, undefined, request);
+    return this.ctx.page(OPS[520], [], query, undefined, request);
   }
 
   /**
@@ -6715,7 +7062,7 @@ export class AccessPointsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessPointsListQuery, request?: RequestOptions): PageIterator<T.AccessPointWithRelations> {
-    return this.ctx.iterate(OPS[517], [], query, undefined, request);
+    return this.ctx.iterate(OPS[520], [], query, undefined, request);
   }
 
   /**
@@ -6724,7 +7071,7 @@ export class AccessPointsResource {
    * Creates a new access point
    */
   create(body: T.AccessPointsCreateBody, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[518], [], undefined, body, request);
+    return this.ctx.send(OPS[521], [], undefined, body, request);
   }
 
   /**
@@ -6733,7 +7080,7 @@ export class AccessPointsResource {
    * Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
    */
   getUnifiProtectPlaybackContext(request?: RequestOptions): Promise<T.AccessPointsGetUnifiProtectPlaybackContextResponse> {
-    return this.ctx.send(OPS[519], [], undefined, undefined, request);
+    return this.ctx.send(OPS[522], [], undefined, undefined, request);
   }
 
   /**
@@ -6742,7 +7089,7 @@ export class AccessPointsResource {
    * Gets an access point by its ID with optional includes
    */
   get(id: string, query?: T.AccessPointsGetQuery, request?: RequestOptions): Promise<T.AccessPointWithRelations> {
-    return this.ctx.send(OPS[520], [id], query, undefined, request);
+    return this.ctx.send(OPS[523], [id], query, undefined, request);
   }
 
   /**
@@ -6751,7 +7098,7 @@ export class AccessPointsResource {
    * Updates an access point
    */
   update(id: string, body?: T.AccessPointsUpdateBody, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[521], [id], undefined, body, request);
+    return this.ctx.send(OPS[524], [id], undefined, body, request);
   }
 
   /**
@@ -6760,7 +7107,7 @@ export class AccessPointsResource {
    * Deletes an access point
    */
   delete(id: string, request?: RequestOptions): Promise<T.AccessPoint> {
-    return this.ctx.send(OPS[522], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[525], [id], undefined, undefined, request);
   }
 }
 
@@ -6773,8 +7120,8 @@ export class AccessControllersResource {
    *
    * Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
    */
-  clearApbListOn(body: T.AccessControllersClearApbListOnBody, request?: RequestOptions): Promise<T.AccessControllersClearApbListOnResponse> {
-    return this.ctx.send(OPS[523], [], undefined, body, request);
+  clearApbList(body: T.AccessControllersClearApbListBody, request?: RequestOptions): Promise<T.AccessControllersClearApbListResponse> {
+    return this.ctx.send(OPS[526], [], undefined, body, request);
   }
 
   /**
@@ -6782,7 +7129,7 @@ export class AccessControllersResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessControllersListQuery, request?: RequestOptions): Promise<Page<T.AccessControllerWithRelations>> {
-    return this.ctx.page(OPS[524], [], query, undefined, request);
+    return this.ctx.page(OPS[527], [], query, undefined, request);
   }
 
   /**
@@ -6790,7 +7137,7 @@ export class AccessControllersResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessControllersListQuery, request?: RequestOptions): PageIterator<T.AccessControllerWithRelations> {
-    return this.ctx.iterate(OPS[524], [], query, undefined, request);
+    return this.ctx.iterate(OPS[527], [], query, undefined, request);
   }
 
   /**
@@ -6799,14 +7146,14 @@ export class AccessControllersResource {
    * Creates an access controller (for example a KC80). Optional accessPointLinks attach entrance/exit points.
    */
   create(body: T.AccessControllersCreateBody, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[525], [], undefined, body, request);
+    return this.ctx.send(OPS[528], [], undefined, body, request);
   }
 
   /**
    * Get Access Controller
    */
   get(id: string, query?: T.AccessControllersGetQuery, request?: RequestOptions): Promise<T.AccessControllerWithRelations> {
-    return this.ctx.send(OPS[526], [id], query, undefined, request);
+    return this.ctx.send(OPS[529], [id], query, undefined, request);
   }
 
   /**
@@ -6815,7 +7162,7 @@ export class AccessControllersResource {
    * Deletes an access controller and its access-point links.
    */
   delete(id: string, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[527], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[530], [id], undefined, undefined, request);
   }
 
   /**
@@ -6824,13 +7171,17 @@ export class AccessControllersResource {
    * Updates an access controller. When accessPointLinks is sent, it replaces the existing links.
    */
   update(id: string, body?: T.AccessControllersUpdateBody, request?: RequestOptions): Promise<T.AccessController> {
-    return this.ctx.send(OPS[528], [id], undefined, body, request);
+    return this.ctx.send(OPS[531], [id], undefined, body, request);
   }
 }
 
 export class AccessMethodsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get walletPass(): AccessMethodsWalletPassResource {
+    return this.ctx.resource("AccessMethodsResource.walletPass", () => new AccessMethodsWalletPassResource(this.ctx));
+  }
 
   /**
    * List Access Methods
@@ -6839,7 +7190,7 @@ export class AccessMethodsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessMethodsListQuery, request?: RequestOptions): Promise<Page<T.AccessMethodWithRelations>> {
-    return this.ctx.page(OPS[529], [], query, undefined, request);
+    return this.ctx.page(OPS[532], [], query, undefined, request);
   }
 
   /**
@@ -6849,7 +7200,7 @@ export class AccessMethodsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessMethodsListQuery, request?: RequestOptions): PageIterator<T.AccessMethodWithRelations> {
-    return this.ctx.iterate(OPS[529], [], query, undefined, request);
+    return this.ctx.iterate(OPS[532], [], query, undefined, request);
   }
 
   /**
@@ -6857,8 +7208,8 @@ export class AccessMethodsResource {
    *
    * Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
    */
-  add(body: T.AccessMethodsAddBody, request?: RequestOptions): Promise<T.AccessMethodsAddResponse> {
-    return this.ctx.send(OPS[530], [], undefined, body, request);
+  create(body: T.AccessMethodsCreateBody, request?: RequestOptions): Promise<T.AccessMethodsCreateResponse> {
+    return this.ctx.send(OPS[533], [], undefined, body, request);
   }
 
   /**
@@ -6867,7 +7218,7 @@ export class AccessMethodsResource {
    * Gets an access method by its ID
    */
   get(id: string, query?: T.AccessMethodsGetQuery, request?: RequestOptions): Promise<T.AccessMethodWithRelations> {
-    return this.ctx.send(OPS[531], [id], query, undefined, request);
+    return this.ctx.send(OPS[534], [id], query, undefined, request);
   }
 
   /**
@@ -6876,7 +7227,7 @@ export class AccessMethodsResource {
    * Updates an access method
    */
   update(id: string, body?: T.AccessMethodsUpdateBody, request?: RequestOptions): Promise<T.AccessMethod> {
-    return this.ctx.send(OPS[532], [id], undefined, body, request);
+    return this.ctx.send(OPS[535], [id], undefined, body, request);
   }
 
   /**
@@ -6884,8 +7235,8 @@ export class AccessMethodsResource {
    *
    * Deletes an access method
    */
-  deleteAccessMethod(id: string, request?: RequestOptions): Promise<void> {
-    return this.ctx.send(OPS[533], [id], undefined, undefined, request);
+  delete(id: string, request?: RequestOptions): Promise<void> {
+    return this.ctx.send(OPS[536], [id], undefined, undefined, request);
   }
 
   /**
@@ -6894,7 +7245,7 @@ export class AccessMethodsResource {
    * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
    */
   listUnusedNfcTags(query?: T.AccessMethodsListUnusedNfcTagsQuery, request?: RequestOptions): Promise<T.AccessMethodsListUnusedNfcTagsResponse> {
-    return this.ctx.send(OPS[534], [], query, undefined, request);
+    return this.ctx.send(OPS[537], [], query, undefined, request);
   }
 
   /**
@@ -6902,8 +7253,8 @@ export class AccessMethodsResource {
    *
    * Deletes multiple access methods by id (maximum 100)
    */
-  deleteAccessMethods(body: T.AccessMethodsDeleteAccessMethodsBody, request?: RequestOptions): Promise<T.AccessMethodsDeleteAccessMethodsResponse> {
-    return this.ctx.send(OPS[535], [], undefined, body, request);
+  deleteMany(body: T.AccessMethodsDeleteManyBody, request?: RequestOptions): Promise<T.AccessMethodsDeleteManyResponse> {
+    return this.ctx.send(OPS[538], [], undefined, body, request);
   }
 
   /**
@@ -6912,7 +7263,7 @@ export class AccessMethodsResource {
    * Returns base64 PNG of the QR code for a QR_CODE access method
    */
   getQrCodeImage(id: string, request?: RequestOptions): Promise<T.AccessMethodsGetQrCodeImageResponse> {
-    return this.ctx.send(OPS[536], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[539], [id], undefined, undefined, request);
   }
 
   /**
@@ -6920,8 +7271,8 @@ export class AccessMethodsResource {
    *
    * Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.
    */
-  sendQrNotification(id: string, body?: T.AccessMethodsSendQrNotificationBody, request?: RequestOptions): Promise<T.AccessMethodsSendQrNotificationResponse> {
-    return this.ctx.send(OPS[537], [id], undefined, body, request);
+  sendNotification(id: string, body?: T.AccessMethodsSendNotificationBody, request?: RequestOptions): Promise<T.AccessMethodsSendNotificationResponse> {
+    return this.ctx.send(OPS[540], [id], undefined, body, request);
   }
 
   /**
@@ -6930,7 +7281,7 @@ export class AccessMethodsResource {
    * Queues a QR code for printing as a thermal entrance ticket
    */
   printQrCodeLabel(id: string, request?: RequestOptions): Promise<T.AccessMethodsPrintQrCodeLabelResponse> {
-    return this.ctx.send(OPS[538], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[541], [id], undefined, undefined, request);
   }
 
   /**
@@ -6938,8 +7289,8 @@ export class AccessMethodsResource {
    *
    * For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
    */
-  syncWithConnector(id: string, request?: RequestOptions): Promise<T.AccessMethodsSyncWithConnectorResponse> {
-    return this.ctx.send(OPS[539], [id], undefined, undefined, request);
+  sync(id: string, request?: RequestOptions): Promise<T.AccessMethodsSyncResponse> {
+    return this.ctx.send(OPS[542], [id], undefined, undefined, request);
   }
 
   /**
@@ -6948,7 +7299,49 @@ export class AccessMethodsResource {
    * Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
    */
   importFromAccessExport(body: T.AccessMethodsImportFromAccessExportBody, request?: RequestOptions): Promise<T.AccessMethodsImportFromAccessExportResponse> {
-    return this.ctx.send(OPS[540], [], undefined, body, request);
+    return this.ctx.send(OPS[543], [], undefined, body, request);
+  }
+
+  /**
+   * Generate personal access URL
+   *
+   * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
+   */
+  createPersonalUrl(id: string, request?: RequestOptions): Promise<T.AccessMethodsCreatePersonalUrlResponse> {
+    return this.ctx.send(OPS[544], [id], undefined, undefined, request);
+  }
+}
+
+export class AccessMethodsWalletPassResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Download QR Apple Wallet pass
+   *
+   * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
+   */
+  getApple(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[545], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Save QR pass to Google Wallet (staff)
+   *
+   * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
+   * @returns The URL the API redirects to, to open in a browser. It is not fetched.
+   */
+  getGoogleUrl(id: string, request?: RequestOptions): Promise<string> {
+    return this.ctx.send(OPS[546], [id], undefined, undefined, request);
+  }
+
+  /**
+   * Force sync QR wallet passes
+   *
+   * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
+   */
+  sync(id: string, request?: RequestOptions): Promise<T.AccessMethodsWalletPassSyncResponse> {
+    return this.ctx.send(OPS[547], [id], undefined, undefined, request);
   }
 }
 
@@ -6963,7 +7356,7 @@ export class AccessPointStateEventsResource {
    * @returns One page; `nextPage()` fetches the next one.
    */
   page(query?: T.AccessPointStateEventsListQuery, request?: RequestOptions): Promise<Page<T.AccessPointStateEventsListItem>> {
-    return this.ctx.page(OPS[541], [], query, undefined, request);
+    return this.ctx.page(OPS[548], [], query, undefined, request);
   }
 
   /**
@@ -6973,7 +7366,7 @@ export class AccessPointStateEventsResource {
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
   iterate(query?: T.AccessPointStateEventsListQuery, request?: RequestOptions): PageIterator<T.AccessPointStateEventsListItem> {
-    return this.ctx.iterate(OPS[541], [], query, undefined, request);
+    return this.ctx.iterate(OPS[548], [], query, undefined, request);
   }
 }
 
@@ -6981,59 +7374,17 @@ export class WalletPassResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get guest(): WalletPassGuestResource {
+    return this.ctx.resource("WalletPassResource.guest", () => new WalletPassGuestResource(this.ctx));
+  }
+
   /**
    * Wallet pass availability
    *
    * Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
    */
   getStatus(request?: RequestOptions): Promise<T.WalletPassGetStatusResponse> {
-    return this.ctx.send(OPS[542], [], undefined, undefined, request);
-  }
-
-  /**
-   * Download QR Apple Wallet pass
-   *
-   * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
-   */
-  downloadAccessMethod(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[543], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Save QR pass to Google Wallet (staff)
-   *
-   * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
-   * @returns The URL the API redirects to, to open in a browser. It is not fetched.
-   */
-  downloadAccessMethodGoogle(id: string, request?: RequestOptions): Promise<string> {
-    return this.ctx.send(OPS[544], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Force sync QR wallet passes
-   *
-   * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
-   */
-  forceSyncAccessMethod(id: string, request?: RequestOptions): Promise<T.WalletPassForceSyncAccessMethodResponse> {
-    return this.ctx.send(OPS[545], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Generate personal access URL
-   *
-   * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
-   */
-  generateAccessMethodPersonalUrl(id: string, request?: RequestOptions): Promise<T.WalletPassGenerateAccessMethodPersonalUrlResponse> {
-    return this.ctx.send(OPS[546], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Apple Wallet pass installed (public link)
-   *
-   * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
-   */
-  getPublicAccessMethodInstalled(id: string, query: T.WalletPassGetPublicAccessMethodInstalledQuery, request?: RequestOptions): Promise<T.WalletPassGetPublicAccessMethodInstalledResponse> {
-    return this.ctx.send(OPS[547], [id], query, undefined, request);
+    return this.ctx.send(OPS[549], [], undefined, undefined, request);
   }
 
   /**
@@ -7042,7 +7393,7 @@ export class WalletPassResource {
    * Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
    */
   getGoogleBrandingLogo(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[548], [], undefined, undefined, request);
+    return this.ctx.send(OPS[550], [], undefined, undefined, request);
   }
 
   /**
@@ -7051,7 +7402,7 @@ export class WalletPassResource {
    * Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
    */
   getGoogleBrandingHero(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[549], [], undefined, undefined, request);
+    return this.ctx.send(OPS[551], [], undefined, undefined, request);
   }
 
   /**
@@ -7060,7 +7411,21 @@ export class WalletPassResource {
    * Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
    */
   getGoogleWalletNfcTagPassBrandingHero(request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[550], [], undefined, undefined, request);
+    return this.ctx.send(OPS[552], [], undefined, undefined, request);
+  }
+}
+
+export class WalletPassGuestResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Apple Wallet pass installed (public link)
+   *
+   * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
+   */
+  getAccessMethodInstalled(id: string, query: T.WalletPassGuestGetAccessMethodInstalledQuery, request?: RequestOptions): Promise<T.WalletPassGuestGetAccessMethodInstalledResponse> {
+    return this.ctx.send(OPS[553], [id], query, undefined, request);
   }
 
   /**
@@ -7068,8 +7433,8 @@ export class WalletPassResource {
    *
    * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
    */
-  downloadAccessMethodPublic(id: string, query: T.WalletPassDownloadAccessMethodPublicQuery, request?: RequestOptions): Promise<ArrayBuffer> {
-    return this.ctx.send(OPS[551], [id], query, undefined, request);
+  getAccessMethod(id: string, query: T.WalletPassGuestGetAccessMethodQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+    return this.ctx.send(OPS[554], [id], query, undefined, request);
   }
 
   /**
@@ -7078,35 +7443,8 @@ export class WalletPassResource {
    * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
    * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
-  downloadAccessMethodGooglePublic(id: string, query: T.WalletPassDownloadAccessMethodGooglePublicQuery, request?: RequestOptions): Promise<string> {
-    return this.ctx.send(OPS[552], [id], query, undefined, request);
-  }
-
-  /**
-   * Virtual NFC tag wallet availability
-   *
-   * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
-   */
-  getNfcTagStatus(request?: RequestOptions): Promise<T.WalletPassGetNfcTagStatusResponse> {
-    return this.ctx.send(OPS[553], [], undefined, undefined, request);
-  }
-
-  /**
-   * Share links of a virtual NFC tag
-   *
-   * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
-   */
-  getNfcTagLinks(id: string, request?: RequestOptions): Promise<T.WalletPassGetNfcTagLinksResponse> {
-    return this.ctx.send(OPS[554], [id], undefined, undefined, request);
-  }
-
-  /**
-   * Wallet activity of a virtual NFC tag
-   *
-   * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
-   */
-  getNfcTagWalletActivity(id: string, request?: RequestOptions): Promise<T.WalletPassGetNfcTagWalletActivityResponse> {
-    return this.ctx.send(OPS[555], [id], undefined, undefined, request);
+  getAccessMethodGoogleUrl(id: string, query: T.WalletPassGuestGetAccessMethodGoogleUrlQuery, request?: RequestOptions): Promise<string> {
+    return this.ctx.send(OPS[555], [id], query, undefined, request);
   }
 
   /**
@@ -7114,7 +7452,7 @@ export class WalletPassResource {
    *
    * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
    */
-  downloadNfcTagPublic(id: string, query: T.WalletPassDownloadNfcTagPublicQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  getNfcTag(id: string, query: T.WalletPassGuestGetNfcTagQuery, request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[556], [id], query, undefined, request);
   }
 
@@ -7124,7 +7462,7 @@ export class WalletPassResource {
    * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
    * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
-  saveNfcTagGooglePublic(id: string, query: T.WalletPassSaveNfcTagGooglePublicQuery, request?: RequestOptions): Promise<string> {
+  getNfcTagGoogleUrl(id: string, query: T.WalletPassGuestGetNfcTagGoogleUrlQuery, request?: RequestOptions): Promise<string> {
     return this.ctx.send(OPS[557], [id], query, undefined, request);
   }
 }
@@ -7137,7 +7475,7 @@ export class AccessOperationsResource {
    * List Access Method Operations
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listAccessMethodOperations(query?: T.AccessOperationsListAccessMethodOperationsQuery, request?: RequestOptions): Promise<Page<T.AccessMethodOperationWithRelations>> {
+  page(query?: T.AccessOperationsListQuery, request?: RequestOptions): Promise<Page<T.AccessMethodOperationWithRelations>> {
     return this.ctx.page(OPS[558], [], query, undefined, request);
   }
 
@@ -7145,14 +7483,14 @@ export class AccessOperationsResource {
    * List Access Method Operations
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateAccessMethodOperations(query?: T.AccessOperationsListAccessMethodOperationsQuery, request?: RequestOptions): PageIterator<T.AccessMethodOperationWithRelations> {
+  iterate(query?: T.AccessOperationsListQuery, request?: RequestOptions): PageIterator<T.AccessMethodOperationWithRelations> {
     return this.ctx.iterate(OPS[558], [], query, undefined, request);
   }
 
   /**
    * Get Access Method Operation
    */
-  getAccessMethodOperation(id: string, query?: T.AccessOperationsGetAccessMethodOperationQuery, request?: RequestOptions): Promise<T.AccessMethodOperationWithRelations> {
+  get(id: string, query?: T.AccessOperationsGetQuery, request?: RequestOptions): Promise<T.AccessMethodOperationWithRelations> {
     return this.ctx.send(OPS[559], [id], query, undefined, request);
   }
 }
@@ -7201,7 +7539,7 @@ export class AuditResource {
    * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listLogs(query?: T.AuditListLogsQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
+  page(query?: T.AuditListQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
     return this.ctx.page(OPS[562], [], query, undefined, request);
   }
 
@@ -7211,7 +7549,7 @@ export class AuditResource {
    * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateLogs(query?: T.AuditListLogsQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
+  iterate(query?: T.AuditListQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
     return this.ctx.iterate(OPS[562], [], query, undefined, request);
   }
 
@@ -7220,7 +7558,7 @@ export class AuditResource {
    *
    * Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
    */
-  exportLogs(query: T.AuditExportLogsQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  export(query: T.AuditExportQuery, request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[563], [], query, undefined, request);
   }
 
@@ -7229,7 +7567,7 @@ export class AuditResource {
    *
    * Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.
    */
-  getLogIntegrity(request?: RequestOptions): Promise<T.AuditGetLogIntegrityResponse> {
+  getIntegrity(request?: RequestOptions): Promise<T.AuditGetIntegrityResponse> {
     return this.ctx.send(OPS[564], [], undefined, undefined, request);
   }
 
@@ -7238,7 +7576,7 @@ export class AuditResource {
    *
    * Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.
    */
-  getLogEntryIntegrity(auditLogId: string, request?: RequestOptions): Promise<T.AuditGetLogEntryIntegrityResponse> {
+  getEntryIntegrity(auditLogId: string, request?: RequestOptions): Promise<T.AuditGetEntryIntegrityResponse> {
     return this.ctx.send(OPS[565], [auditLogId], undefined, undefined, request);
   }
 
@@ -7247,7 +7585,7 @@ export class AuditResource {
    *
    * Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
    */
-  getLog(id: string, query?: T.AuditGetLogQuery, request?: RequestOptions): Promise<T.EventLogWithRelations> {
+  get(id: string, query?: T.AuditGetQuery, request?: RequestOptions): Promise<T.EventLogWithRelations> {
     return this.ctx.send(OPS[566], [id], query, undefined, request);
   }
 }
@@ -7262,7 +7600,7 @@ export class CustomerEventsResource {
    * Lists audit logs for a customer with filtering, sorting, and pagination.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listAuditLogs(customerId: string, query?: T.CustomerEventsListAuditLogsQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
+  page(customerId: string, query?: T.CustomerEventsListQuery, request?: RequestOptions): Promise<Page<T.EventLogWithRelations>> {
     return this.ctx.page(OPS[567], [customerId], query, undefined, request);
   }
 
@@ -7272,7 +7610,7 @@ export class CustomerEventsResource {
    * Lists audit logs for a customer with filtering, sorting, and pagination.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateAuditLogs(customerId: string, query?: T.CustomerEventsListAuditLogsQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
+  iterate(customerId: string, query?: T.CustomerEventsListQuery, request?: RequestOptions): PageIterator<T.EventLogWithRelations> {
     return this.ctx.iterate(OPS[567], [customerId], query, undefined, request);
   }
 }
@@ -7342,7 +7680,7 @@ export class AttachmentsResource {
    *
    * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
    */
-  addLink(body: T.AttachmentsAddLinkBody, request?: RequestOptions): Promise<T.AttachmentsAddLinkResponse> {
+  createLink(body: T.AttachmentsCreateLinkBody, request?: RequestOptions): Promise<T.AttachmentsCreateLinkResponse> {
     return this.ctx.send(OPS[573], [], undefined, body, request);
   }
 
@@ -7448,7 +7786,7 @@ export class CommentsResource {
    *
    * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
    */
-  exportPdf(query?: T.CommentsExportPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  getPdf(query?: T.CommentsGetPdfQuery, request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[583], [], query, undefined, request);
   }
 
@@ -7536,7 +7874,7 @@ export class PaymentReportsResource {
    *
    * Sends the payment report PDF to a printer.
    */
-  sendToPrinter(id: string, request?: RequestOptions): Promise<T.PaymentReportsSendToPrinterResponse> {
+  print(id: string, request?: RequestOptions): Promise<T.PaymentReportsPrintResponse> {
     return this.ctx.send(OPS[591], [id], undefined, undefined, request);
   }
 
@@ -7545,7 +7883,7 @@ export class PaymentReportsResource {
    *
    * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
    */
-  export(id: string, request?: RequestOptions): Promise<T.PaymentReportsExportResponse> {
+  exportToAccounting(id: string, request?: RequestOptions): Promise<T.PaymentReportsExportToAccountingResponse> {
     return this.ctx.send(OPS[592], [id], undefined, undefined, request);
   }
 
@@ -7554,7 +7892,7 @@ export class PaymentReportsResource {
    *
    * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
    */
-  downloadMonthlyExport(query: T.PaymentReportsDownloadMonthlyExportQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  getMonthlyExport(query: T.PaymentReportsGetMonthlyExportQuery, request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[593], [], query, undefined, request);
   }
 
@@ -7571,6 +7909,10 @@ export class PaymentReportsResource {
 export class PaymentGroupsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
+
+  get payments(): PaymentGroupsPaymentsResource {
+    return this.ctx.resource("PaymentGroupsResource.payments", () => new PaymentGroupsPaymentsResource(this.ctx));
+  }
 
   /**
    * List Payment Groups
@@ -7629,30 +7971,12 @@ export class PaymentGroupsResource {
   }
 
   /**
-   * Add Payments to Payment Group
-   *
-   * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
-   */
-  addPaymentsToGroup(id: string, body: T.PaymentGroupsAddPaymentsToGroupBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[600], [id], undefined, body, request);
-  }
-
-  /**
-   * Remove Payments from Payment Group
-   *
-   * Unlinks one or more payments from an OPEN payment group.
-   */
-  removePaymentsFromGroup(id: string, body: T.PaymentGroupsRemovePaymentsFromGroupBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[601], [id], undefined, body, request);
-  }
-
-  /**
    * Assign Payment Group to Invoice
    *
    * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
    */
-  assignGroupToInvoice(id: string, body: T.PaymentGroupsAssignGroupToInvoiceBody, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[602], [id], undefined, body, request);
+  assignToInvoice(id: string, body: T.PaymentGroupsAssignToInvoiceBody, request?: RequestOptions): Promise<T.PaymentGroup> {
+    return this.ctx.send(OPS[600], [id], undefined, body, request);
   }
 
   /**
@@ -7660,8 +7984,8 @@ export class PaymentGroupsResource {
    *
    * Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
    */
-  unassignGroupFromInvoice(id: string, request?: RequestOptions): Promise<T.PaymentGroup> {
-    return this.ctx.send(OPS[603], [id], undefined, undefined, request);
+  unassignFromInvoice(id: string, request?: RequestOptions): Promise<T.PaymentGroup> {
+    return this.ctx.send(OPS[601], [id], undefined, undefined, request);
   }
 
   /**
@@ -7670,7 +7994,30 @@ export class PaymentGroupsResource {
    * Loads all Tillor payments in the payment group by `id`, then refreshes each from the backing provider where supported (Mollie webhook-equivalent pathway). Non-applicable payments are skipped; failures are aggregated without stopping the remainder.
    */
   syncPayments(id: string, request?: RequestOptions): Promise<T.PaymentGroupsSyncPaymentsResponse> {
-    return this.ctx.send(OPS[604], [id], undefined, undefined, request);
+    return this.ctx.send(OPS[602], [id], undefined, undefined, request);
+  }
+}
+
+export class PaymentGroupsPaymentsResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
+
+  /**
+   * Add Payments to Payment Group
+   *
+   * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
+   */
+  add(id: string, body: T.PaymentGroupsPaymentsAddBody, request?: RequestOptions): Promise<T.PaymentGroup> {
+    return this.ctx.send(OPS[603], [id], undefined, body, request);
+  }
+
+  /**
+   * Remove Payments from Payment Group
+   *
+   * Unlinks one or more payments from an OPEN payment group.
+   */
+  remove(id: string, body: T.PaymentGroupsPaymentsRemoveBody, request?: RequestOptions): Promise<T.PaymentGroup> {
+    return this.ctx.send(OPS[604], [id], undefined, body, request);
   }
 }
 
@@ -7845,7 +8192,7 @@ export class AutomationsResource {
    *
    * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
    */
-  searchTestRecords(query: T.AutomationsSearchTestRecordsQuery, request?: RequestOptions): Promise<T.AutomationsSearchTestRecordsResponse> {
+  listTestRecords(query: T.AutomationsListTestRecordsQuery, request?: RequestOptions): Promise<T.AutomationsListTestRecordsResponse> {
     return this.ctx.send(OPS[620], [], query, undefined, request);
   }
 
@@ -7954,7 +8301,7 @@ export class PrintQueueResource {
    * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listJobs(query?: T.PrintQueueListJobsQuery, request?: RequestOptions): Promise<Page<T.PrintQueueJobWithRelations>> {
+  page(query?: T.PrintQueueListQuery, request?: RequestOptions): Promise<Page<T.PrintQueueJobWithRelations>> {
     return this.ctx.page(OPS[628], [], query, undefined, request);
   }
 
@@ -7964,7 +8311,7 @@ export class PrintQueueResource {
    * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateJobs(query?: T.PrintQueueListJobsQuery, request?: RequestOptions): PageIterator<T.PrintQueueJobWithRelations> {
+  iterate(query?: T.PrintQueueListQuery, request?: RequestOptions): PageIterator<T.PrintQueueJobWithRelations> {
     return this.ctx.iterate(OPS[628], [], query, undefined, request);
   }
 
@@ -7991,7 +8338,7 @@ export class PrintQueueResource {
    *
    * Retrieves a print queue job by its ID.
    */
-  getJob(id: string, query?: T.PrintQueueGetJobQuery, request?: RequestOptions): Promise<T.PrintQueueJobWithRelations> {
+  get(id: string, query?: T.PrintQueueGetQuery, request?: RequestOptions): Promise<T.PrintQueueJobWithRelations> {
     return this.ctx.send(OPS[631], [id], query, undefined, request);
   }
 
@@ -8000,7 +8347,7 @@ export class PrintQueueResource {
    *
    * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
    */
-  retryJob(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancelPrintQueueJob> {
+  retry(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancel> {
     return this.ctx.send(OPS[632], [id], undefined, undefined, request);
   }
 
@@ -8009,7 +8356,7 @@ export class PrintQueueResource {
    *
    * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
    */
-  cancelJob(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancelPrintQueueJob> {
+  cancel(id: string, request?: RequestOptions): Promise<T.PrintQueueJobWithRelationsForCancel> {
     return this.ctx.send(OPS[633], [id], undefined, undefined, request);
   }
 
@@ -8055,12 +8402,16 @@ export class OrganizationSettingsResource {
   /** @internal */
   constructor(private readonly ctx: ClientContext) {}
 
+  get walletPassBackground(): OrganizationSettingsWalletPassBackgroundResource {
+    return this.ctx.resource("OrganizationSettingsResource.walletPassBackground", () => new OrganizationSettingsWalletPassBackgroundResource(this.ctx));
+  }
+
   /**
    * Get organization settings
    *
    * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
    */
-  get(request?: RequestOptions): Promise<T.GetOrganizationSettings> {
+  get(request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
     return this.ctx.send(OPS[638], [], undefined, undefined, request);
   }
 
@@ -8069,7 +8420,7 @@ export class OrganizationSettingsResource {
    *
    * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
    */
-  update(body: T.OrganizationSettingsUpdateBody, request?: RequestOptions): Promise<T.GetOrganizationSettings> {
+  update(body: T.OrganizationSettingsUpdateBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
     return this.ctx.send(OPS[639], [], undefined, body, request);
   }
 
@@ -8078,7 +8429,7 @@ export class OrganizationSettingsResource {
    *
    * Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.
    */
-  getOrganizationFeatureFlags(request?: RequestOptions): Promise<T.OrganizationSettingsGetOrganizationFeatureFlagsResponse> {
+  getFeatureFlags(request?: RequestOptions): Promise<T.OrganizationSettingsGetFeatureFlagsResponse> {
     return this.ctx.send(OPS[640], [], undefined, undefined, request);
   }
 
@@ -8117,13 +8468,18 @@ export class OrganizationSettingsResource {
   getOpeningHoursOverview(query?: T.OrganizationSettingsGetOpeningHoursOverviewQuery, request?: RequestOptions): Promise<T.OrganizationSettingsGetOpeningHoursOverviewResponse> {
     return this.ctx.send(OPS[644], [], query, undefined, request);
   }
+}
+
+export class OrganizationSettingsWalletPassBackgroundResource {
+  /** @internal */
+  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Wallet pass background status
    *
    * Returns whether a custom Apple Wallet Poster Generic background is configured.
    */
-  getWalletPassBackgroundStatus(request?: RequestOptions): Promise<T.OrganizationSettingsGetWalletPassBackgroundStatusResponse> {
+  get(request?: RequestOptions): Promise<T.OrganizationSettingsWalletPassBackgroundGetResponse> {
     return this.ctx.send(OPS[645], [], undefined, undefined, request);
   }
 
@@ -8132,7 +8488,7 @@ export class OrganizationSettingsResource {
    *
    * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× @3x master before storage.
    */
-  uploadWalletPassBackground(body: T.OrganizationSettingsUploadWalletPassBackgroundBody, request?: RequestOptions): Promise<T.GetOrganizationSettings> {
+  upload(body: T.OrganizationSettingsWalletPassBackgroundUploadBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
     return this.ctx.send(OPS[646], [], undefined, body, request);
   }
 
@@ -8141,7 +8497,7 @@ export class OrganizationSettingsResource {
    *
    * Removes the custom Apple Wallet background and restores the default gradient.
    */
-  removeWalletPassBackground(body: T.OrganizationSettingsRemoveWalletPassBackgroundBody, request?: RequestOptions): Promise<T.GetOrganizationSettings> {
+  delete(body: T.OrganizationSettingsWalletPassBackgroundDeleteBody, request?: RequestOptions): Promise<T.DeleteWalletPassBackground> {
     return this.ctx.send(OPS[647], [], undefined, body, request);
   }
 
@@ -8150,7 +8506,7 @@ export class OrganizationSettingsResource {
    *
    * Returns the uploaded Apple Wallet background image for settings preview.
    */
-  getWalletPassBackgroundPreview(request?: RequestOptions): Promise<ArrayBuffer> {
+  getPreview(request?: RequestOptions): Promise<ArrayBuffer> {
     return this.ctx.send(OPS[648], [], undefined, undefined, request);
   }
 }
@@ -8164,7 +8520,7 @@ export class AdmisolResource {
    *
    * Retrieves a list of open customer documents (invoices) from Admisol.
    */
-  custOpenDocs(request?: RequestOptions): Promise<T.AdmisolCustOpenDocsResponse> {
+  listCustomerOpenDocuments(request?: RequestOptions): Promise<T.AdmisolListCustomerOpenDocumentsResponse> {
     return this.ctx.send(OPS[649], [], undefined, undefined, request);
   }
 }
@@ -8179,7 +8535,7 @@ export class NotificationsResource {
    * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listDeliveries(query?: T.NotificationsListDeliveriesQuery, request?: RequestOptions): Promise<Page<T.NotificationDeliveryWithRelations>> {
+  page(query?: T.NotificationsListQuery, request?: RequestOptions): Promise<Page<T.NotificationDeliveryWithRelations>> {
     return this.ctx.page(OPS[650], [], query, undefined, request);
   }
 
@@ -8189,7 +8545,7 @@ export class NotificationsResource {
    * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateDeliveries(query?: T.NotificationsListDeliveriesQuery, request?: RequestOptions): PageIterator<T.NotificationDeliveryWithRelations> {
+  iterate(query?: T.NotificationsListQuery, request?: RequestOptions): PageIterator<T.NotificationDeliveryWithRelations> {
     return this.ctx.iterate(OPS[650], [], query, undefined, request);
   }
 
@@ -8198,7 +8554,7 @@ export class NotificationsResource {
    *
    * Retrieves a notification delivery by its ID. Use include for relations.
    */
-  getDelivery(id: string, query?: T.NotificationsGetDeliveryQuery, request?: RequestOptions): Promise<T.NotificationDeliveryWithRelations> {
+  get(id: string, query?: T.NotificationsGetQuery, request?: RequestOptions): Promise<T.NotificationDeliveryWithRelations> {
     return this.ctx.send(OPS[651], [id], query, undefined, request);
   }
 
@@ -8240,7 +8596,7 @@ export class NotificationInboxResource {
    * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
    * @returns One page; `nextPage()` fetches the next one.
    */
-  listItems(query?: T.NotificationInboxListItemsQuery, request?: RequestOptions): Promise<Page<T.NotificationInboxListItemsItem>> {
+  page(query?: T.NotificationInboxListQuery, request?: RequestOptions): Promise<Page<T.NotificationInboxListItem>> {
     return this.ctx.page(OPS[655], [], query, undefined, request);
   }
 
@@ -8250,7 +8606,7 @@ export class NotificationInboxResource {
    * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
    * @returns Every item over all pages, fetched page by page as you iterate.
    */
-  iterateItems(query?: T.NotificationInboxListItemsQuery, request?: RequestOptions): PageIterator<T.NotificationInboxListItemsItem> {
+  iterate(query?: T.NotificationInboxListQuery, request?: RequestOptions): PageIterator<T.NotificationInboxListItem> {
     return this.ctx.iterate(OPS[655], [], query, undefined, request);
   }
 
@@ -8268,7 +8624,7 @@ export class NotificationInboxResource {
    *
    * Retrieves one notification sent to the caller, with the email that was sent for it when there is one.
    */
-  getItem(id: string, request?: RequestOptions): Promise<T.NotificationInboxGetItemResponse> {
+  get(id: string, request?: RequestOptions): Promise<T.NotificationInboxGetResponse> {
     return this.ctx.send(OPS[657], [id], undefined, undefined, request);
   }
 
@@ -8277,7 +8633,7 @@ export class NotificationInboxResource {
    *
    * Marks the given notifications of the caller as read, or every unread one when ids is null.
    */
-  markItemsRead(body: T.NotificationInboxMarkItemsReadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkItemsReadResponse> {
+  markRead(body: T.NotificationInboxMarkReadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkReadResponse> {
     return this.ctx.send(OPS[658], [], undefined, body, request);
   }
 
@@ -8286,7 +8642,7 @@ export class NotificationInboxResource {
    *
    * Marks the given notifications of the caller as unread again.
    */
-  markItemsUnread(body: T.NotificationInboxMarkItemsUnreadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkItemsUnreadResponse> {
+  markUnread(body: T.NotificationInboxMarkUnreadBody, request?: RequestOptions): Promise<T.NotificationInboxMarkUnreadResponse> {
     return this.ctx.send(OPS[659], [], undefined, body, request);
   }
 }
@@ -8323,18 +8679,13 @@ export class EmailNotificationDeliveriesResource {
   get(id: string, query?: T.EmailNotificationDeliveriesGetQuery, request?: RequestOptions): Promise<T.EmailNotificationDeliveryWithNotificationDelivery> {
     return this.ctx.send(OPS[661], [id], query, undefined, request);
   }
-}
-
-export class EmailNotificationDeliveryAttachmentsResource {
-  /** @internal */
-  constructor(private readonly ctx: ClientContext) {}
 
   /**
    * Get Email Notification Delivery Attachment URL
    *
    * Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
    */
-  getUrl(id: string, index: string, request?: RequestOptions): Promise<T.EmailNotificationDeliveryAttachmentsGetUrlResponse> {
+  getAttachmentUrl(id: string, index: string, request?: RequestOptions): Promise<T.EmailNotificationDeliveriesGetAttachmentUrlResponse> {
     return this.ctx.send(OPS[662], [id, index], undefined, undefined, request);
   }
 }

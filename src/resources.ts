@@ -549,7 +549,7 @@ const OPS: readonly OperationMeta[] = [
   { key: "accessPointStateEvents.list", method: "GET", path: "/orgs/{organizationId}/access-point-state-events", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","state","createdAt","accessPointId","source","metadata"], body: null, response: "json", idempotent: true },
   { key: "walletPass.getStatus", method: "GET", path: "/orgs/{organizationId}/wallet-pass/status", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "walletPass.downloadAccessMethod", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.downloadAccessMethodGoogle", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "binary", idempotent: true },
+  { key: "walletPass.downloadAccessMethodGoogle", method: "GET", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "location", idempotent: true },
   { key: "walletPass.forceSyncAccessMethod", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/sync", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "walletPass.generateAccessMethodPersonalUrl", method: "POST", path: "/orgs/{organizationId}/wallet-pass/access-methods/{id}/personal-url", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: false },
   { key: "walletPass.getPublicAccessMethodInstalled", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/installed", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "json", idempotent: true },
@@ -557,12 +557,12 @@ const OPS: readonly OperationMeta[] = [
   { key: "walletPass.getGoogleBrandingHero", method: "GET", path: "/orgs/{organizationId}/wallet-pass/branding/hero.png", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
   { key: "walletPass.getGoogleWalletNfcTagPassBrandingHero", method: "GET", path: "/orgs/{organizationId}/wallet-pass/branding/nfc-tag-hero.png", orgScoped: true, pathParams: [], query: [], body: null, response: "binary", idempotent: true },
   { key: "walletPass.downloadAccessMethodPublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.downloadAccessMethodGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
+  { key: "walletPass.downloadAccessMethodGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/access-methods/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
   { key: "walletPass.getNfcTagStatus", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/status", orgScoped: true, pathParams: [], query: [], body: null, response: "json", idempotent: true },
   { key: "walletPass.getNfcTagLinks", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/links", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "walletPass.getNfcTagWalletActivity", method: "GET", path: "/orgs/{organizationId}/wallet-pass/nfc-tags/{id}/activity", orgScoped: true, pathParams: ["id"], query: [], body: null, response: "json", idempotent: true },
   { key: "walletPass.downloadNfcTagPublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
-  { key: "walletPass.saveNfcTagGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "binary", idempotent: true },
+  { key: "walletPass.saveNfcTagGooglePublic", method: "GET", path: "/orgs/{organizationId}/wallet-pass/public/nfc-tags/{id}/google", orgScoped: true, pathParams: ["id"], query: ["v"], body: null, response: "location", idempotent: true },
   { key: "accessOperations.listAccessMethodOperations", method: "GET", path: "/orgs/{organizationId}/access-operations", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","accessControllerId","accessMethodId","targetCustomerId","triggeredById","action","status","targetAccessMethodType","targetPeriodFrom","targetPeriodTo","claimedAt","executedAt","createdAt","updatedAt","targetAccessMethodValue","commands","responses","hasAccessController","hasNoAccessController","hasAccessMethod","hasNoAccessMethod","hasTargetCustomer","hasNoTargetCustomer","hasTriggeredBy","hasNoTriggeredBy","search"], body: null, response: "json", idempotent: true },
   { key: "accessOperations.getAccessMethodOperation", method: "GET", path: "/orgs/{organizationId}/access-operations/{id}", orgScoped: true, pathParams: ["id"], query: ["include"], body: null, response: "json", idempotent: true },
   { key: "vehiclePresences.list", method: "GET", path: "/orgs/{organizationId}/vehicle-presences", orgScoped: true, pathParams: [], query: ["page","limit","sortBy","sortDir","include","lastAccessPointId","accessMethodId","customerId","status","enteredAt","lastSeenAt","leftAt","ghostedAt","createdAt","updatedAt","plate","hasLastAccessPoint","hasNoLastAccessPoint","hasAccessMethod","hasNoAccessMethod","hasCustomer","hasNoCustomer","search"], body: null, response: "json", idempotent: true },
@@ -7003,9 +7003,9 @@ export class WalletPassResource {
    * Save QR pass to Google Wallet (staff)
    *
    * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
-   * @returns The file the API redirects to. Credentials are not sent to its host.
+   * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
-  downloadAccessMethodGoogle(id: string, request?: RequestOptions): Promise<ArrayBuffer> {
+  downloadAccessMethodGoogle(id: string, request?: RequestOptions): Promise<string> {
     return this.ctx.send(OPS[544], [id], undefined, undefined, request);
   }
 
@@ -7076,9 +7076,9 @@ export class WalletPassResource {
    * Save Google Wallet pass (public link)
    *
    * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
-   * @returns The file the API redirects to. Credentials are not sent to its host.
+   * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
-  downloadAccessMethodGooglePublic(id: string, query: T.WalletPassDownloadAccessMethodGooglePublicQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  downloadAccessMethodGooglePublic(id: string, query: T.WalletPassDownloadAccessMethodGooglePublicQuery, request?: RequestOptions): Promise<string> {
     return this.ctx.send(OPS[552], [id], query, undefined, request);
   }
 
@@ -7122,9 +7122,9 @@ export class WalletPassResource {
    * Save a virtual NFC tag to Google Wallet (public link)
    *
    * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
-   * @returns The file the API redirects to. Credentials are not sent to its host.
+   * @returns The URL the API redirects to, to open in a browser. It is not fetched.
    */
-  saveNfcTagGooglePublic(id: string, query: T.WalletPassSaveNfcTagGooglePublicQuery, request?: RequestOptions): Promise<ArrayBuffer> {
+  saveNfcTagGooglePublic(id: string, query: T.WalletPassSaveNfcTagGooglePublicQuery, request?: RequestOptions): Promise<string> {
     return this.ctx.send(OPS[557], [id], query, undefined, request);
   }
 }

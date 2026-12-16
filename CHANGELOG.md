@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (2026-12-16)
+
+- Sync with API spec fbc82412b2ce (info.version 1.0.0).
+- Breaking: 3 change(s) found by oasdiff, e.g. walletPass.downloadAccessMethodGoogle now returns the redirect URL.
+
 ## 0.3.1 (2026-12-16)
 
 - An empty `include` or `fields` list is left out instead of throwing. An empty filter list still throws, because leaving a filter out widens the result.

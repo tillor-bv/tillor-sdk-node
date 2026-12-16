@@ -4,11 +4,13 @@ name: 🔄 Sync with the API spec and release
 #   - unchanged and the current version is released: stop;
 #   - changed: regenerate with the pinned Kiota, bump the version (0.x: minor when oasdiff finds a
 #     breaking change, else patch), add a CHANGELOG entry, build and test, commit
-#     "sync with API spec <hash>", tag vX.Y.Z, push, publish;
-#   - the current version has no tag yet (first release): build, test, tag, push, publish;
-#   - tagged but its publish did not finish (no Forgejo release for the tag): publish that tag again.
-# Missing secrets fail the job before anything is committed, tagged or published; a failing build
-# or test leaves no tag. A Forgejo release on the tag marks a finished publish.
+#     "sync with API spec <hash>", tag vX.Y.Z, push, create the Forgejo release;
+#   - the current version has no tag yet (first release): build, test, tag, push, create the release.
+# Publishing to npm is not done here: the push mirror carries the tag to
+# github.com/tillor-bv/tillor-sdk-node, where .github/workflows/publish.yml publishes it with
+# trusted publishing (OIDC). To publish a tag again, run that workflow by hand with the tag. The
+# Forgejo release marks a tagged release, not whether npmjs.com has it. No secrets are read; a
+# failing build or test leaves no tag.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -47,34 +49,11 @@ jobs:
             mode=sync
           elif [ "$TAGGED" = "false" ]; then
             mode=first
-          elif ! curl -fsS -o /dev/null -H "Authorization: token ${FORGEJO_TOKEN}" "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases/tags/v${VERSION}"; then
-            mode=retry
           else
             mode=none
           fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "Mode: $mode (spec changed: $CHANGED, v$VERSION tagged: $TAGGED)"
-
-      - name: Check the publish secrets before changing anything
-        if: steps.decide.outputs.mode != 'none'
-        env:
-          NPM_STAGE_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
-        run: |
-          missing=""
-          for name in NPM_STAGE_TOKEN; do
-            [ -n "${!name}" ] || missing="$missing $name"
-          done
-          if [ -n "$missing" ]; then
-            echo "::error::Repo secret(s) not set:$missing. Nothing was committed, tagged or published."
-            exit 1
-          fi
-          # A token npm refuses fails here, before the tag.
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${NPM_STAGE_TOKEN}" https://registry.npmjs.org/-/whoami)
-          if [ "$code" = "401" ] || [ "$code" = "403" ]; then echo "::error::NPM_STAGE_TOKEN expired/invalid (npm answered $code). Nothing was committed, tagged or published."; exit 1; fi
-
-      - name: Check out the tag to publish again
-        if: steps.decide.outputs.mode == 'retry'
-        run: git checkout -q "v${{ steps.plan.outputs.version }}"
 
       - name: Regenerate, bump the version and add a changelog entry
         id: apply
@@ -106,24 +85,7 @@ jobs:
             git push origin "refs/tags/v${VERSION}"
           fi
 
-      - name: Publish
-        if: steps.decide.outputs.mode != 'none'
-        env:
-          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
-          NPM_STAGE_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
-        run: |
-          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc"
-          trap 'rm -f "$NPM_CONFIG_USERCONFIG"' EXIT
-          printf '//registry.npmjs.org/:_authToken=%s\n' "${NPM_STAGE_TOKEN}" > "$NPM_CONFIG_USERCONFIG"
-          npx -y npm@^11.15.0 --version
-          set -o pipefail
-          if ! npx -y npm@^11.15.0 stage publish 2>&1 | tee "$RUNNER_TEMP/npm.log"; then
-            if grep -qiE 'E401|E403|unauthorized|forbidden' "$RUNNER_TEMP/npm.log"; then echo "::error::NPM_STAGE_TOKEN expired/invalid: renew the stage-only token for @tillor/sdk."; fi
-            exit 1
-          fi
-          echo "::notice::Staged @tillor/sdk ${VERSION}. Approve it on npmjs.com (2FA) to publish."
-
-      - name: Mark the release as published
+      - name: Create the Forgejo release
         if: steps.decide.outputs.mode != 'none'
         env:
           VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}

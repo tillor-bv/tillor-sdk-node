@@ -165,16 +165,14 @@ changed it:
    finds a breaking change and patch otherwise (`node codegen/version.mjs --lang typescript` prints it);
 3. adds an entry to `CHANGELOG.md`;
 4. builds and runs the tests, then commits `sync with API spec <hash>`, tags `vX.Y.Z` and pushes both;
-5. stages the package on npm with `npm stage publish` (npm 11.15 or newer); the owner approves the staged release on npmjs.com with 2FA.
+5. creates a Forgejo release on the tag.
 
-A failing build or test leaves no commit and no tag. One sync runs at a time. A finished release gets
-a Forgejo release on its tag; a tag without one (a publish that failed halfway) is published again
-on the next run. A version in the repo that has no tag yet (the first release) is tagged and
-published the same way. A change to the SDK's own code without a spec change does not release by
-itself.
+Publishing happens on GitHub. The push mirror carries the tag to
+github.com/tillor-bv/tillor-sdk-node, where `.github/workflows/publish.yml` checks out that tag, builds,
+tests and publishes `@tillor/sdk` to npm with provenance with trusted publishing (OIDC): no registry token is stored anywhere. To publish a
+tag again, or one pushed before that workflow existed, run `publish.yml` by hand
+(`workflow_dispatch`) with the tag; a version npm already has is skipped.
 
-| Secret | What |
-|---|---|
-| `NPM_STAGE_TOKEN` | npm granular access token that can only stage releases of `@tillor/sdk`. Checked against npm before anything is tagged |
-
-A secret that is missing or rejected fails the job in its first steps, before anything is committed, tagged or published.
+A failing build or test leaves no commit and no tag. One sync runs at a time. A version in the repo
+that has no tag yet (the first release) is tagged the same way. A change to the SDK's own code
+without a spec change does not release by itself. The sync reads no secrets.

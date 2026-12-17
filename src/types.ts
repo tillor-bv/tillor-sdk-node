@@ -4551,6 +4551,8 @@ export type EventLogWithRelations = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     reservationId: string | null;
     terrainId: string;
@@ -4632,6 +4634,7 @@ export type EventLogWithRelations = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -5591,6 +5594,7 @@ export type InvoiceItemWithActionsAndProduct = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -5651,6 +5655,7 @@ export type InvoiceItemWithProduct = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -5773,6 +5778,7 @@ export type InvoiceItemWithRelations = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -7150,6 +7156,8 @@ export type Occupation = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   reservationId: string | null;
   terrainId: string;
@@ -7200,6 +7208,8 @@ export type OccupationWithCustomer = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   reservationId: string | null;
   terrainId: string;
@@ -8080,6 +8090,7 @@ export type Product = {
   guardAdditionalLedgers: number[];
   guardCustomerLedgerBalance: boolean;
   id: string;
+  invoiceDescription: string | null;
   ledger: number | null;
   metadata: {
     invoiceBundle?: {
@@ -8148,6 +8159,7 @@ export type ProductWithRelations = {
   guardAdditionalLedgers: number[];
   guardCustomerLedgerBalance: boolean;
   id: string;
+  invoiceDescription: string | null;
   /** Only in the response when the request has `include=items`. */
   items?: InvoiceItem[];
   ledger: number | null;
@@ -11390,6 +11402,8 @@ export type TerrainsListResponse = {
         monthCount: number;
         roundToNextPeriod?: boolean;
         label?: string;
+        /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+        anchorDay?: number | null;
       } | null;
       reservationId: string | null;
       terrainId: string;
@@ -11636,6 +11650,8 @@ export type TerrainsListItem = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     reservationId: string | null;
     terrainId: string;
@@ -12038,6 +12054,8 @@ export type TerrainsGetResponse = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     reservationId: string | null;
     terrainId: string;
@@ -19600,6 +19618,8 @@ export type SearchSearchResponse = {
         monthCount: number;
         roundToNextPeriod?: boolean;
         label?: string;
+        /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+        anchorDay?: number | null;
       } | null;
       reservationId: string | null;
       score: number;
@@ -21045,6 +21065,7 @@ export type CustomersListExtendOccupationCreditSourcesResponse = {
   billingPeriod?: {
     monthCount: number;
     startMonth: number;
+    anchorDay?: number;
   } | null;
 }[];
 
@@ -22890,6 +22911,8 @@ export type MetersListResponse = {
         monthCount: number;
         roundToNextPeriod?: boolean;
         label?: string;
+        /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+        anchorDay?: number | null;
       } | null;
       reservationId: string | null;
       terrainId: string;
@@ -23178,6 +23201,8 @@ export type MetersListItem = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     reservationId: string | null;
     terrainId: string;
@@ -23498,6 +23523,8 @@ export type MetersGetResponse = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     reservationId: string | null;
     terrainId: string;
@@ -24159,6 +24186,7 @@ export type OccupationsListResponse = {
       guardAdditionalLedgers: number[];
       guardCustomerLedgerBalance: boolean;
       id: string;
+      invoiceDescription: string | null;
       ledger: number | null;
       metadata: {
         invoiceBundle?: {
@@ -24199,6 +24227,8 @@ export type OccupationsListResponse = {
       monthCount: number;
       roundToNextPeriod?: boolean;
       label?: string;
+      /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+      anchorDay?: number | null;
     } | null;
     /** Only in the response when the request has `include=reservation`. */
     reservation?: {
@@ -24436,6 +24466,7 @@ export type OccupationsListItem = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -24476,6 +24507,8 @@ export type OccupationsListItem = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   /** Only in the response when the request has `include=reservation`. */
   reservation?: {
@@ -24672,6 +24705,8 @@ export type OccupationsCreateBody = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   };
   price?: number | null;
   description?: string | null;
@@ -24740,6 +24775,7 @@ export type OccupationsGetResponse = {
     guardAdditionalLedgers: number[];
     guardCustomerLedgerBalance: boolean;
     id: string;
+    invoiceDescription: string | null;
     ledger: number | null;
     metadata: {
       invoiceBundle?: {
@@ -24781,6 +24817,8 @@ export type OccupationsGetResponse = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   /** Only in the response when the request has `include=reservation`. */
   reservation?: {
@@ -24984,6 +25022,8 @@ export type OccupationsUpdateBody = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   price?: number | null;
   description?: string | null;
@@ -25015,6 +25055,8 @@ export type OccupationsGetByTerrainResponse = {
     monthCount: number;
     roundToNextPeriod?: boolean;
     label?: string;
+    /** Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it */
+    anchorDay?: number | null;
   } | null;
   reservationId: string | null;
   terrainId: string;
@@ -25721,7 +25763,7 @@ export type ProductsListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
-  sortBy?: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers";
+  sortBy?: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "invoiceDescription" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers";
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("items" | "configuredActions" | "priceChanges" | "extendOccupations" | "tasks" | "eventLogs" | "auditLogs")[];
@@ -25782,6 +25824,13 @@ export type ProductsListQuery = {
     mode?: "default" | "insensitive";
   };
   description?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  invoiceDescription?: string | string[] | {
     in?: string[];
     contains?: string;
     startsWith?: string;
@@ -25882,6 +25931,7 @@ export type ProductsListResponse = {
 export type ProductsCreateBody = {
   name: string;
   description: string | null;
+  invoiceDescription?: string | null;
   amountPerUnit: number;
   ledger: number | null;
   taxPercentage: number;
@@ -25928,6 +25978,7 @@ export type ProductsGetQuery = {
 export type ProductsUpdateBody = {
   name: string;
   description: string | null;
+  invoiceDescription?: string | null;
   amountPerUnit: number;
   ledger: number | null;
   taxPercentage: number;

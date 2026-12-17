@@ -10662,14 +10662,17 @@ export type AccountUpdatePhoneBody = {
 
 export type AccountGetSettingsResponse = {
   showLedgerInProductSelect: boolean;
+  taskCardDensity: "NORMAL" | "COMPACT";
 };
 
 export type AccountUpdateSettingsBody = {
   showLedgerInProductSelect?: boolean;
+  taskCardDensity?: "NORMAL" | "COMPACT";
 };
 
 export type AccountUpdateSettingsResponse = {
   showLedgerInProductSelect: boolean;
+  taskCardDensity: "NORMAL" | "COMPACT";
 };
 
 export type AccountGetUserResponse = {

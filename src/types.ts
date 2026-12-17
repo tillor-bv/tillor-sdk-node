@@ -6639,7 +6639,7 @@ export type NfcTagTransaction = {
   actorId: string;
   actorType: "APP" | "CONTROLLER" | "SYSTEM" | "USER";
   amount: number;
-  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
+  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "NO_TARIFF" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   cardBalanceAfter: number | null;
   cardBalanceBefore: number | null;
   confirmedAt: string | null;
@@ -6667,7 +6667,7 @@ export type NfcTagTransactionWithControllerAndNfcTag = {
   actorId: string;
   actorType: "APP" | "CONTROLLER" | "SYSTEM" | "USER";
   amount: number;
-  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
+  cancelReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "NO_TARIFF" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   cardBalanceAfter: number | null;
   cardBalanceBefore: number | null;
   confirmedAt: string | null;
@@ -6816,7 +6816,7 @@ export type NfcTapResult = {
   balance: number;
   expiresAt: string | null;
   projectedBalance: number;
-  rejectReason?: "insufficient_balance" | "no_customer" | "not_allowed_here" | "tag_blocked" | "tag_expired" | "tag_not_provisioned" | "tag_not_yet_active" | "wrong_credential";
+  rejectReason?: "insufficient_balance" | "no_customer" | "no_tariff" | "not_allowed_here" | "tag_blocked" | "tag_expired" | "tag_not_provisioned" | "tag_not_yet_active" | "wrong_credential";
   requiresCardWrite: boolean;
   status: "cancelled" | "committed" | "expired" | "pending";
   tag?: string;
@@ -17871,9 +17871,9 @@ export type NfcTagTransactionsListQuery = {
     in?: ("PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED")[];
     notIn?: ("PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED")[];
   };
-  cancelReason?: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[] | {
-    in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[];
-    notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[];
+  cancelReason?: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF")[] | {
+    in?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF")[];
+    notIn?: ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF")[];
   };
   amount?: number | {
     or: {
@@ -25664,7 +25664,7 @@ export type ControllerStartsListResponse = {
       id: string;
       name: string;
     } | null;
-    refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
+    refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "NO_TARIFF" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
     source: "NFC" | "QR";
     status: "FAILED" | "REFUSED" | "STARTED" | "UNPAID" | "WAITING";
   }[];
@@ -25703,7 +25703,7 @@ export type ControllerStartsListItem = {
     id: string;
     name: string;
   } | null;
-  refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
+  refusedReason: "CARD_WRITE_FAILED" | "EXPIRED" | "INSUFFICIENT_BALANCE" | "NOT_ALLOWED_HERE" | "NO_CUSTOMER" | "NO_TARIFF" | "TAG_BLOCKED" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "TAG_NOT_YET_ACTIVE" | "UNAUTHORIZED" | "WRONG_CREDENTIAL" | null;
   source: "NFC" | "QR";
   status: "FAILED" | "REFUSED" | "STARTED" | "UNPAID" | "WAITING";
 };

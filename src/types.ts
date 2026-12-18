@@ -7709,12 +7709,14 @@ export type PrintQueueJob = {
   attemptCount: number;
   claimedAt: string | null;
   createdAt: string;
+  dispatchRevision: number;
   documentId: string | null;
   finishedAt: string | null;
   id: string;
   identityDocumentScanId: string | null;
   invoiceId: string | null;
   lastError: string | null;
+  outcomeUncertain: boolean;
   paymentReportId: string | null;
   pdfUrl: string | null;
   referenceId: string;
@@ -7754,6 +7756,7 @@ export type PrintQueueJobWithRelations = {
   attemptCount: number;
   claimedAt: string | null;
   createdAt: string;
+  dispatchRevision: number;
   /** Only in the response when the request has `include=document`. */
   document?: {
     contentType: string;
@@ -7851,6 +7854,7 @@ export type PrintQueueJobWithRelations = {
   } | null;
   invoiceId: string | null;
   lastError: string | null;
+  outcomeUncertain: boolean;
   /** Only in the response when the request has `include=paymentReport`. */
   paymentReport?: {
     createdAt: string;
@@ -7934,6 +7938,7 @@ export type PrintQueueJobWithRelationsForCancel = {
   attemptCount: number;
   claimedAt: string | null;
   createdAt: string;
+  dispatchRevision: number;
   document?: {
     contentType: string;
     createdAt: string;
@@ -8028,6 +8033,7 @@ export type PrintQueueJobWithRelationsForCancel = {
   } | null;
   invoiceId: string | null;
   lastError: string | null;
+  outcomeUncertain: boolean;
   paymentReport?: {
     createdAt: string;
     displayId: string;
@@ -18588,7 +18594,7 @@ export type InboxThreadsListQuery = {
   sortBy?: "id" | "channel" | "status" | "participantExternalId" | "participantPhone" | "participantEmail" | "participantDisplayName" | "participantCustomFields" | "participantAvatarS3Folder" | "participantAvatarS3Key" | "participantUserAgent" | "participantIpAddress" | "participantLocale" | "participantTracingData" | "participantLastSeenAt" | "participantCurrentPageUrl" | "externalThreadId" | "customerId" | "contactId" | "lastMessageAt" | "lastMessageDirection" | "lastMessagePreview" | "hasUnread" | "staffTypingExpiresAt" | "participantTypingExpiresAt" | "participantUnreadFollowupEmailSentAt" | "pinnedAt" | "aiAssistantMode" | "aiAssistantPausedUntil" | "createdAt" | "updatedAt";
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[];
   externalThreadId?: string | null | string[];
   customerId?: string | null | string[];
   contactId?: string | null | string[];
@@ -18749,6 +18755,10 @@ export type InboxThreadsListQuery = {
   hasTasks?: boolean;
   /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
   hasNoTasks?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasSendOperations?: boolean;
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  hasNoSendOperations?: boolean;
   emailReplyTokenId?: string | string[] | {
     in?: string[];
     contains?: string;
@@ -18781,6 +18791,13 @@ export type InboxThreadsListQuery = {
     notIn: string[];
   };
   taskId?: string | string[] | {
+    in?: string[];
+    contains?: string;
+    startsWith?: string;
+    endsWith?: string;
+    mode?: "default" | "insensitive";
+  };
+  sendOperationId?: string | string[] | {
     in?: string[];
     contains?: string;
     startsWith?: string;
@@ -18917,7 +18934,7 @@ export type InboxThreadsListItem = {
 
 export type InboxThreadsGetQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[];
 };
 
 export type InboxThreadsGetResponse = {
@@ -18993,7 +19010,7 @@ export type InboxThreadsUpdateBody = {
 
 export type InboxThreadsGetParticipantProfileQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[];
 };
 
 export type InboxThreadsGetParticipantProfileResponse = {
@@ -19003,7 +19020,7 @@ export type InboxThreadsGetParticipantProfileResponse = {
 
 export type InboxThreadsGetParticipantAvatarQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[];
 };
 
 export type InboxThreadsMarkAllReadBody = { [key: string]: unknown };
@@ -19023,7 +19040,7 @@ export type InboxThreadsSignalTypingResponse = {
 
 export type InboxThreadsGetTypingQuery = {
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
-  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[];
+  include?: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[];
 };
 
 export type InboxThreadsGetTypingResponse = {
@@ -19439,6 +19456,7 @@ export type InboxTagsUpdateResponse = {
 
 export type InboxMessagesSendBody = {
   threadId: string;
+  clientMessageId?: string;
   body?: string;
   attachmentIds?: string[];
   replyToMessageId?: string;
@@ -29360,6 +29378,8 @@ export type TerminalsListResponse = {
 export type TerminalsExecutePaymentBody = {
   invoiceId: string;
   amount: number;
+  operationId?: string;
+  retry?: true;
 };
 
 export type TerminalsSetPaymentFollowUpsBody = {
@@ -34238,7 +34258,7 @@ export type PrintQueueListQuery = {
   page?: number;
   /** Rows per page; a larger value returns 2500. */
   limit?: number;
-  sortBy?: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt";
+  sortBy?: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "outcomeUncertain" | "dispatchRevision" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt";
   sortDir?: "asc" | "desc";
   /** Relations to add to the response, as repeated keys (`include=a&include=b`); one value or a comma-separated list works too. */
   include?: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[];
@@ -34256,7 +34276,20 @@ export type PrintQueueListQuery = {
     in?: ("PENDING" | "SCHEDULED" | "PROCESSING" | "COMPLETED" | "FAILED" | "CANCELLED")[];
     notIn?: ("PENDING" | "SCHEDULED" | "PROCESSING" | "COMPLETED" | "FAILED" | "CANCELLED")[];
   };
+  /** Also takes 1/0, yes/no, on/off, or the bare flag (`?name`) for true. */
+  outcomeUncertain?: boolean;
   attemptCount?: number | {
+    or: {
+      min?: number;
+      max?: number;
+      eq?: number;
+    }[];
+  } | {
+    min?: number;
+    max?: number;
+    eq?: number;
+  };
+  dispatchRevision?: number | {
     or: {
       min?: number;
       max?: number;
